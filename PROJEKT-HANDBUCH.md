@@ -149,6 +149,17 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   - Zurück-Taste über `_androidZurueck()`. Die Abo-Sperre wird dabei nie weggetippt.
   - Keine Vollzugriff-Fotoberechtigung (Google-Richtlinie), nur die System-Foto-Auswahl.
   - Upload-Schlüssel (`*.jks`) nie ins Repo.
+- **Live im Web seit 29.11.2026 (iPhone mit v1.4):**
+  - Neue Konten (Probeabo-Regel) sehen nach dem Start-Assistenten 45 s lang die eigene Übersicht mit einem
+    Hinweis-Balken (`_schnupperStart`). Eintragen öffnet sofort das Abo-Fenster (`requireSub`).
+    Grund: 8 von 18 neuen Konten hatten das Budget eingetragen und sind dann beim Abo-Fenster ausgestiegen.
+  - Abo-Fenster: Zeile mit dem eigenen Budget (`_paDeinBudget`), 3 App-Bilder, Zeitleiste „Heute frei · 30 Tage
+    später erst zahlen · vorher kündbar“. Die Pflichttexte sind unverändert.
+  - In der App registriert, Bestätigungslink in Safari geöffnet (iPhone, ohne `herkunft` im Konto): Es kommt der
+    Hinweis „Zurück zur Planory-App“ (`_zurAppNoetig`). Mit v1.4 noch `emailRedirectTo` + Auto-Login einbauen
+    (siehe `NAECHSTER-BUILD-v1.4.md`).
+  - Abgleich: Einträge ohne `_updatedAt` bekommen beim Laden das Cloud-Datum als Marke. So wirken sie nicht bei
+    jedem Öffnen „neu“. Das Cockpit zählt Aktivität jetzt nach `payload._updatedAt`.
 - **Live im Web seit 23.11.2026 (iPhone mit v1.4):**
   - SEO: Startseite erscheint für Nicht-Angemeldete sofort (`__lpFrueh` im Kopf). jsPDF und Chart.js laden
     mit `defer`, Schriften blockieren nicht. Gemessen am Handy mit 4G: sichtbar nach 2,0 s statt 4,5 s.
