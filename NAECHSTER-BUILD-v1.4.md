@@ -3,14 +3,16 @@
 **Stand 22.11.2026:** Alle neuen Funktionen sind im Web live und getestet. Für das iPhone-Update braucht es
 diese Datei, der Reihe nach abgearbeitet. Dauer insgesamt ca. 45 Minuten, plus Wartezeit bei Apple.
 
-> **Vor dem Build noch einbauen (Claude, 24.11.2026):** Wer sich in der App registriert, öffnet den
-> Bestätigungslink in Safari und landet dann auf der Website (Web-Abo statt Apple). Im Web gibt es dafür
-> seit 24.11. den Hinweis „Zurück zur Planory-App“. Für 1.4 außerdem:
-> (1) In der App beim `signUp` den Wert `emailRedirectTo` auf eine Seite setzen, die nur „Bestätigt – zurück
-> zur App“ zeigt (vorher in Supabase › Auth › URL Configuration als erlaubte Adresse eintragen).
-> (2) Sobald die App wieder offen ist (`appStateChange` aktiv), meldet sie sich selbst mit den Daten aus der
-> Registrierung an, solange „Bestätige deine E-Mail“ angezeigt wird. Dann muss man nichts mehr eintippen.
-
+> **Erledigt (Claude, 01.12.2026): Anmeldung nach der E-Mail-Bestätigung.** Wer sich in der App registriert,
+> wartet jetzt im Fenster „Bitte bestätige deine E-Mail“. Nach dem Tippen auf den Link in der Mail geht es in der
+> App von selbst weiter, es gibt auch den Knopf „Ich habe bestätigt“. Der Link in der Mail öffnet die Seite
+> `planory.at/?bestaetigt=app` mit „Zurück zur Planory-App“.
+>
+> 👉 **Dein Schritt dafür (Browser, 1 Min.):** Supabase › Authentication › URL Configuration › **Redirect URLs**:
+> `https://planory.at/**` eintragen, falls es dort noch nicht steht. Ohne diesen Eintrag führt der Link nur
+> zur Startseite. Dort kommt dann der Hinweis „Zurück zur App“, es funktioniert also trotzdem.
+>
+> 👉 **Vor dem Build:** Claude bringt die Web-Seite für `?bestaetigt=app` live (nur nach deinem OK).
 ---
 
 ## Schritt 1 – RevenueCat prüfen (Browser, ca. 5 Min.) – WICHTIG

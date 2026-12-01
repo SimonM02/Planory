@@ -4270,6 +4270,58 @@ await scenario('Abo-Fenster: eigenes Budget, 3 App-Bilder und Zeitleiste „Heut
   return f.join(' · ');
 });
 
+await scenario('App 1.4: nach der Registrierung meldet sich die App nach der E-Mail-Bestätigung selbst an (Passwort nur im Arbeitsspeicher)', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.goto('https://planory.test/index.html', { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => typeof doRegister === 'function' && typeof supa !== 'undefined', null, { timeout: 15000 });
+    const r = await p.evaluate(async () => {
+      window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', registerPlugin: () => ({}) };
+      let gesendet = null, versuche = 0, angemeldet = null;
+      supa.auth.signUp = async a => { gesendet = a; return { data: { user: { id: 'u1' }, session: null }, error: null }; };
+      supa.auth.signInWithPassword = async () => { versuche++; return versuche < 2 ? { data: {}, error: { message: 'Email not confirmed' } } : { data: { user: { id: 'u1', email: 'neu@example.com' } }, error: null }; };
+      window.onAuthSuccess = async (u, neu) => { angemeldet = { id: u.id, neu }; };
+      if (typeof showAuthOverlay === 'function') showAuthOverlay();
+      if (typeof switchAuthTab === 'function') switchAuthTab('register');
+      document.getElementById('reg-email').value = 'neu@example.com';
+      document.getElementById('reg-password').value = 'geheim123';
+      document.getElementById('reg-password2').value = 'geheim123';
+      await doRegister();
+      const text = document.getElementById('auth-overlay')?.textContent || '';
+      const knopf = !!document.getElementById('btn-bestaetigt');
+      await _bestaetigungVersuch(false);          // noch nicht bestaetigt
+      const nachErstem = angemeldet;
+      document.dispatchEvent(new Event('visibilitychange'));   // zurueck in die App
+      await new Promise(r => setTimeout(r, 900));
+      const gespeichert = JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage });
+      return { redirect: gesendet?.options?.emailRedirectTo, herkunft: gesendet?.options?.data?.herkunft?.quelle, text, knopf, nachErstem, angemeldet, versuche,
+        pwGespeichert: gespeichert.includes('geheim123'), wartet: !!_wartetBestaetigung };
+    });
+    if (r.redirect !== 'https://planory.at/?bestaetigt=app') f.push('emailRedirectTo fehlt: ' + r.redirect);
+    if (r.herkunft !== 'iphone-app') f.push('Herkunft: ' + r.herkunft);
+    if (!/automatisch weiter/.test(r.text) || !r.knopf) f.push('Hinweis/Knopf fehlt');
+    if (r.nachErstem) f.push('vor der Bestätigung angemeldet');
+    if (!r.angemeldet || !r.angemeldet.neu) f.push('nach der Bestätigung nicht angemeldet: ' + JSON.stringify(r));
+    if (r.pwGespeichert) f.push('Passwort im Speicher!');
+    if (r.wartet) f.push('wartet nach Anmeldung weiter');
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
+await scenario('App 1.4: Bestätigungslink ?bestaetigt=app zeigt im Browser „Zurück zur Planory-App“ (jedes Gerät)', async () => {
+  const d = await boot({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0 Safari/537.36' });
+  try {
+    const p = d.page;
+    await p.goto('https://planory.test/index.html?bestaetigt=app', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#zur-app', { timeout: 15000 }).catch(() => {});
+    const da = await p.locator('#zur-app').count();
+    const t = da ? await p.locator('#zur-app').innerText() : '';
+    return da && /Planory-App/.test(t) ? (d.errors.length ? 'JS-Fehler: ' + d.errors[0] : '') : 'Karte fehlt';
+  } finally { await d.ctx.close(); }
+});
+
 
 if (errors.length) results.push([false, 'Keine JavaScript-Fehler', errors.slice(0, 3).join(' · '), 0]);
 await ctx.close();
