@@ -47,6 +47,18 @@ def bildschirm(W=1170, H=2532):
         g.text((W - 100, yy + 58), betrag, font=F('Bold', 48), fill=TEXT, anchor='ra')
     return img
 
+def echter_bildschirm():
+    shot = Image.open('/home/user/Planory/site/img/scan-de.webp').convert('RGB')
+    W = shot.width; H = int(W * 2.164); sb = H - shot.height
+    img = Image.new('RGB', (W, H), (255, 255, 255)); img.paste(shot, (0, sb))
+    g = ImageDraw.Draw(img); k = W / 1170
+    g.text((int(118 * k), int(sb * 0.32)), '9:41', font=F('SemiBold', 50 * k), fill=TEXT)
+    x, y, h = int(850 * k), int(sb * 0.38), int(32 * k)
+    for i in range(4):
+        bh = int(h * (0.4 + 0.2 * i)); g.rounded_rectangle((x + i * int(14 * k), y + h - bh, x + i * int(14 * k) + int(9 * k), y + h), 2, fill=TEXT)
+    x += int(175 * k); g.rounded_rectangle((x, y, x + int(62 * k), y + h), 6, outline=TEXT, width=2); g.rounded_rectangle((x + 4, y + 4, x + int(50 * k), y + h - 4), 3, fill=TEXT)
+    return img
+
 def handy(screen, breite=520):
     sw = breite - 36; sh = int(sw * screen.height / screen.width); hh = sh + 36
     s = screen.resize((sw, sh), Image.LANCZOS)
@@ -96,14 +108,18 @@ def bauen(W, H, name):
     bild = Image.alpha_composite(hg, verlauf)
     story = H > W * 1.5
     top = 250 if story else 70
-    g = ImageDraw.Draw(bild)
+    logo = Image.open('/home/user/Planory/appstore-icon-1024.png').convert('RGBA').resize((64, 64), Image.LANCZOS)
+    lm = Image.new('L', (64, 64), 0); ImageDraw.Draw(lm).rounded_rectangle((0, 0, 63, 63), 15, fill=255); logo.putalpha(lm)
+    bild.alpha_composite(logo, (64, top - 10))
+    g = ImageDraw.Draw(bild); g.text((144, top + 22), 'Planory', font=F('Bold', 36), fill='white', anchor='lm')
+    top += 82
     g.text((64, top), 'Rechnung fotografiert.', font=F('ExtraBold', 70), fill='white')
     g.text((64, top + 86), 'Budget aktuell.', font=F('ExtraBold', 70), fill=ORANGE)
     g.text((64, top + 186), 'Betrag, Firma & Datum automatisch erkannt.', font=F('Medium', 32), fill=(232, 235, 240))
     # Rechnungen
     basis = top + (330 if story else 300)
     r1 = rechnung(560, 760, 'Fenster Huber GmbH', '€ 18.450,00', [('Holz-Alu-Fenster 3-fach', '€ 14.200,00'), ('Montage', '€ 1.175,00'), ('MwSt 20 %', '€ 3.075,00')])
-    r2 = rechnung(560, 760, 'Installateur Muster', '€ 20.000,00', [('Sanitär Rohinstallation', '€ 13.900,00'), ('Material', '€ 2.766,67'), ('MwSt 20 %', '€ 3.333,33')])
+    r2 = rechnung(560, 760, 'Installateur Muster GmbH', '€ 20.000,00', [('Sanitär Rohinstallation', '€ 13.900,00'), ('Material', '€ 2.766,67'), ('MwSt 20 %', '€ 3.333,33')])
     r1 = r1.resize((int(r1.width * 0.72), int(r1.height * 0.72)), Image.LANCZOS)
     setzen(bild, r1, 50, basis + 40, 10)
     # Scan-Rahmen auf r2
@@ -115,16 +131,15 @@ def bauen(W, H, name):
     r2 = Image.alpha_composite(r2, glow)
     r2 = r2.resize((int(r2.width * 0.78), int(r2.height * 0.78)), Image.LANCZOS)
     setzen(bild, r2, 90, basis + 150, -5)
-    ph = handy(bildschirm(), breite=390 if not story else 460)
+    ph = handy(echter_bildschirm(), breite=390 if not story else 460)
     px = W - ph.width - (70 if story else 60); py = basis - (10 if story else 40)
     setzen(bild, ph, px - 40, py, -7)
-    # Pille unten
-    g = ImageDraw.Draw(bild); yb = H - (300 if story else 120)
-    txt = 'Jetzt testen  ·  planory.at'; f = F('Bold', 38); tw = g.textlength(txt, font=f)
-    g.rounded_rectangle((64, yb, 64 + tw + 130, yb + 82), 41, fill=ORANGE)
-    g.rounded_rectangle((80, yb + 13, 136, yb + 69), 16, fill='white')
-    g.polygon([(90, yb + 42), (108, yb + 26), (126, yb + 42)], fill=ORANGE); g.rectangle((96, yb + 41, 120, yb + 58), fill=ORANGE)
-    g.text((156, yb + 41), txt, font=f, fill='white', anchor='lm')
+    # Abschluss unten: schlichte Zeile statt Pille
+    g = ImageDraw.Draw(bild); yb = H - (290 if story else 118)
+    g.line((64, yb, 64 + 120, yb), fill=ORANGE, width=4)
+    f1, f2 = F('Medium', 40), F('Bold', 40)
+    t1 = 'Jetzt testen auf '; g.text((64, yb + 26), t1, font=f1, fill='white')
+    g.text((64 + g.textlength(t1, font=f1), yb + 26), 'planory.at', font=f2, fill=ORANGE)
     t = 'Hintergrund KI-generiert'; fk = F('Medium', 18); kw = g.textlength(t, font=fk)
     g.rounded_rectangle((W - kw - 46, H - 52, W - 18, H - 18), 8, fill=(15, 23, 42, 200)); g.text((W - kw - 32, H - 46), t, font=fk, fill='white')
     bild.convert('RGB').save(f'{aus}/{name}', quality=92)
