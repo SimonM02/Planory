@@ -98,9 +98,9 @@ def setzen(bild, ebene, x, y, winkel, scan=False):
     bild.alpha_composite(e, (x, y))
 
 def bauen(W, H, name):
-    hg = Image.open(f'{roh}/02f66194.png').convert('RGB').crop((0, 0, 1152, 690))
+    hg = Image.open(f'{roh}/19f92593.png').convert('RGB').crop((0, 0, 1152, 640))
     s = max(W / hg.width, H / hg.height); hg = hg.resize((int(hg.width * s) + 1, int(hg.height * s) + 1), Image.LANCZOS)
-    hg = hg.crop(((hg.width - W) // 2, 0, (hg.width - W) // 2 + W, H)).filter(ImageFilter.GaussianBlur(3.5))
+    hg = hg.crop(((hg.width - W) // 2, 0, (hg.width - W) // 2 + W, H)).filter(ImageFilter.GaussianBlur(2.2))
     hg = ImageEnhance.Brightness(hg).enhance(0.85).convert('RGBA')
     verlauf = Image.new('RGBA', (W, H)); gv = ImageDraw.Draw(verlauf)
     for yy in range(H):
