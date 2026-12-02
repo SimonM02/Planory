@@ -48,7 +48,7 @@ def bildschirm(W=1170, H=2532):
     return img
 
 def echter_bildschirm():
-    shot = Image.open('/home/user/Planory/site/img/scan-de.webp').convert('RGB')
+    shot = Image.open(roh + '/../arbeit/scan-dach.png').convert('RGB')
     W = shot.width; H = int(W * 2.164); sb = H - shot.height
     img = Image.new('RGB', (W, H), (255, 255, 255)); img.paste(shot, (0, sb))
     g = ImageDraw.Draw(img); k = W / 1170
@@ -119,7 +119,7 @@ def bauen(W, H, name):
     # Rechnungen
     basis = top + (330 if story else 300)
     r1 = rechnung(560, 760, 'Fenster Huber GmbH', '€ 18.450,00', [('Holz-Alu-Fenster 3-fach', '€ 14.200,00'), ('Montage', '€ 1.175,00'), ('MwSt 20 %', '€ 3.075,00')])
-    r2 = rechnung(560, 760, 'Installateur Muster GmbH', '€ 20.000,00', [('Sanitär Rohinstallation', '€ 13.900,00'), ('Material', '€ 2.766,67'), ('MwSt 20 %', '€ 3.333,33')])
+    r2 = rechnung(560, 760, 'Zimmerei Muster GmbH', '€ 20.000,00', [('Dachstuhl Abbund & Montage', '€ 13.900,00'), ('Holz & Material', '€ 2.766,67'), ('MwSt 20 %', '€ 3.333,33')])
     r1 = r1.resize((int(r1.width * 0.72), int(r1.height * 0.72)), Image.LANCZOS)
     setzen(bild, r1, 50, basis + 40, 10)
     # Scan-Rahmen auf r2
