@@ -72,7 +72,8 @@ window.__lpFrueh = false;
 try {
   const q = new URLSearchParams(location.search), h = location.hash || '';
   window.__ausBestaetigung = /type=signup/.test(h);   // Link aus der Bestaetigungs-E-Mail (Supabase leert den Hash spaeter)
-  const web =/^https?:$/.test(location.protocol) && location.hostname !== 'localhost';
+  window.__appBestaetigt = q.get('bestaetigt') === 'app';   // Bestaetigungslink einer Registrierung in der App (ab v1.4)
+  const web = /^https?:$/.test(location.protocol) && location.hostname !== 'localhost';
   const start = location.pathname === '/' || location.pathname === '/index.html';
   const app = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
   const angemeldet = !!localStorage.getItem('sb-savrxykygruzyngttekl-auth-token');
@@ -16544,7 +16545,11 @@ async function doRegister() {
   try { herkunft = JSON.parse(localStorage.getItem('planory_herkunft') || 'null'); } catch (e) {}
   if (isNativeApp()) { let pf = 'nativ'; try { pf = window.Capacitor.getPlatform() || pf; } catch (e) {}
     herkunft = { ...(herkunft || {}), quelle: (herkunft && herkunft.quelle && herkunft.quelle !== 'direkt') ? herkunft.quelle : (pf === 'ios' ? 'iphone-app' : pf === 'android' ? 'android-app' : 'app') }; }
-  const { data, error } = await supa.auth.signUp({ email, password: pw1, options: herkunft ? { data: { herkunft } } : undefined });
+  const opts = {};
+  if (herkunft) opts.data = { herkunft };
+  // App: Bestaetigungslink fuehrt auf eine Seite „zurueck zur App“ – die App meldet sich dann selbst an (_bestaetigungWarten)
+  if (isNativeApp()) opts.emailRedirectTo = 'https://planory.at/?bestaetigt=app';
+  const { data, error } = await supa.auth.signUp({ email, password: pw1, options: Object.keys(opts).length ? opts : undefined });
   btn.textContent = 'Konto erstellen'; btn.disabled = false;
 
   if (error) {
@@ -16573,17 +16578,48 @@ async function doRegister() {
           <strong style="color:var(--accent)">${esc(email)}</strong><br>
           gesendet. Klicke auf den Link in der Mail um fortzufahren.
         </p>
+        ${isNativeApp() ? `<div id="bestaetigung-warten" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.84rem;color:var(--text2);margin:-6px 0 18px">
+          <span style="width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;display:inline-block;animation:spin 0.9s linear infinite"></span>Danach geht es hier automatisch weiter.</div>` : ''}
         <div style="background:var(--surface2);border-radius:10px;padding:14px;font-size:0.82rem;color:var(--text2);margin-bottom:20px;line-height:1.5">
           💡 Kein Mail erhalten? Prüfe deinen Spam-Ordner.<br>
           Der Link ist 24 Stunden gültig.
         </div>
-        <button onclick="switchAuthTab('login')" class="btn btn-primary" style="width:100%">Zum Login</button>
+        ${isNativeApp() ? `<button onclick="_bestaetigungVersuch(true)" id="btn-bestaetigt" class="btn btn-primary" style="width:100%;margin-bottom:10px">Ich habe bestätigt</button>
+        <button onclick="_bestaetigungStopp();switchAuthTab('login')" class="btn btn-ghost" style="width:100%">Zum Login</button>`
+        : `<button onclick="switchAuthTab('login')" class="btn btn-primary" style="width:100%">Zum Login</button>`}
       </div>`;
+    if (isNativeApp()) _bestaetigungWarten(email, pw1);
   } else if (data.user && data.session) {
     // Email confirmation disabled – log in directly
     onAuthSuccess(data.user, true);
   }
 }
+
+// App: nach der Registrierung auf die Bestaetigung warten und sich dann selbst anmelden.
+// E-Mail/Passwort liegen NUR im Arbeitsspeicher (nie in localStorage/sessionStorage).
+let _wartetBestaetigung = null;
+function _bestaetigungWarten(email, pw) {
+  _bestaetigungStopp();
+  _wartetBestaetigung = { email, pw, bis: Date.now() + 15 * 60000, laeuft: false };
+  _wartetBestaetigung.timer = setInterval(() => { if (document.visibilityState === 'visible') _bestaetigungVersuch(false); }, 4000);
+}
+function _bestaetigungStopp() {
+  if (_wartetBestaetigung?.timer) clearInterval(_wartetBestaetigung.timer);
+  _wartetBestaetigung = null;
+}
+async function _bestaetigungVersuch(manuell) {
+  const w = _wartetBestaetigung;
+  if (!w || w.laeuft || currentUser) return;
+  if (Date.now() > w.bis) { _bestaetigungStopp(); return; }
+  w.laeuft = true;
+  try {
+    const { data, error } = await supa.auth.signInWithPassword({ email: w.email, password: w.pw });
+    if (!error && data?.user) { _bestaetigungStopp(); if (!currentUser) await onAuthSuccess(data.user, true); return; }
+    if (manuell) showToast(/confirm/i.test(error?.message || '') ? '📬 Noch nicht bestätigt – bitte auf den Link in der Mail tippen.' : '⚠️ Anmeldung gerade nicht möglich. Bitte gleich nochmal.', 'info');
+  } catch (e) { /* offline – beim naechsten Mal */ }
+  finally { if (_wartetBestaetigung === w) w.laeuft = false; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && _wartetBestaetigung) setTimeout(() => _bestaetigungVersuch(false), 400); });
 
 function showForgotPassword() {
   const email = document.getElementById('auth-email').value.trim();
@@ -16598,13 +16634,15 @@ function showForgotPassword() {
 // (dort startet der Gratismonat ueber Apple). Erkennung: Bestaetigungslink + iPhone/iPad-Browser + keine
 // Herkunft im Konto (das Web schickt sie bei jeder Registrierung mit, die App erst ab 1.4).
 function _zurAppNoetig(user) {
-  if (!window.__ausBestaetigung || _demoMode || isNativeApp()) return false;
+  if (_demoMode || isNativeApp()) return false;
+  if (window.__appBestaetigt) return true;   // ab v1.4 schickt die App ihre Bestaetigungslinks hierher
+  if (!window.__ausBestaetigung) return false;
   const ua = navigator.userAgent || '';
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   return ios && !user?.user_metadata?.herkunft;
 }
 function _zurAppZeigen() {
-  window.__ausBestaetigung = false;
+  window.__ausBestaetigung = false; window.__appBestaetigt = false;
   if (document.getElementById('zur-app')) return;
   const en = (_lang === 'en');
   const el = document.createElement('div');
@@ -19930,6 +19968,7 @@ function renderKostenaufteilung() {
     } else {
       // Web: oeffentliche Landing-Page zuerst. Native App: direkt zum Login.
       isNativeApp() ? showAuthOverlay() : showLanding();
+      if (window.__appBestaetigt && !isNativeApp()) _zurAppZeigen();   // Bestaetigungslink aus der App, Sitzung nicht (mehr) da
     }
   } catch(e) {
     isNativeApp() ? showAuthOverlay() : showLanding();
