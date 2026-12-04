@@ -44,6 +44,21 @@ npx cap open ios
 Wer die Home-Bildschirm-Widgets gleich mit 1.4 möchte: **`WIDGETS-EINRICHTEN.md` Schritt 2–5**.
 Ohne diesen Schritt läuft die App ganz normal, nur ohne Widgets (dann kommen sie mit 1.5).
 
+## Schritt 3b – Xcode: „Teilen → Planory“ für PDFs und Bilder (ca. 5 Min.) – NEU
+Damit Planory im Teilen-Menü erscheint (z. B. PDF-Anhang in Gmail → Teilen → **Planory**):
+
+1. Links **App** (blaues Symbol) → Target **App** → Tab **Info**.
+2. Ganz unten **Document Types** aufklappen → **+**:
+   - Name: `PDF` · Types: `com.adobe.pdf` · Handler Rank: **Alternate**
+3. Nochmal **+**:
+   - Name: `Bilder` · Types: `public.image` · Handler Rank: **Alternate**
+4. Oben in der Liste „Custom iOS Target Properties“ mit **+** einen Eintrag hinzufügen:
+   - `Supports opening documents in place` (`LSSupportsOpeningDocumentsInPlace`) = **NO**
+   - (Falls Xcode zusätzlich `Application supports iTunes file sharing` vorschlägt: **nicht** nötig.)
+
+Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbol → in der App-Reihe **Planory**
+(evtl. ganz rechts unter „Mehr“). Planory öffnet sich und fragt: **Rechnung / Angebot / Dokument / Plan**.
+
 ## Schritt 4 – Xcode: Version und Upload
 1. Links das blaue Projekt **App** → Target **App** → **General**.
 2. **Version** = `1.4`, **Build** = um 1 höher als beim letzten Upload.

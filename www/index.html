@@ -9073,6 +9073,87 @@ function _widgetAusfuehren(art, ziel, aktion) {
     (new Function(aktion.run))();   // dieselbe Aktion wie die Kachel im Schnellzugriff (feste Liste, kein Fremdtext)
   } catch (e) { console.warn('[Widget-Link]', e?.message || e); }
 }
+// ─── Datei aus anderer App („Teilen → Planory“, z. B. PDF aus Gmail) ─────────────
+// iOS/Android oeffnen Planory mit einer file://- bzw. content://-Adresse. Die Datei wird gelesen
+// (nur im Arbeitsspeicher) und dann gefragt, wohin sie soll – danach laeuft der normale Ablauf.
+let _geteilt = null, _geteiltT = null;
+const _GETEILT_TYP = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp', gif: 'image/gif' };
+function _dateiGeteilt(url) {
+  if (!/^(file|content):\/\//i.test(String(url || ''))) return false;
+  (async () => {
+    try {
+      const FS = window.Capacitor?.Plugins?.Filesystem;
+      if (!FS?.readFile) throw new Error('Filesystem fehlt');
+      let name = 'Datei'; try { name = decodeURIComponent(String(url).split('?')[0].split('/').pop()) || name; } catch (e) {}
+      const endung = (name.split('.').pop() || '').toLowerCase();
+      const r = await FS.readFile({ path: url });
+      const b64 = typeof r?.data === 'string' ? r.data : '';
+      const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      // Typ aus der Endung, sonst aus den ersten Bytes (Android liefert oft keinen Dateinamen)
+      let typ = _GETEILT_TYP[endung] || '';
+      if (!typ) {
+        const k = String.fromCharCode(...bytes.slice(0, 4));
+        typ = k === '%PDF' ? 'application/pdf' : (bytes[0] === 0xFF && bytes[1] === 0xD8) ? 'image/jpeg' : (bytes[0] === 0x89 && k.slice(1) === 'PNG') ? 'image/png' : '';
+        if (typ && !/\.[a-z0-9]{2,5}$/i.test(name)) name = (typ === 'application/pdf' ? 'Dokument.pdf' : typ === 'image/png' ? 'Bild.png' : 'Bild.jpg');
+      }
+      if (!/^(application\/pdf|image\/)/.test(typ)) { showToast('⚠️ Planory kann PDFs und Bilder übernehmen – diese Datei leider nicht.', 'warning', 5000); return; }
+      _geteilt = new File([bytes], name, { type: typ });
+      _geteiltWarte();
+    } catch (e) { console.warn('[Teilen]', e?.message || e); showToast('⚠️ Datei konnte nicht übernommen werden. Bitte in Planory über „Hochladen“ wählen.', 'warning', 5000); }
+  })();
+  return true;
+}
+function _geteiltWarte(n = 0) {
+  clearTimeout(_geteiltT);
+  if (!_geteilt) return;
+  const zu = el => el && getComputedStyle(el).display !== 'none';
+  if (currentUser && !_initialCloudLoad && !zu(document.getElementById('onboarding-overlay')) && !zu(document.getElementById('auth-overlay'))) { _geteiltZeigen(); return; }
+  if (n < 240) _geteiltT = setTimeout(() => _geteiltWarte(n + 1), 500);   // bis zu 2 Min. (z. B. erst anmelden)
+}
+function _geteiltZeigen() {
+  const f = _geteilt; if (!f) return;
+  const en = (_lang === 'en'), bild = /^image\//.test(f.type);
+  let m = document.getElementById('modal-geteilt');
+  if (!m) { m = document.createElement('div'); m.className = 'modal-overlay'; m.id = 'modal-geteilt'; document.body.appendChild(m); }
+  const kb = f.size > 1048576 ? (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+  const knopf = (ziel, icon, de, enT) => `<button type="button" class="btn btn-ghost" data-geteilt="${ziel}" onclick="_geteiltNach('${ziel}')" style="justify-content:flex-start;gap:10px;padding:12px 14px;width:100%"><span style="font-size:1.2rem">${icon}</span>${en ? enT : de}</button>`;
+  m.innerHTML = `<div class="modal" style="max-width:420px">
+    <div class="modal-title">${en ? 'Where should the file go?' : 'Wohin mit der Datei?'}</div>
+    <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:14px">
+      <span style="font-size:1.5rem">${bild ? '🖼️' : '📄'}</span><div style="min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.name)}</div><div style="font-size:0.78rem;color:var(--text3)">${bild ? (en ? 'Image' : 'Bild') : 'PDF'} · ${kb}</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${knopf('rechnung', '🧾', 'Als Rechnung erfassen', 'Add as invoice')}
+      ${knopf('angebot', '📋', 'Als Angebot erfassen', 'Add as quote')}
+      ${knopf('dokument', '📁', 'Zu den Dokumenten', 'Add to documents')}
+      ${knopf('plan', '📐', 'Als Plan / Grundriss', 'Add as floor plan')}
+      ${bild ? knopf('foto', '📷', 'Zu den Fotos', 'Add to photos') : ''}
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="_geteilt=null;closeModal('modal-geteilt')">${en ? 'Cancel' : 'Abbrechen'}</button></div>
+  </div>`;
+  openModal('modal-geteilt');
+}
+// Datei in das passende Datei-Feld legen und dessen normalen Ablauf starten
+function _geteiltInsFeld(id, f) {
+  const inp = document.getElementById(id); if (!inp) return false;
+  try { const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; } catch (e) { return false; }
+  inp.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
+}
+async function _geteiltNach(ziel) {
+  const f = _geteilt; if (!f) return;
+  if (!requireSub()) return;
+  _geteilt = null; closeModal('modal-geteilt');
+  await new Promise(r => setTimeout(r, 220));
+  if (ziel === 'rechnung') { openModal('modal-rechnung-scan'); _geteiltInsFeld('scan-file-input', f); }
+  else if (ziel === 'angebot') {
+    showPage('angebote'); openModal('modal-angebot-ki');
+    window._angKiDatei = f;
+    if (_geteiltInsFeld('ang-ki-file', f)) { try { await scanAngKI(); } catch (e) {} }
+  }
+  else if (ziel === 'dokument') { showPage('dokumente'); _geteiltInsFeld('datei-upload-input', f); }
+  else if (ziel === 'plan') { showPage('grundrisse'); openAddGrundrissModal(); _geteiltInsFeld('gr-bild-input', f); }
+  else if (ziel === 'foto') { showPage('fotos'); _geteiltInsFeld('foto-input', f); }
+}
 let _widgetWarteT = null;
 function _widgetWarte(n = 0) {
   clearTimeout(_widgetWarteT);
@@ -9090,8 +9171,8 @@ function _widgetWarte(n = 0) {
 (function _widgetStart() {
   if (!isNativeApp()) return;
   const App = window.Capacitor?.Plugins?.App;
-  try { App?.addListener?.('appUrlOpen', ev => { _widgetLink(ev && ev.url); }); } catch (e) {}
-  try { App?.getLaunchUrl?.().then(r => { if (r && r.url) _widgetLink(r.url); }).catch(() => {}); } catch (e) {}
+  try { App?.addListener?.('appUrlOpen', ev => { if (!_dateiGeteilt(ev && ev.url)) _widgetLink(ev && ev.url); }); } catch (e) {}
+  try { App?.getLaunchUrl?.().then(r => { if (r && r.url && !_dateiGeteilt(r.url)) _widgetLink(r.url); }).catch(() => {}); } catch (e) {}
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') _widgetPlanen(); });
 })();
 
@@ -18893,7 +18974,10 @@ function confirmAngKI() {
   document.getElementById('ang-notiz').value    = document.getElementById('ang-ki-notiz').value;
   document.getElementById('ang-edit-id').value  = '';
   const _fi = document.getElementById('ang-datei-input'); if (_fi) _fi.value = '';
-  _angNeu = []; _angBleiben = []; _angStart = []; _renderAngDatei();
+  // Eingelesene Datei (PDF/Foto) bleibt als Anhang beim Angebot – das Original soll spaeter einsehbar sein
+  const _kiDatei = document.getElementById('ang-ki-file')?.files?.[0] || window._angKiDatei || null;
+  window._angKiDatei = null;
+  _angNeu = _kiDatei ? [_kiDatei] : []; _angBleiben = []; _angStart = []; _renderAngDatei();
   _angVersionModus = false; _renderAngVersionen(null);
   closeModal('modal-angebot-ki'); resetAngKI();
   openModal('modal-angebot');
@@ -19238,6 +19322,7 @@ function _angFirmenZeigen(a, b) {
 }
 
 function resetAngKI() {
+  window._angKiDatei = null;
   ['ang-ki-text','ang-ki-beschr','ang-ki-anbieter','ang-ki-betrag','ang-ki-datum','ang-ki-gueltig','ang-ki-notiz'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
   document.getElementById('ang-ki-file').value = '';
   ['ang-ki-preview','ang-ki-result','ang-ki-loading'].forEach(id => document.getElementById(id).style.display='none');

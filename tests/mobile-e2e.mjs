@@ -4377,6 +4377,71 @@ await scenario('Website-Menü am Handy: Startseite dahinter scrollt nicht mit', 
   } finally { await d.ctx.close(); }
 });
 
+await scenario('Angebot einlesen (PDF): die Datei bleibt als Anhang beim Angebot und ist danach einsehbar', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.waitForFunction(() => typeof confirmAngKI === 'function' && Array.isArray(state?.angebote), null, { timeout: 15000 });
+    await p.evaluate(() => openModal('modal-angebot-ki'));
+    await p.setInputFiles('#ang-ki-file', { name: 'angebot-fenster.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\n%%EOF') });
+    const r = await p.evaluate(async () => {
+      document.getElementById('ang-ki-beschr').value = 'Fenster Erdgeschoss';
+      document.getElementById('ang-ki-anbieter').value = 'Fenster Huber GmbH';
+      document.getElementById('ang-ki-betrag').value = '18450';
+      const vorher = state.angebote.length;
+      confirmAngKI();
+      const anzeige = document.getElementById('ang-datei-info')?.textContent || '';
+      const kat = document.getElementById('ang-kat'); if (kat && kat.options.length > 1) kat.selectedIndex = 1;
+      await saveAngebot();
+      await new Promise(r => setTimeout(r, 600));
+      const neu = state.angebote.find(a => a.beschr === 'Fenster Erdgeschoss');
+      return { anzeige, vorher, nachher: state.angebote.length, dateien: (neu?.dateien || []).map(x => ({ name: x.name, type: x.type, url: !!x.url })) };
+    });
+    if (!/angebot-fenster\.pdf/.test(r.anzeige)) f.push('PDF nicht im Angebots-Fenster: ' + r.anzeige.slice(0, 80));
+    if (r.nachher !== r.vorher + 1) f.push('Angebot nicht gespeichert');
+    if (!r.dateien.length || r.dateien[0].type !== 'application/pdf' || !r.dateien[0].url) f.push('PDF-Anhang fehlt: ' + JSON.stringify(r.dateien));
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
+await scenario('Teilen → Planory (App 1.4): PDF aus anderer App übernehmen und wählen, wohin (Rechnung, Angebot, Dokument, Plan)', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.waitForFunction(() => typeof _dateiGeteilt === 'function' && Array.isArray(state?.angebote), null, { timeout: 15000 });
+    const r = await p.evaluate(async () => {
+      const pdf = btoa('%PDF-1.4\n1 0 obj<<>>endobj\n%%EOF');
+      window.Capacitor = { ...(window.Capacitor || {}), isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: { ...(window.Capacitor?.Plugins || {}), Filesystem: { readFile: async () => ({ data: pdf }) } } };
+      if (!currentUser) currentUser = { id: 'demo', email: 'demo@planory.at' };
+      const log = [];
+      window.scanAngKI = async () => log.push('angebot:' + document.getElementById('ang-ki-file').files[0]?.name);
+      window._processScanFile = async file => log.push('rechnung:' + file.name + ':' + file.type);
+      window.uploadDokument = inp => log.push('dokument:' + inp.files[0]?.name);
+      const warte = () => new Promise(r => setTimeout(r, 700));
+      const erkannt = _dateiGeteilt('file:///private/var/mobile/Inbox/Angebot%20Huber.pdf');
+      await warte();
+      const m = document.getElementById('modal-geteilt');
+      const zeigt = { offen: !!m?.classList.contains('open'), text: m?.textContent || '', foto: !!m?.querySelector('[data-geteilt="foto"]') };
+      await _geteiltNach('angebot'); await warte();
+      for (const z of ['rechnung', 'dokument', 'plan']) {
+        document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id)); await new Promise(r => setTimeout(r, 250));
+        _dateiGeteilt('file:///x/Angebot%20Huber.pdf'); await warte(); await _geteiltNach(z); await warte();
+        if (z === 'plan') log.push('plan:' + (document.getElementById('gr-bild-input').files[0]?.name || '') + ':' + document.getElementById('modal-grundriss-add').classList.contains('open'));
+      }
+      const fremd = _dateiGeteilt('planory://aktion/scan');
+      return { erkannt, zeigt, log, fremd };
+    });
+    if (!r.erkannt || r.fremd) f.push('Erkennung file:// falsch');
+    if (!r.zeigt.offen || !/Angebot Huber\.pdf/.test(r.zeigt.text) || !/Wohin/.test(r.zeigt.text)) f.push('Auswahl-Fenster fehlt: ' + r.zeigt.text.slice(0, 80));
+    if (r.zeigt.foto) f.push('Foto-Knopf bei PDF');
+    const soll = ['angebot:Angebot Huber.pdf', 'rechnung:Angebot Huber.pdf:application/pdf', 'dokument:Angebot Huber.pdf', 'plan:Angebot Huber.pdf:true'];
+    for (const s of soll) if (!r.log.includes(s)) f.push('fehlt: ' + s + ' (' + r.log.join(' | ') + ')');
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
 
 if (errors.length) results.push([false, 'Keine JavaScript-Fehler', errors.slice(0, 3).join(' · '), 0]);
 await ctx.close();
