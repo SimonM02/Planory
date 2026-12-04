@@ -1480,8 +1480,9 @@ try {
 
   .modal-overlay.open { display: flex; animation: fadeIn 0.18s ease; }
   /* Offenes Fenster: weder das Fenster noch der Hintergrund schiebt die Seite dahinter weiter */
-  .modal-overlay, .modal, .lightbox { overscroll-behavior: contain; }
+  .modal-overlay, .modal, .lightbox, .sidebar, #mobile-backdrop { overscroll-behavior: contain; }
   html.fenster-offen, html.fenster-offen body { overflow: hidden !important; }
+  #landing-overlay.menu-offen { overflow: hidden !important; }
   /* Erinnerung an Fälligkeiten (ruhiges Kärtchen statt Warn-Meldung) */
   .erinnerung { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 10070; width: min(360px, calc(100vw - 32px));
     background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 10px 30px rgba(17,21,31,0.16);
@@ -7602,9 +7603,26 @@ function openModal(id) {
 
 // Seite dahinter sperren, solange ein Fenster (oder die Foto-Ansicht) offen ist – sonst scrollte man
 // am Ende des Fensters „durch“ in die Seite darunter. Ein Beobachter erfasst alle Oeffnen/Schliessen.
+// Auch offene Menues (App-Seitenmenue am Handy, Website-Menue) sperren den Hintergrund.
+// iPhone/iPad ignorieren overflow:hidden auf html/body – dort wird der Body festgestellt
+// (position:fixed + gemerkte Scrollposition), danach exakt an dieselbe Stelle zurueck.
+let _sperreY = null;
 function _fensterSperre() {
-  const offen = !!document.querySelector('.modal-overlay.open:not(.closing), .lightbox.open, .probeabo.open');
-  document.documentElement.classList.toggle('fenster-offen', offen);
+  const offen = !!document.querySelector('.modal-overlay.open:not(.closing), .lightbox.open, .probeabo.open, .sidebar.mobile-open');
+  const html = document.documentElement, b = document.body;
+  // Startseite (eigener Scrollbereich): offenes Website-Menue sperrt nur diesen Bereich
+  const lp = document.getElementById('landing-overlay');
+  if (lp) { const m = !!lp.querySelector('.s-kopf.offen'); if (lp.classList.contains('menu-offen') !== m) lp.classList.toggle('menu-offen', m); }
+  if (offen && _sperreY === null) {
+    _sperreY = window.scrollY || html.scrollTop || 0;
+    html.classList.add('fenster-offen');
+    if (b) { b.style.position = 'fixed'; b.style.top = (-_sperreY) + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%'; }
+  } else if (!offen && _sperreY !== null) {
+    const y = _sperreY; _sperreY = null;
+    html.classList.remove('fenster-offen');
+    if (b) { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.width = ''; }
+    window.scrollTo(0, y);
+  }
 }
 try { new MutationObserver(() => _fensterSperre()).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
 function closeModal(id) {
