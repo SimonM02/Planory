@@ -149,6 +149,9 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   - Zurück-Taste über `_androidZurueck()`. Die Abo-Sperre wird dabei nie weggetippt.
   - Keine Vollzugriff-Fotoberechtigung (Google-Richtlinie), nur die System-Foto-Auswahl.
   - Upload-Schlüssel (`*.jks`) nie ins Repo.
+- **Live im Web seit 04.12.2026 (iPhone mit v1.4):** Ist ein Menü oder Fenster offen, steht der Hintergrund still
+  (`_fensterSperre`: Body `position:fixed` mit gemerkter Position, das ist iPhone-fest; gilt auch für `.sidebar.mobile-open`).
+  Website-Menü: `#landing-overlay.menu-offen`, die Unterseiten über `site.js`.
 - **Live im Web seit 02.12.2026 (iPhone mit v1.4):**
   - App-Registrierung: `emailRedirectTo: https://planory.at/?bestaetigt=app`. Die Seite zeigt „Zurück zur Planory-App“
     (`__appBestaetigt`). Die App meldet sich danach selbst an (`_bestaetigungWarten`), alle 4 s und beim Zurückkehren,
