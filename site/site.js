@@ -33,10 +33,10 @@
     var b = e.target.closest('[data-lang]');
     if (b) { lang = b.getAttribute('data-lang') === 'en' ? 'en' : 'de'; try { localStorage.setItem('planoryLang', lang); } catch (x) {} anwenden(); return; }
     var m = e.target.closest('[data-menu]');
-    if (m) { var k = m.closest('.s-kopf'); var auf = !k.classList.contains('offen'); k.classList.toggle('offen', auf); m.setAttribute('aria-expanded', auf ? 'true' : 'false'); return; }
+    if (m) { var k = m.closest('.s-kopf'); var auf = !k.classList.contains('offen'); k.classList.toggle('offen', auf); m.setAttribute('aria-expanded', auf ? 'true' : 'false'); document.documentElement.style.overflow = document.body.style.overflow = auf ? 'hidden' : ''; return; }
     // Menü schließt nach Klick auf einen Eintrag (Anker auf derselben Seite)
     var a = e.target.closest('.s-menu a');
-    if (a) { var kk = a.closest('.s-kopf'); kk.classList.remove('offen'); var mk = kk.querySelector('[data-menu]'); if (mk) mk.setAttribute('aria-expanded', 'false'); }
+    if (a) { var kk = a.closest('.s-kopf'); kk.classList.remove('offen'); document.documentElement.style.overflow = document.body.style.overflow = ''; var mk = kk.querySelector('[data-menu]'); if (mk) mk.setAttribute('aria-expanded', 'false'); }
   });
 
   // ── „Für iPhone laden“: Link kommt (wie in der App) vom Server, erscheint nur wenn vorhanden ──

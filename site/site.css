@@ -253,7 +253,7 @@ body.dark-mode .pl-site .s-fuss h2{color:#8f8a80!important}
   .pl-site .s-rechts{gap:10px}
   .pl-site .s-rechts .s-btn{min-height:40px;padding:0 14px;font-size:14.5px}
   .pl-site .s-menu-knopf{display:inline-flex}
-  .pl-site .s-kopf.offen .s-menu{display:block;border-top:1px solid var(--rule);padding:8px 20px 24px;max-height:calc(100vh - 64px);overflow-y:auto}
+  .pl-site .s-kopf.offen .s-menu{display:block;border-top:1px solid var(--rule);padding:8px 20px 24px;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
   .pl-site .s-menu a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--rule);font-weight:600;font-size:19px}
   .pl-site .s-menu a[aria-current=page]{color:var(--or)}
   .pl-site .s-menu .s-sprache{display:flex;margin-top:18px;font-size:14px}

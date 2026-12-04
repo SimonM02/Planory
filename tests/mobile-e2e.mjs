@@ -2682,7 +2682,8 @@ await scenario('Offenes Fenster: Seite dahinter scrollt nicht mit, danach wieder
   // ans Ende des Fensters und darueber hinaus wischen
   await page.mouse.move(195, 500);
   for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, 600); await page.waitForTimeout(40); }
-  const yOffen = await page.evaluate(() => window.scrollY);
+  // Seite ist waehrend der Sperre festgestellt (position:fixed, top = -Scrollposition)
+  const yOffen = await page.evaluate(() => Math.round(-document.body.getBoundingClientRect().top));
   await page.evaluate(() => closeModal('modal-tagebuch'));
   await page.waitForTimeout(400);
   const zu = await page.evaluate(() => ({ klasse: document.documentElement.classList.contains('fenster-offen'), y: window.scrollY }));
@@ -4319,6 +4320,60 @@ await scenario('App 1.4: Bestätigungslink ?bestaetigt=app zeigt im Browser „Z
     const da = await p.locator('#zur-app').count();
     const t = da ? await p.locator('#zur-app').innerText() : '';
     return da && /Planory-App/.test(t) ? (d.errors.length ? 'JS-Fehler: ' + d.errors[0] : '') : 'Karte fehlt';
+  } finally { await d.ctx.close(); }
+});
+
+await scenario('Offenes Menü oder Fenster: Hintergrund scrollt nicht mit, danach steht die Seite wieder an derselben Stelle', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.goto('https://planory.test/index.html?demo=planory2025', { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => typeof toggleMobileSidebar === 'function' && document.querySelector('.page.active'), null, { timeout: 15000 });
+    await p.waitForTimeout(800);
+    await p.evaluate(() => { const x = document.createElement('div'); x.id = 'test-lang'; x.style.height = '3000px'; document.querySelector('.page.active').appendChild(x); window.scrollTo(0, 400); });
+    const y0 = await p.evaluate(() => window.scrollY);
+    if (y0 < 300) f.push('Testseite nicht scrollbar: ' + y0);
+    // 1) Menue
+    await p.evaluate(() => toggleMobileSidebar());
+    await p.waitForTimeout(300);
+    const m = await p.evaluate(() => ({ fix: document.body.style.position, top: document.body.style.top }));
+    if (m.fix !== 'fixed' || m.top !== '-' + 400 + 'px') f.push('Menü sperrt nicht: ' + JSON.stringify(m));
+    await p.mouse.move(370, 600); await p.mouse.wheel(0, 600); await p.waitForTimeout(200);
+    const r1 = await p.evaluate(() => document.body.getBoundingClientRect().top);
+    if (Math.round(r1) !== -400) f.push('Hintergrund hat sich bewegt (Menü): ' + r1);
+    await p.evaluate(() => closeMobileSidebar()); await p.waitForTimeout(300);
+    const y1 = await p.evaluate(() => window.scrollY);
+    if (Math.abs(y1 - 400) > 2) f.push('Position nach Menü: ' + y1);
+    // 2) Fenster
+    await p.evaluate(() => openModal('modal-notiz')); await p.waitForTimeout(250);
+    await p.mouse.move(200, 120); await p.mouse.wheel(0, 600); await p.waitForTimeout(200);
+    const r2 = await p.evaluate(() => document.body.getBoundingClientRect().top);
+    if (Math.round(r2) !== -400) f.push('Hintergrund hat sich bewegt (Fenster): ' + r2);
+    await p.evaluate(() => closeModal('modal-notiz')); await p.waitForTimeout(400);
+    const y2 = await p.evaluate(() => window.scrollY);
+    if (Math.abs(y2 - 400) > 2) f.push('Position nach Fenster: ' + y2);
+    if (await p.evaluate(() => document.body.style.position)) f.push('Sperre bleibt hängen');
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
+await scenario('Website-Menü am Handy: Startseite dahinter scrollt nicht mit', async () => {
+  const d = await boot();
+  try {
+    const p = d.page;
+    await p.goto('https://planory.test/index.html', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#landing-overlay [data-menu]', { state: 'visible', timeout: 15000 });
+    await p.evaluate(() => { document.getElementById('landing-overlay').scrollTop = 500; });
+    await p.click('#landing-overlay [data-menu]'); await p.waitForTimeout(200);
+    const a = await p.evaluate(() => { const lp = document.getElementById('landing-overlay'); return { sperre: lp.classList.contains('menu-offen'), ov: getComputedStyle(lp).overflowY, top: lp.scrollTop }; });
+    await p.click('#landing-overlay [data-menu]'); await p.waitForTimeout(200);
+    const b = await p.evaluate(() => { const lp = document.getElementById('landing-overlay'); return { sperre: lp.classList.contains('menu-offen'), top: lp.scrollTop }; });
+    const f = [];
+    if (!a.sperre || a.ov !== 'hidden') f.push('nicht gesperrt: ' + JSON.stringify(a));
+    if (b.sperre || Math.abs(b.top - a.top) > 2) f.push('nach Schließen: ' + JSON.stringify(b));
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
   } finally { await d.ctx.close(); }
 });
 
