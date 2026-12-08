@@ -2810,8 +2810,18 @@ await scenario('Probeabo: ältere Konten wie bisher, beendetes Abo = Nur-Lesen, 
     if (!/Gratismonat bis 24\.11\.2026/.test(e.ende)) f.push('Hinweis Gratismonat fehlt: ' + e.ende);
     // iPhone-Abo-Prüfung nicht erreichbar → nicht aussperren (könnte ein zahlendes iPhone-Konto sein)
     await d.page.evaluate(() => { supa.auth.getSession = async () => ({ data: { session: { access_token: 'tok' } } }); });
+    // Rueckfall: dann direkt in der Tabelle apple_subscriptions nachsehen
+    await d.page.evaluate(() => { const orig = supa.from; window.__appleDb = { fehler: true };
+      supa.from = t => { if (t !== 'apple_subscriptions') return orig(t);
+        const o = { select() { return o; }, eq() { return o; }, maybeSingle: async () => window.__appleDb.fehler ? { data: null, error: { message: 'x' } } : { data: window.__appleDb.zeile, error: null } }; return o; }; });
     const g = await lauf('2026-10-25T08:00:00Z', null);
-    if (g.plan !== 'trial' || g.offen) f.push('Prüfung nicht erreichbar → gesperrt: ' + JSON.stringify(g));
+    if (g.plan !== 'trial' || g.offen) f.push('Prüfung UND Datenbank nicht erreichbar → gesperrt: ' + JSON.stringify(g));
+    await d.page.evaluate(() => { window.__appleDb = { fehler: false, zeile: null }; });
+    const h = await lauf('2026-10-25T08:00:00Z', null);
+    if (h.plan !== 'ohneAbo') f.push('Prüfung nicht erreichbar, kein iPhone-Abo → trotzdem frei (Fall David): ' + JSON.stringify(h));
+    await d.page.evaluate(() => { window.__appleDb = { fehler: false, zeile: { status: 'trialing', period_type: 'trial', expires_at: '2099-01-01T00:00:00Z', sandbox: false } }; });
+    const k = await lauf('2026-10-25T08:00:00Z', null);
+    if (k.plan !== 'pro' || k.offen) f.push('iPhone-Probeabo aus der Datenbank nicht erkannt: ' + JSON.stringify(k));
     if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
   } finally { await d.ctx.close(); }
   return f.join(' · ');
