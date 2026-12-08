@@ -8437,6 +8437,16 @@ async function probeaboDemo() {
 }
 // Web: Abo aus der iPhone-App (Apple/RevenueCat) ueber den Server pruefen.
 // null = Server nicht erreichbar; { apple:false, error } = RevenueCat gestoert (dann kein Apple-Abo annehmen).
+// Rueckfall: iPhone-Abo direkt aus der Tabelle (nur die eigene Zeile lesbar). null = nicht pruefbar.
+async function _appleAboAusDb() {
+  try {
+    const { data, error } = await supa.from('apple_subscriptions').select('status, expires_at, period_type, sandbox').eq('user_id', currentUser.id).maybeSingle();
+    if (error) return null;
+    if (!data || data.sandbox) return { apple: false };
+    const aktiv = ['active', 'trialing'].includes(data.status) && (!data.expires_at || Date.parse(data.expires_at) > Date.now());
+    return aktiv ? { apple: true, probe: data.status === 'trialing' || data.period_type === 'trial', bis: data.expires_at } : { apple: false, hatte: true };
+  } catch (e) { return null; }
+}
 async function _appleAboImWeb() {
   try {
     const { data: { session } } = await supa.auth.getSession();
@@ -8694,7 +8704,15 @@ async function _loadUserPlanImpl() {
       else if (a && a.hatte) window._hatteAbo = true;
       // Pruefung nicht erreichbar (kein Netz/Zeitueberschreitung): ein zahlendes iPhone-Konto NICHT
       // aussperren – vorerst Zugriff lassen, der naechste Abgleich korrigiert das (wie bei Supabase-Fehlern).
-      else if (!a && _probeaboRegel()) { if (!_subActive()) window._userPlan = 'trial'; freeEl.style.display = 'none'; return; }
+      else if (!a) {
+        // Server-Pruefung nicht erreichbar: direkt in der Datenbank nachsehen (der RevenueCat-Webhook
+        // traegt iPhone-Abos dort ein). Nur wenn AUCH das scheitert, vorerst Zugriff lassen.
+        const fb = await _appleAboAusDb();
+        if (currentUser?.id !== uid) return;
+        if (fb && fb.apple) { apple = fb; isPro = true; window._aboProbe = !!fb.probe; }
+        else if (fb && fb.hatte) window._hatteAbo = true;
+        else if (!fb && _probeaboRegel()) { if (!_subActive()) window._userPlan = 'trial'; freeEl.style.display = 'none'; return; }
+      }
     }
 
     if (isPro) {
