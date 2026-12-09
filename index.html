@@ -2474,6 +2474,53 @@ try {
     color: var(--text3);
   }
 
+
+  /* Planory-Symbole (eigener Satz, statt Emoji) */
+  svg.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  #planory-symbole .f { fill: rgba(255,159,28,.28); stroke: var(--accent); }
+  .nav-item .icon:has(svg.ico) { width: 20px; display: inline-flex; align-items: center; justify-content: center; opacity: 1; color: var(--text2); }
+  .nav-item.active .icon:has(svg.ico), .nav-item:hover .icon:has(svg.ico) { color: var(--text); }
+  /* ── Stil 2 „Weich & modern“ (eigenes Planory-Aussehen: gefüllte Felder, runde Formen, Pillen-Knöpfe) ── */
+  :root { --feld-bg:#eef1f5; --feld-bg-fokus:#ffffff; --r-feld:12px; }
+  body.dark-mode { --feld-bg:#222a3d; --feld-bg-fokus:#1a2030; }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay,#mobile-topbar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),select:not(.pl-move),textarea):not(.pl-iname):not(.pl-secname):not(.pl-idate):not(.tk-katname):not(#tk-kat-name):not([style*="background:transparent"]):not(.tk-add input):not(.pl-addrow input) {
+    background-color: var(--feld-bg) !important; border: 1.5px solid transparent !important; border-radius: var(--r-feld) !important;
+    box-shadow: none !important; transition: background-color .15s, box-shadow .15s, border-color .15s;
+  }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay,#mobile-topbar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select:not(.pl-move),textarea):not(.pl-iname):not(.pl-secname):not(.pl-idate):not(.tk-katname):not(#tk-kat-name):not([style*="background:transparent"]):not(.tk-add input):not(.pl-addrow input):focus {
+    background-color: var(--feld-bg-fokus) !important; border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(255,159,28,.18), 0 6px 16px rgba(255,159,28,.12) !important;
+  }
+  .form-row input:not([type=checkbox]):not([type=radio]), .form-row select { min-height: 44px; }
+  .form-row label { font-size: 0.7rem !important; letter-spacing: .07em; text-transform: uppercase; font-weight: 700 !important; color: var(--text3) !important; }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) select:not(.pl-move) {
+    -webkit-appearance: none !important; appearance: none !important; padding-right: 46px !important; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9f1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"), radial-gradient(circle, var(--accent-light) 12px, transparent 12.5px) !important;
+    background-size: 14px 14px, 26px 26px !important; background-position: right 15px center, right 9px center !important; background-repeat: no-repeat !important;
+  }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) :is(input[type=checkbox],input[type=radio]) {
+    -webkit-appearance: none !important; appearance: none !important; width: 22px !important; height: 22px !important; margin: 0; flex-shrink: 0;
+    border-radius: 50% !important; background: var(--surface) !important; box-shadow: inset 0 0 0 2px var(--border-strong) !important;
+    display: inline-grid !important; place-content: center; cursor: pointer; transition: background .15s, box-shadow .15s; vertical-align: middle;
+  }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=checkbox]:checked,
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=radio]:checked { background: var(--accent) !important; box-shadow: 0 3px 8px rgba(255,159,28,.35) !important; }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=checkbox]::after { content: ''; width: 9px; height: 5px; border: 2.4px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) scale(0); margin-top: -3px; transition: transform .16s cubic-bezier(.3,1.6,.6,1); }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=checkbox]:checked::after { transform: rotate(-45deg) scale(1); }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=radio]::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .15s; }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=radio]:checked::after { transform: scale(1); }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) :is(input[type=checkbox],input[type=radio]):focus-visible { box-shadow: 0 0 0 3px rgba(255,159,28,.3) !important; }
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay) input[type=date]::-webkit-calendar-picker-indicator {
+    cursor: pointer; opacity: .9; width: 18px; height: 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9f1c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.2' y='4.8' width='17.6' height='15.6' rx='3'/%3E%3Cpath d='M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6'/%3E%3C/svg%3E") center/18px no-repeat;
+  }
+  .btn.btn-primary, .btn.btn-ghost, .btn.btn-danger { border-radius: 999px !important; min-height: 40px; padding-left: 18px; padding-right: 18px; }
+  .btn.btn-primary { background: linear-gradient(180deg, #ffb240, var(--accent)) !important; color: #14202e !important; border: 0 !important; box-shadow: 0 6px 16px rgba(255,159,28,.32) !important; }
+  .btn.btn-primary:hover { box-shadow: 0 8px 20px rgba(255,159,28,.42) !important; transform: translateY(-1px); }
+  .btn.btn-primary:active, .btn.btn-ghost:active { transform: translateY(1px) scale(.98); }
+  .btn.btn-ghost { background: var(--surface) !important; border: 0 !important; box-shadow: 0 1px 2px rgba(20,32,46,.06), 0 2px 10px rgba(20,32,46,.07) !important; color: var(--text) !important; }
+  body.dark-mode .btn.btn-ghost { background: var(--surface2) !important; box-shadow: none !important; }
+  .btn.btn-danger { background: rgba(220,38,38,.1) !important; color: var(--danger) !important; border: 0 !important; box-shadow: none !important; }
+
 </style>
 <!-- Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2482,6 +2529,7 @@ try {
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" id="planory-symbole"><symbol id="i-start" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M9.5 20.5v-5.2a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3v5.2z"/><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.5 9v10a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 19V9"/></symbol><symbol id="i-budget" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2a8.8 8.8 0 0 1 8.8 8.8H12z"/><path d="M20.8 12A8.8 8.8 0 1 1 12 3.2"/></symbol><symbol id="i-ausgaben" viewBox="0 0 24 24"><rect x="2.8" y="5.8" width="18.4" height="13.4" rx="2.6"/><path d="M2.8 10h18.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="14" y="13" width="4.2" height="2.9" rx="1.2"/></symbol><symbol id="i-rechnung" viewBox="0 0 24 24"><path d="M6 3.2h12a.8.8 0 0 1 .8.8v16.6l-2.3-1.4-2.3 1.4-2.2-1.4-2.3 1.4-2.3-1.4-2.2 1.4V4a.8.8 0 0 1 .8-.8z"/><path d="M8.8 8h6.4M8.8 11.4h6.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.8" y="14.2" width="3.8" height="2.6" rx=".9"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8.2V6a2.5 2.5 0 0 1 2.5-2.5h2.2M15.8 3.5H18A2.5 2.5 0 0 1 20.5 6v2.2M20.5 15.8V18a2.5 2.5 0 0 1-2.5 2.5h-2.2M8.2 20.5H6A2.5 2.5 0 0 1 3.5 18v-2.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="7" y="7.5" width="10" height="9" rx="1.6"/><path d="M5.5 12h13"/></symbol><symbol id="i-angebote" viewBox="0 0 24 24"><rect x="4.8" y="4.5" width="14.4" height="16.3" rx="2.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.6" y="2.6" width="6.8" height="3.8" rx="1.3"/><path d="M8.4 11h7.2M8.4 14.6h4.6"/></symbol><symbol id="i-zahlungen" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="14.8" r="3"/></symbol><symbol id="i-zeitplan" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="6.6" y="12.4" width="6.6" height="2.6" rx="1.3"/><path d="M10.8 17.4h6.6"/></symbol><symbol id="i-aufgaben" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4"/><path d="m8 12.3 2.7 2.7 5.3-6"/></symbol><symbol id="i-helfer" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.2"/><path d="M3 19.6c.5-3.4 2.9-5.4 6-5.4s5.5 2 6 5.4"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="16.8" cy="9.2" r="2.6"/><path d="M16.6 14.6c2.4.1 4 1.7 4.4 4.6"/></symbol><symbol id="i-tagebuch" viewBox="0 0 24 24"><path d="M5.2 5.3A2.3 2.3 0 0 1 7.5 3h11.3v14.5H7.5a2.3 2.3 0 0 0-2.3 2.3z"/><path d="M5.2 19.8A2.2 2.2 0 0 0 7.4 22h11.4v-4.5"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9" y="6.6" width="6.4" height="3.4" rx="1.1"/></symbol><symbol id="i-fotos" viewBox="0 0 24 24"><path d="M3 8.6A2.1 2.1 0 0 1 5.1 6.5h2.3l1.4-2h6.4l1.4 2h2.3A2.1 2.1 0 0 1 21 8.6v9.3a2.1 2.1 0 0 1-2.1 2.1H5.1A2.1 2.1 0 0 1 3 17.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="13.1" r="3.5"/></symbol><symbol id="i-plaene" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2"/><path d="M3.2 12.4h7.4V3.2M14.6 12.4h6.2M10.6 16.4v4.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10.6" y="12.4" width="10.2" height="8.4" rx="0"/></symbol><symbol id="i-maengel" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M10.4 4.6a1.85 1.85 0 0 1 3.2 0l7.6 13.2a1.85 1.85 0 0 1-1.6 2.8H4.4a1.85 1.85 0 0 1-1.6-2.8z"/><path d="M12 9.4v4.4M12 16.9v.1"/></symbol><symbol id="i-wartung" viewBox="0 0 24 24"><path d="M14.8 3.6a5 5 0 0 0-5 6.5L3.7 16.2a2.2 2.2 0 0 0 3.1 3.1l6.1-6.1a5 5 0 0 0 6.5-5l-3 3-2.9-.5-.5-2.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5.3" cy="17.7" r="1.2"/></symbol><symbol id="i-kontakte" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="15.2" rx="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9.3" cy="10.4" r="2.5"/><path d="M5.8 16.4c.6-1.9 1.9-2.9 3.5-2.9s2.9 1 3.5 2.9M15 9.6h3M15 13h3"/></symbol><symbol id="i-dokumente" viewBox="0 0 24 24"><path d="M3 7.2a2 2 0 0 1 2-2h4l2.2 2.3H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M3 11h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-notizen" viewBox="0 0 24 24"><path d="M5.2 3.6h13.6a1.4 1.4 0 0 1 1.4 1.4v9.7l-5.5 5.7H5.2a1.4 1.4 0 0 1-1.4-1.4V5a1.4 1.4 0 0 1 1.4-1.4z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M14.7 20.4v-4.3a1.4 1.4 0 0 1 1.4-1.4h4.1z"/><path d="M7.6 8.6h8.8M7.6 12h5.6"/></symbol><symbol id="i-aufteilung" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2v17.6a8.8 8.8 0 0 0 0-17.6z"/></symbol><symbol id="i-entwicklung" viewBox="0 0 24 24"><path d="M3.6 3.6v14.6a2.2 2.2 0 0 0 2.2 2.2h14.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M7.2 16.4v-2.8l3.6-3.8 3 2.6 5-5.6v9.6z"/><path d="m7.2 13.6 3.6-3.8 3 2.6 5-5.6"/></symbol><symbol id="i-einstellungen" viewBox="0 0 24 24"><path d="M4 6.6h8.4M17.6 6.6H20M4 17.4h2.4M11.6 17.4H20"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="15" cy="6.6" r="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9" cy="17.4" r="2.6"/></symbol><symbol id="i-suche" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-projekt" viewBox="0 0 24 24"><path d="M3.2 20.6h17.6M5.8 20.6V10.2L12 5l6.2 5.2v10.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9.6" y="14.4" width="4.8" height="6.2" rx="1"/></symbol><symbol id="i-kran" viewBox="0 0 24 24"><path d="M15.4 20.8V4.4M18.6 20.8V4.4M13.4 20.8h7.2M5 4.4h16M7.6 4.4v3.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="5.8" y="7.6" width="3.6" height="3.4" rx=".8"/></symbol><symbol id="i-hilfe" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="8.8"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.4M12 16.8v.1"/></symbol><symbol id="i-abmelden" viewBox="0 0 24 24"><path d="M14.2 4.2H6.4A1.8 1.8 0 0 0 4.6 6v12a1.8 1.8 0 0 0 1.8 1.8h7.8"/><path d="M10.2 12h10.2M16.8 8.4l3.6 3.6-3.6 3.6"/></symbol><symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10" y="12.6" width="4" height="4" rx="1"/></symbol><symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m7 9.8 5 5 5-5"/></symbol></svg>
 
 <!-- ══════════════════════════════════════
      AUTH OVERLAY (Login / Register)
@@ -3137,59 +3185,59 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
   <div id="sync-status" style="padding:2px 16px 3px;font-size:0.67rem;min-height:18px;border-bottom:1px solid var(--border)"></div>
   <nav>
     <div class="nav-item" id="nav-suche" onclick="openSuche()">
-      <span class="icon">🔍</span><span data-i18n="nav_suche">Suchen</span><span class="suche-kbd" style="margin-left:auto;font-size:0.68rem;color:var(--text3);font-family:'JetBrains Mono',monospace">Strg K</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-suche"/></svg></span><span data-i18n="nav_suche">Suchen</span><span class="suche-kbd" style="margin-left:auto;font-size:0.68rem;color:var(--text3);font-family:'JetBrains Mono',monospace">Strg K</span>
     </div>
     <div class="nav-section" data-i18n="sec_uebersicht">Übersicht</div>
     <div class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard">
-      <span class="icon">🏗️</span><span data-i18n="nav_dashboard">Dashboard</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-start"/></svg></span><span data-i18n="nav_dashboard">Dashboard</span>
     </div>
 
 
     <div class="nav-section" data-module="finanzen" data-i18n="sec_finanzen">Finanzen</div>
     <div class="nav-item" onclick="showPage('kosten')" data-module="kosten" data-page="kosten">
-      <span class="icon">💶</span><span data-i18n="nav_kosten">Rechnungen &amp; Ausgaben</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ausgaben"/></svg></span><span data-i18n="nav_kosten">Rechnungen &amp; Ausgaben</span>
     </div>
     <div class="nav-item" onclick="showPage('budget')" data-module="budget" data-page="budget">
-      <span class="icon">📊</span><span data-i18n="nav_budget">Budget</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-budget"/></svg></span><span data-i18n="nav_budget">Budget</span>
     </div>
     <div class="nav-item nav-group" onclick="toggleNavGroup('grp-fin', this)">
-      <span class="icon">📈</span><span data-i18n="nav_grp_finanzen">Zahlungen &amp; Auswertungen</span><span class="nav-chevron">▸</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-entwicklung"/></svg></span><span data-i18n="nav_grp_finanzen">Zahlungen &amp; Auswertungen</span><span class="nav-chevron">▸</span>
     </div>
     <div id="grp-fin" class="nav-sub" style="display:none">
       <div class="nav-item" onclick="showPage('zahlungsplan')" data-module="zahlungsplan" data-page="zahlungsplan">
-        <span class="icon">📅</span><span data-i18n="nav_zahlungsplan">Zahlungstermine</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zahlungen"/></svg></span><span data-i18n="nav_zahlungsplan">Zahlungstermine</span>
       </div>
       <div class="nav-item" onclick="showPage('kostenchart')" data-module="kostenchart" data-page="kostenchart">
-        <span class="icon">📈</span><span data-i18n="nav_kostenchart">Kostenentwicklung</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-entwicklung"/></svg></span><span data-i18n="nav_kostenchart">Kostenentwicklung</span>
       </div>
       <div class="nav-item" onclick="showPage('kostenaufteilung')" data-module="kostenaufteilung" data-page="kostenaufteilung">
-        <span class="icon">👥</span><span data-i18n="nav_kostenaufteilung">Kostenaufteilung</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-aufteilung"/></svg></span><span data-i18n="nav_kostenaufteilung">Kostenaufteilung</span>
       </div>
     </div>
 
     <div class="nav-section" data-module="planung" data-i18n="sec_planung">Planung</div>
     <div class="nav-item" onclick="showPage('planung')" data-module="planung" data-page="planung">
-      <span class="icon">📆</span><span data-i18n="nav_planung">Zeitplan</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zeitplan"/></svg></span><span data-i18n="nav_planung">Zeitplan</span>
     </div>
     <div class="nav-item" onclick="showPage('angebote')" data-module="angebote" data-page="angebote">
-      <span class="icon">📋</span><span data-i18n="nav_angebote">Angebote</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-angebote"/></svg></span><span data-i18n="nav_angebote">Angebote</span>
     </div>
     <div class="nav-item" onclick="showPage('aufgaben')" data-module="aufgaben" data-page="aufgaben">
-      <span class="icon">✅</span><span data-i18n="nav_aufgaben">Aufgaben</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-aufgaben"/></svg></span><span data-i18n="nav_aufgaben">Aufgaben</span>
     </div>
     <div class="nav-item" onclick="showPage('helfer')" data-module="helfer" data-page="helfer">
-      <span class="icon">🤝</span><span data-i18n="nav_helfer">Helfer</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-helfer"/></svg></span><span data-i18n="nav_helfer">Helfer</span>
     </div>
 
     <div class="nav-section" data-module="tagebuch_gruppe" data-i18n="sec_tagebuch">Doku &amp; Fotos</div>
     <div class="nav-item" onclick="showPage('fotos')" data-module="fotos" data-page="fotos">
-      <span class="icon">📸</span><span data-i18n="nav_fotos">Fotos</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fotos"/></svg></span><span data-i18n="nav_fotos">Fotos</span>
     </div>
     <div class="nav-item" onclick="showPage('tagebuch')" data-module="tagebuch" data-page="tagebuch">
-      <span class="icon">📓</span><span data-i18n="nav_tagebuch">Bautagebuch</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tagebuch"/></svg></span><span data-i18n="nav_tagebuch">Bautagebuch</span>
     </div>
     <div class="nav-item" onclick="showPage('dokumente')" data-module="notizen" data-page="dokumente">
-      <span class="icon">📎</span><span data-i18n="nav_notizen">Notizen</span>
+      <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dokumente"/></svg></span><span data-i18n="nav_notizen">Notizen</span>
     </div>
 
     <div class="nav-item nav-group" onclick="toggleNavGroup('grp-mehr', this)" style="margin-top:6px">
@@ -3197,19 +3245,19 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div id="grp-mehr" class="nav-sub" style="display:none">
       <div class="nav-item" onclick="showPage('maengel')" data-module="maengel" data-page="maengel">
-        <span class="icon">⚠️</span><span data-i18n="nav_maengel">Mängel</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-maengel"/></svg></span><span data-i18n="nav_maengel">Mängel</span>
       </div>
       <div class="nav-item" onclick="showPage('kontakte')" data-module="kontakte" data-page="kontakte">
-        <span class="icon">👷</span><span data-i18n="nav_handwerker">Handwerker</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kontakte"/></svg></span><span data-i18n="nav_handwerker">Handwerker</span>
       </div>
       <div class="nav-item" onclick="showPage('grundrisse')" data-module="grundrisse" data-page="grundrisse">
-        <span class="icon">🗺️</span><span data-i18n="nav_grundrisse">Grundrisse</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plaene"/></svg></span><span data-i18n="nav_grundrisse">Grundrisse</span>
       </div>
       <div class="nav-item" onclick="showPage('dokumentation')" data-module="dokumentation" data-page="dokumentation">
-        <span class="icon">📐</span><span data-i18n="nav_doku">Leitungen &amp; Rohre</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kran"/></svg></span><span data-i18n="nav_doku">Leitungen &amp; Rohre</span>
       </div>
       <div class="nav-item" onclick="showPage('wartung')" data-module="wartung" data-page="wartung">
-        <span class="icon">🔧</span><span data-i18n="nav_wartung">Wartung</span>
+        <span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wartung"/></svg></span><span data-i18n="nav_wartung">Wartung</span>
       </div>
     </div>
   </nav>

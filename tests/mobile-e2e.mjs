@@ -4521,6 +4521,23 @@ await scenario('Angebote-Filter: Status (offen, angenommen, abgelaufen), Kategor
   } finally { await d.ctx.close(); }
 });
 
+if (process.env.SHOT_STIL) await scenario('Stil-Screenshots (nur bei SHOT_STIL)', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, dir = process.env.SHOT_STIL;
+    await p.waitForFunction(() => typeof showPage === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+    for (const dunkel of [false, true]) {
+      await p.evaluate(dk => document.body.classList.toggle('dark-mode', dk), dunkel);
+      const n = dunkel ? 'dunkel' : 'hell';
+      for (const pg of ['dashboard', 'kosten', 'angebote']) { await p.evaluate(x => { document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id)); showPage(x); window.scrollTo(0, 0); }, pg); await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${n}-${pg}.png` }); }
+      await p.evaluate(() => { showPage('kosten'); openModal('modal-kosten'); }); await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${n}-fenster.png` });
+      await p.evaluate(() => closeModal('modal-kosten')); await p.waitForTimeout(300);
+      await p.evaluate(() => toggleMobileSidebar()); await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${n}-menue.png` }); await p.evaluate(() => closeMobileSidebar());
+    }
+    return '';
+  } finally { await d.ctx.close(); }
+});
+
 
 if (errors.length) results.push([false, 'Keine JavaScript-Fehler', errors.slice(0, 3).join(' · '), 0]);
 await ctx.close();
