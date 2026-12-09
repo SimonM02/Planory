@@ -3144,7 +3144,7 @@ await scenario('Angebot: mehrere Fotos/PDFs anhängen, einzeln entfernen (Ablage
     const a1 = await p.evaluate(() => { const a = state.angebote[0]; return { n: a.dateien.length, namen: a.dateien.map(x => x.name), erster: a.datei && a.datei.path === a.dateien[0].path, hoch: __hoch, id: a.id,
       klammer: document.querySelector('#angebot-table .ang-klammer')?.textContent.replace(/\s+/g, '') || '' }; });
     if (a1.n !== 3 || a1.hoch !== 3 || !a1.erster) f.push('nach dem Speichern: ' + JSON.stringify(a1));
-    if (a1.klammer !== '3') f.push('Büroklammer zeigt „' + a1.klammer + '“');
+    if (a1.klammer !== '📎3') f.push('Büroklammer zeigt „' + a1.klammer + '“');
     // Fenster „Anhänge"
     const fen = await p.evaluate(id => { openAngebotDatei(id); const o = document.getElementById('modal-ang-anhaenge'); const r = { offen: o.classList.contains('open'), kacheln: o.querySelectorAll('#ang-anh-liste button').length }; closeModal('modal-ang-anhaenge'); return r; }, a1.id);
     if (!fen.offen || fen.kacheln !== 3) f.push('Fenster Anhänge: ' + JSON.stringify(fen));
@@ -3582,7 +3582,7 @@ await scenario('Info-Felder: geänderte Hinweise (Angebote, Ausgaben, Budget) er
     if (!r.weg || !r.gemerkt) f.push('weggeklickter neuer Hinweis kommt wieder bzw. wird nicht gemerkt');
     if (!/Planory spots duplicate invoices/.test(r.en)) f.push('Englischer Hinweis: ' + r.en);
     if (r.ki) f.push('noch „mit KI“ in der Beschriftung: ' + r.ki);
-    if (r.knopf.trim() !== 'Angebote vergleichen') f.push('Knopf im Reiter „Vergleich“: ' + r.knopf);
+    if (r.knopf.trim() !== '✨ Angebote vergleichen') f.push('Knopf im Reiter „Vergleich“: ' + r.knopf);
     if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
     return f.join(' · ');
   } finally { await d.ctx.close(); }
@@ -4540,35 +4540,6 @@ if (process.env.SHOT_STIL) await scenario('Stil-Screenshots (nur bei SHOT_STIL)'
     await p.waitForTimeout(600); await p.screenshot({ path: `${dir}/englisch-dashboard.png` });
     await p.evaluate(() => setLang('de'));
     return '';
-  } finally { await d.ctx.close(); }
-});
-
-await scenario('Eigene Symbole statt Emoji: Menü, Schnellzugriff, Module, Seitenknöpfe; alle Symbole vorhanden; Seiten-Hinweise DE+EN', async () => {
-  const d = await boot();
-  try {
-    const p = d.page, f = [];
-    await p.waitForFunction(() => typeof renderQuickAccess === 'function' && document.getElementById('planory-symbole'), null, { timeout: 15000 });
-    const r = await p.evaluate(() => {
-      const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
-      showPage('dashboard'); renderQuickAccess();
-      const text = sel => [...document.querySelectorAll(sel)].map(e => e.textContent).join(' ');
-      const nav = [...document.querySelectorAll('.sidebar .nav-item .icon')].filter(e => emoji.test(e.textContent)).length;
-      const qa = emoji.test(text('#qa-tiles .qt-ic'));
-      const mods = MODULES.filter(m => emoji.test(m.icon)).length + QUICK_ACTIONS.filter(a => emoji.test(a.icon)).length;
-      const kopf = [...document.querySelectorAll('.page-header button, .chart-tab')].filter(b => emoji.test(b.textContent.trim().slice(0, 2))).map(b => b.textContent.trim().slice(0, 14));
-      const ids = new Set([...document.querySelectorAll('#planory-symbole symbol')].map(x => x.id));
-      const fehlt = [...new Set([...document.documentElement.innerHTML.matchAll(/href="#(i-[a-z_]+)"/g)].map(m => m[1]))].filter(id => !ids.has(id));
-      const hints = Object.keys(PAGE_HINTS).filter(k => !PAGE_HINTS_EN[k]);
-      return { nav, qa, mods, kopf, fehlt, hints };
-    });
-    if (r.nav) f.push('Emoji im Menü: ' + r.nav);
-    if (r.qa) f.push('Emoji im Schnellzugriff');
-    if (r.mods) f.push('Emoji in MODULES/QUICK_ACTIONS: ' + r.mods);
-    if (r.kopf.length) f.push('Emoji auf Seitenknöpfen: ' + r.kopf.join(', '));
-    if (r.fehlt.length) f.push('Symbol fehlt: ' + r.fehlt.join(', '));
-    if (r.hints.length) f.push('Hinweis ohne EN: ' + r.hints.join(', '));
-    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
-    return f.join(' · ');
   } finally { await d.ctx.close(); }
 });
 

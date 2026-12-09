@@ -206,7 +206,7 @@ In this update:
 
 **Deutsch – „Neues in dieser Version":**
 ```
-• Neues Design: eigene Symbole, runde Felder und Knöpfe – in Hell und Dunkel
+• Neues Design: runde Felder, eigene Auswahlfelder und Knöpfe – in Hell und Dunkel
 • NEU: Teilen → Planory – PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken und wählen: Rechnung, Angebot, Dokument, Plan oder Foto
 • NEU: Filter bei Ausgaben (Art, nicht im Budget, Status, bezahlt von, Zeitraum, mit/ohne Beleg) und bei Angeboten (Status, Kategorie, Suche)
 • NEU: Suche über alles (🔍) und „Rückgängig“ nach dem Löschen
@@ -221,7 +221,7 @@ In this update:
 
 **English:**
 ```
-• New design: custom icons, rounded fields and buttons – in light and dark
+• New design: rounded fields, custom pickers and buttons – in light and dark
 • NEW: Share → Planory – send a PDF or photo straight from Gmail, Files and more to Planory and choose: invoice, quote, document, plan or photo
 • NEW: Filters for expenses (type, not in budget, status, paid by, period, with/without receipt) and for quotes (status, category, search)
 • NEW: Search everything (🔍) and "Undo" after deleting
