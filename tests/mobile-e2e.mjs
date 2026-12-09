@@ -4483,6 +4483,7 @@ await scenario('Ausgaben-Filter: Art, Status, Bezahlt von, Zeitraum, Beleg – m
     // gemerkt
     const gemerkt = await p.evaluate(() => JSON.parse(localStorage.getItem('planory_kfilter') || '{}'));
     if (gemerkt.beleg !== 'ohne') f.push('nicht gemerkt: ' + JSON.stringify(gemerkt));
+    if (process.env.SHOT_KF) { await p.evaluate(() => document.getElementById('kosten-filter-mehr').scrollIntoView()); await p.evaluate(() => window.scrollBy(0, -140)); await p.screenshot({ path: process.env.SHOT_KF }); }
     // Chip entfernt Filter
     await p.evaluate(() => document.querySelector('#kosten-filter-info .k-chip').click());
     if (await zeilen() !== 3) f.push('Chip entfernt nicht: ' + await zeilen());
