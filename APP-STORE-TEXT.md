@@ -1,3 +1,5 @@
+> ⚠️ Veraltet – maßgeblich ist `APPSTORE-TEXT.md` (Stand 12/2026).
+
 # App-Store-Texte (zum Reinkopieren)
 
 Fertige Texte für App Store Connect. Beim nächsten Einreichen einfach ins

@@ -83,28 +83,32 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
 1. Planory → **iOS-App** → **+ Version** → `1.4` → **Build** wählen → Verschlüsselung: **Nein**.
 2. **„Neue Funktionen“** (Deutsch):
    ```
-   • Angebote: mehrere Fotos/PDFs, Versionen nach Nachverhandlung und Angebote miteinander vergleichen – was ist weggefallen, was dazugekommen, wo haben sich Preise geändert
-   • Doppelte Rechnungen werden erkannt, bevor sie zweimal im Budget landen
-   • Mappe: alle Belege einer Kategorie als ein PDF (z. B. für Bank oder Förderung)
-   • NEU: Suche über alles – Firma, Stichwort oder Betrag
-   • NEU: „Rückgängig“ nach dem Löschen
-   • Beträge wie 18.359,56 € werden jetzt immer richtig übernommen
-   • Ruhiges „Demnächst fällig“ auf der Startseite und neuer Ladebildschirm
-   • Abmelden betrifft nur noch dieses Gerät
+   • Neues Design: eigene Symbole, runde Felder und Knöpfe – in Hell und Dunkel
+   • NEU: Teilen → Planory – PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken und wählen: Rechnung, Angebot, Dokument, Plan oder Foto
+   • NEU: Filter bei Ausgaben (Art, nicht im Budget, Status, bezahlt von, Zeitraum, mit/ohne Beleg) und bei Angeboten (Status, Kategorie, Suche)
+   • NEU: Suche über alles (🔍) und „Rückgängig“ nach dem Löschen
+   • Angebote: mehrere Fotos/PDFs, Versionen und Angebote vergleichen – beim Einlesen bleibt das Original-PDF als Anhang
+   • Doppelte Rechnungen werden erkannt; Mappe je Kategorie als ein PDF (z. B. für Bank oder Förderung)
+   • Bautagebuch: Stunden eintippen und „Gleiche Stunden für alle“
+   • Nach der E-Mail-Bestätigung bist du automatisch angemeldet
+   • Beträge wie 18.359,56 € werden richtig übernommen; bei offenem Menü oder Fenster scrollt der Hintergrund nicht mehr mit
+   • „Demnächst fällig“ auf der Startseite; Abmelden betrifft nur noch dieses Gerät
    • Viele kleine Verbesserungen und Fehlerbehebungen
    ```
    Mit Widgets zusätzlich ganz oben: `• NEU: Widgets für den Home-Bildschirm – Schnellzugriff und nächste Termine`
 
    Englisch:
    ```
-   • Quotes: several photos/PDFs, versions after renegotiation and compare quotes – what was removed, what was added, where prices changed
-   • Duplicate invoices are detected before they are counted twice
-   • Folder: all receipts of a category as one PDF (e.g. for your bank or a grant)
-   • NEW: search everything – company, keyword or amount
-   • NEW: "Undo" after deleting
-   • Amounts like 18,359.56 are now always taken over correctly
-   • Calm "Coming up" card on the home screen and new loading screen
-   • Signing out only affects this device
+   • New design: custom icons, rounded fields and buttons – in light and dark
+   • NEW: Share → Planory – send a PDF or photo straight from Gmail, Files and more to Planory and choose: invoice, quote, document, plan or photo
+   • NEW: Filters for expenses (type, not in budget, status, paid by, period, with/without receipt) and for quotes (status, category, search)
+   • NEW: Search everything (🔍) and "Undo" after deleting
+   • Quotes: several photos/PDFs, versions and quote comparison – when a quote is read in, the original PDF stays attached
+   • Duplicate invoices are detected; PDF folder per category (e.g. for your bank or a grant)
+   • Site diary: type in hours and "Same hours for everyone"
+   • You're signed in automatically after confirming your email
+   • Amounts like 18,359.56 are taken over correctly; when a menu or window is open, the background no longer scrolls
+   • "Coming up" on the home screen; signing out only affects this device
    • Many small improvements and bug fixes
    ```
    With widgets add at the top: `• NEW: Home Screen widgets – quick actions and upcoming dates`
@@ -112,7 +116,12 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
    ```
    Hello,
    Planory is a project-management app for adults building or renovating a house.
-   New in 1.4: quote versions and quote comparison, duplicate-invoice warning, search, undo after delete.
+   New in 1.4: new design (light/dark); filters for expenses and quotes; search; undo after delete;
+   quotes with several attachments, versions and quote comparison; duplicate-invoice warning; PDF folder
+   per category; site-diary hours; automatic sign-in after email confirmation.
+   Share to Planory: the app registers for PDF and image document types, so a PDF or photo can be sent
+   from another app (share sheet / "Open in Planory"). The user then chooses where to file it (invoice,
+   quote, document, plan or photo). Nothing is uploaded or analysed without the user's choice.
    AI features (invoice/quote scan, quote comparison, building advisor): before the FIRST transfer of any
    content to a third-party AI service, the app shows a one-time consent dialog ("Quick note … processed
    by an AI service – not for training", OK / Cancel). Cancel sends nothing. The provider (Anthropic, USA)

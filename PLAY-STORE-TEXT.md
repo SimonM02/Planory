@@ -35,16 +35,19 @@ KOSTEN & BUDGET IM GRIFF
 • Doppelte Rechnungen werden erkannt, bevor sie zweimal im Budget landen.
 • Kostenaufteilung: wer hat was bezahlt (z. B. Paar, Familie, Eltern)?
 • Zahlungstermine & Skonto-Fristen – zahle pünktlich und sichere dir bares Geld.
+• Eigenleistung oder Geschenke? Einfach bei der Ausgabe „nicht im Budget“ anhaken.
+• Filter bei Ausgaben: Art, Status, bezahlt von, Zeitraum, mit/ohne Beleg.
 
 ANGEBOTE VERGLEICHEN
 • Angebote erfassen und mehrere Versionen nach Nachverhandlungen speichern.
 • Angebote miteinander vergleichen: Was ist weggefallen, was dazugekommen, wo haben sich Preise geändert?
 • Aus einem angenommenen Angebot mit einem Tipp eine Rechnung machen.
+• Filter bei Angeboten: Status, Kategorie, Suche.
 
 PLANUNG & ORGANISATION
-• Zeitplan mit Bauphasen, Meilensteinen und Abhängigkeiten.
-• Aufgaben mit Erinnerungen – nichts geht mehr unter.
-• Helfer:innen und Eigenleistung im Blick.
+• Zeitplan mit Bauphasen und Meilensteinen.
+• Aufgaben mit Kategorien, Unteraufgaben und Erinnerungen – nichts geht mehr unter.
+• Helfer:innen-Planung: wer hilft wann auf der Baustelle?
 • Wartungsplan für Heizung, Wasser, Elektrik und mehr.
 
 DOKUMENTATION
@@ -52,6 +55,13 @@ DOKUMENTATION
 • Fotoalben, Grundrisse, Pläne und Dokumente an einem Ort.
 • Mängel erfassen und verfolgen.
 • Mappe als PDF: alle Belege einer Kategorie auf Knopfdruck, z. B. für Bank oder Förderung.
+
+PRAKTISCH IM ALLTAG
+• Suche über alles – Firma, Stichwort oder Betrag.
+• „Rückgängig“ nach dem Löschen.
+• Teilen → Planory: PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken – als Rechnung, Angebot, Dokument, Plan oder Foto.
+• Datenschutz-Modus: Beträge auf Knopfdruck verbergen.
+• Hell oder dunkel, Deutsch oder Englisch.
 
 ÜBERALL DABEI
 • Deine Daten werden sicher in der EU gespeichert und auf all deinen Geräten abgeglichen – Handy, Tablet und Browser (planory.at).
@@ -94,16 +104,19 @@ COSTS & BUDGET UNDER CONTROL
 • Duplicate invoices are detected before they are counted twice.
 • Cost split: who paid what (e.g. couple, family, parents)?
 • Payment dates & early-payment discounts – pay on time and save money.
+• Your own work or gifts? Just tick "not in budget" on the expense.
+• Expense filters: type, status, paid by, period, with/without receipt.
 
 COMPARE QUOTES
 • Record quotes and keep several versions after renegotiation.
 • Compare quotes: what was removed, what was added, where did prices change?
 • Turn an accepted quote into an invoice with one tap.
+• Quote filters: status, category, search.
 
 PLANNING & ORGANISATION
-• Schedule with phases, milestones and dependencies.
-• Tasks with reminders – nothing slips through.
-• Keep track of helpers and your own work.
+• Schedule with phases and milestones.
+• Tasks with categories, subtasks and reminders – nothing slips through.
+• Helper planning: who helps on site and when?
 • Maintenance plan for heating, water, electrics and more.
 
 DOCUMENTATION
@@ -111,6 +124,13 @@ DOCUMENTATION
 • Photo albums, floor plans, drawings and documents in one place.
 • Record and track defects.
 • PDF folder: all receipts of a category at the push of a button, e.g. for your bank or a grant.
+
+HANDY EVERY DAY
+• Search everything – company, keyword or amount.
+• "Undo" after deleting.
+• Share → Planory: send a PDF or photo from Gmail, Files and more straight to Planory – as an invoice, quote, document, plan or photo.
+• Privacy mode: hide amounts with one tap.
+• Light or dark, German or English.
 
 ALWAYS WITH YOU
 • Your data is stored securely in the EU and synced across all your devices – phone, tablet and browser (planory.at).
