@@ -4452,6 +4452,74 @@ await scenario('Teilen → Planory (App 1.4): PDF aus anderer App übernehmen un
   } finally { await d.ctx.close(); }
 });
 
+await scenario('Ausgaben-Filter: Art, Status, Bezahlt von, Zeitraum, Beleg – mit Summe, Chips zum Entfernen und gemerkt nach Neuladen', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.waitForFunction(() => typeof _kfSetzen === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+    const heute = new Date().toISOString().slice(0, 10), y = new Date().getFullYear();
+    await p.evaluate(([heute, y]) => {
+      localStorage.removeItem('planory_kfilter');
+      state.kosten = [
+        { id: 1, beschr: 'Ziegel', kat: 'Rohbau', betrag: 1000, netto: 1000, mwst: 0, datum: heute, status: 'Bezahlt', bezahltVon: 'Kredit', scanUrl: 'https://x/beleg.pdf' },
+        { id: 2, beschr: 'Eigenleistung Malen', kat: 'Innenausbau', betrag: 300, netto: 300, mwst: 0, datum: heute, status: 'Bezahlt', imBudget: false },
+        { id: 3, beschr: 'Fenster Anzahlung', kat: 'Fenster', betrag: 5000, netto: 5000, mwst: 0, datum: (y - 1) + '-06-01', status: 'Ausstehend', bezahltVon: 'Sarah' },
+      ];
+      state.zahlungspersonen = [{ id: 9, name: 'Kredit' }, { id: 8, name: 'Sarah' }];
+      showPage('kosten');
+    }, [heute, y]);
+    const zeilen = () => p.evaluate(() => [...document.querySelectorAll('#kosten-table tr')].map(r => r.textContent).filter(t => /Ziegel|Malen|Fenster/.test(t)).length);
+    const setz = (id, v) => p.evaluate(([id, v]) => { _kfUmschalten && document.getElementById('kosten-filter-mehr').style.display === 'none' && _kfUmschalten(); const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change')); }, [id, v]);
+    if (await zeilen() !== 3) f.push('Start: ' + await zeilen());
+    await setz('kf-art', 'nib'); if (await zeilen() !== 1) f.push('Art nicht im Budget: ' + await zeilen());
+    await setz('kf-art', ''); await setz('kf-status', 'Ausstehend'); if (await zeilen() !== 1) f.push('Status offen: ' + await zeilen());
+    await setz('kf-status', ''); await setz('kf-person', 'Kredit'); if (await zeilen() !== 1) f.push('Bezahlt von: ' + await zeilen());
+    await setz('kf-person', ''); await setz('kf-zeit', 'vorjahr'); if (await zeilen() !== 1) f.push('Zeitraum Vorjahr: ' + await zeilen());
+    await setz('kf-zeit', ''); await setz('kf-beleg', 'ohne'); if (await zeilen() !== 2) f.push('Ohne Beleg: ' + await zeilen());
+    const info = await p.evaluate(() => document.getElementById('kosten-filter-info').textContent);
+    if (!/2 Ausgaben/.test(info) || !/Ohne Beleg/.test(info)) f.push('Info/Chip: ' + info.slice(0, 80));
+    const zahl = await p.evaluate(() => document.getElementById('kosten-filter-zahl').textContent);
+    if (zahl !== '1') f.push('Zähler am Knopf: ' + zahl);
+    // gemerkt
+    const gemerkt = await p.evaluate(() => JSON.parse(localStorage.getItem('planory_kfilter') || '{}'));
+    if (gemerkt.beleg !== 'ohne') f.push('nicht gemerkt: ' + JSON.stringify(gemerkt));
+    // Chip entfernt Filter
+    await p.evaluate(() => document.querySelector('#kosten-filter-info .k-chip').click());
+    if (await zeilen() !== 3) f.push('Chip entfernt nicht: ' + await zeilen());
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
+await scenario('Angebote-Filter: Status (offen, angenommen, abgelaufen), Kategorie und Suche', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.waitForFunction(() => typeof _angFilterSetzen === 'function' && Array.isArray(state?.angebote), null, { timeout: 15000 });
+    await p.evaluate(() => {
+      localStorage.removeItem('planory_angfilter');
+      state.angebote = [
+        { id: 1, beschr: 'Fenster EG', anbieter: 'Huber', kat: 'Fenster', betrag: 18000, status: 'Ausstehend', gueltig: '2020-01-01' },
+        { id: 2, beschr: 'Dachstuhl', anbieter: 'Zimmerei', kat: 'Dach', betrag: 30000, status: 'Angenommen' },
+        { id: 3, beschr: 'Fenster OG', anbieter: 'Maier', kat: 'Fenster', betrag: 12000, status: 'In Verhandlung', gueltig: '2099-01-01' },
+      ];
+      showPage('angebote');
+    });
+    const n = () => p.evaluate(() => [...document.querySelectorAll('#angebot-table tr')].filter(r => /Fenster|Dachstuhl/.test(r.textContent)).length);
+    const setz = (id, v) => p.evaluate(([id, v]) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change')); }, [id, v]);
+    if (await n() !== 3) f.push('Start ' + await n());
+    await setz('ang-f-status', 'offen'); if (await n() !== 2) f.push('offen ' + await n());
+    await setz('ang-f-status', 'abgelaufen'); if (await n() !== 1) f.push('abgelaufen ' + await n());
+    await setz('ang-f-status', ''); await setz('ang-f-kat', 'Dach'); if (await n() !== 1) f.push('Kategorie ' + await n());
+    await setz('ang-f-kat', ''); await p.fill('#ang-f-suche', 'maier'); if (await n() !== 1) f.push('Suche ' + await n());
+    const info = await p.evaluate(() => document.getElementById('ang-f-info').textContent);
+    if (!/1 Angebot/.test(info)) f.push('Info: ' + info);
+    await p.evaluate(() => _angFilterLeeren()); if (await n() !== 3) f.push('Aufheben ' + await n());
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
 
 if (errors.length) results.push([false, 'Keine JavaScript-Fehler', errors.slice(0, 3).join(' · '), 0]);
 await ctx.close();

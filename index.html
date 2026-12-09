@@ -641,6 +641,13 @@ try {
   /* ── Ausgabenliste: Filter ── */
   .k-filter { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .k-filter select { font-size:0.82rem; padding:7px 10px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); cursor:pointer; max-width:200px; }
+  .k-filter-knopf { padding:7px 12px !important; font-size:0.82rem !important; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .k-filter-zahl { background:var(--accent); color:#14202e; border-radius:10px; font-size:0.7rem; font-weight:800; padding:1px 7px; }
+  .k-filter-mehr { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; padding:12px 18px; border-bottom:1px solid var(--border); background:var(--surface2); }
+  .k-filter-mehr label { display:flex; flex-direction:column; gap:4px; font-size:0.72rem; font-weight:700; color:var(--text2); }
+  .k-filter-mehr select, .k-filter-mehr input { font-size:0.85rem; padding:7px 10px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); min-width:150px; }
+  .k-chip { display:inline-flex; align-items:center; gap:4px; background:var(--accent-light); color:var(--text); border:1px solid var(--border); border-radius:14px; padding:2px 8px; margin:2px 4px 2px 0; font-size:0.78rem; cursor:pointer; }
+  @media (max-width:600px) { .k-filter-mehr label { flex:1 1 calc(50% - 8px); } .k-filter-mehr select, .k-filter-mehr input { min-width:0; width:100%; } }
   .k-filter-info { padding:8px 18px; font-size:0.82rem; color:var(--text2); border-bottom:1px solid var(--border); background:var(--surface2); }
   .k-filter-info strong { color:var(--text); }
   .k-filter-info button { margin-left:8px; background:none; border:none; color:var(--accent); font-weight:700; cursor:pointer; font-family:inherit; font-size:0.8rem; }
@@ -3416,7 +3423,17 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <div class="k-filter">
             <select id="kosten-filter-kat" data-noi18n onchange="renderKosten()" aria-label="Kategorie"></select>
             <input class="search-bar" id="kosten-search" placeholder="🔍 Suchen..." oninput="renderKosten()">
+            <button type="button" class="btn btn-ghost k-filter-knopf" id="kosten-filter-knopf" onclick="_kfUmschalten()" aria-expanded="false">⚙︎ Filter<span id="kosten-filter-zahl" class="k-filter-zahl" style="display:none"></span></button>
           </div>
+        </div>
+        <div id="kosten-filter-mehr" class="k-filter-mehr" style="display:none">
+          <label>Art<select id="kf-art" onchange="_kfSetzen()"><option value="">Alle</option><option value="budget">Im Budget</option><option value="nib">Nicht im Budget / Eigenleistung</option></select></label>
+          <label>Status<select id="kf-status" onchange="_kfSetzen()"><option value="">Alle</option><option value="Bezahlt">Bezahlt</option><option value="Ausstehend">Offen</option><option value="Storniert">Storniert</option></select></label>
+          <label>Bezahlt von<select id="kf-person" data-noi18n onchange="_kfSetzen()"></select></label>
+          <label>Zeitraum<select id="kf-zeit" onchange="_kfSetzen()"><option value="">Alle</option><option value="monat">Dieser Monat</option><option value="vormonat">Letzter Monat</option><option value="jahr">Dieses Jahr</option><option value="vorjahr">Letztes Jahr</option><option value="eigen">Eigener Zeitraum</option></select></label>
+          <label id="kf-eigen" style="display:none">Von – bis<span style="display:flex;gap:6px"><input type="date" id="kf-von" data-leer onchange="_kfSetzen()"><input type="date" id="kf-bis" data-leer onchange="_kfSetzen()"></span></label>
+          <label>Beleg<select id="kf-beleg" onchange="_kfSetzen()"><option value="">Alle</option><option value="mit">Mit Beleg</option><option value="ohne">Ohne Beleg</option></select></label>
+          <button type="button" class="btn btn-ghost" onclick="_kfLeeren()">Alle Filter aufheben</button>
         </div>
         <div id="kosten-filter-info" class="k-filter-info" style="display:none"></div>
         <table>
@@ -4007,6 +4024,12 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div id="ang-liste-view">
       <div class="table-wrap mobile-cards">
+        <div class="k-filter" style="padding:12px 18px;border-bottom:1px solid var(--border)">
+          <select id="ang-f-status" onchange="_angFilterSetzen()" aria-label="Status"><option value="">Alle Status</option><option value="offen">Offen / in Verhandlung</option><option value="Angenommen">Angenommen</option><option value="Abgelehnt">Abgelehnt</option><option value="Umgewandelt">Umgewandelt</option><option value="abgelaufen">Abgelaufen</option></select>
+          <select id="ang-f-kat" data-noi18n onchange="_angFilterSetzen()" aria-label="Kategorie"></select>
+          <input class="search-bar" id="ang-f-suche" placeholder="🔍 Suchen..." oninput="renderAngebote()">
+        </div>
+        <div id="ang-f-info" class="k-filter-info" style="display:none"></div>
         <table>
           <thead><tr><th class="hide-mobile">Datum</th><th>Gewerk / Beschreibung</th><th class="hide-mobile">Anbieter</th><th>Betrag</th><th>Status</th><th class="hide-mobile">Fälligkeit</th><th></th></tr></thead>
           <tbody id="angebot-table"></tbody>
@@ -9923,6 +9946,68 @@ async function deleteDrilldownKosten(id, katName) {
   _rueckgaengigAnbieten(_rg);
 }
 
+// ── Erweiterte Filter der Ausgabenliste (Art, Status, Bezahlt von, Zeitraum, Beleg) – pro Geraet gemerkt ──
+const _KF_KEY = 'planory_kfilter';
+function _kfLesen() { try { return JSON.parse(localStorage.getItem(_KF_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function _kfSchreiben(f) { try { localStorage.setItem(_KF_KEY, JSON.stringify(f)); } catch (e) {} }
+function _kfUmschalten() {
+  const m = document.getElementById('kosten-filter-mehr'), k = document.getElementById('kosten-filter-knopf'); if (!m) return;
+  const auf = m.style.display === 'none'; m.style.display = auf ? '' : 'none'; k?.setAttribute('aria-expanded', auf ? 'true' : 'false');
+  if (auf) _kfFelder(_kfLesen());
+}
+function _kfFelder(f) {
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  set('kf-art', f.art); set('kf-status', f.status); set('kf-person', f.person); set('kf-zeit', f.zeit); set('kf-von', f.von); set('kf-bis', f.bis); set('kf-beleg', f.beleg);
+  const e = document.getElementById('kf-eigen'); if (e) e.style.display = f.zeit === 'eigen' ? '' : 'none';
+}
+function _kfSetzen() {
+  const v = id => document.getElementById(id)?.value || '';
+  const f = { art: v('kf-art'), status: v('kf-status'), person: v('kf-person'), zeit: v('kf-zeit'), von: v('kf-von'), bis: v('kf-bis'), beleg: v('kf-beleg') };
+  if (f.zeit !== 'eigen') { f.von = ''; f.bis = ''; }
+  Object.keys(f).forEach(k => { if (!f[k]) delete f[k]; });
+  _kfSchreiben(f); _kfFelder(f); renderKosten();
+}
+function _kfLeeren() { _kfSchreiben({}); _kfFelder({}); renderKosten(); }
+function _kfWeg(key) { const f = _kfLesen(); delete f[key]; if (key === 'zeit') { delete f.von; delete f.bis; } _kfSchreiben(f); _kfFelder(f); renderKosten(); }
+function _kfPersonen(f) {
+  const sel = document.getElementById('kf-person'); if (!sel) return;
+  const namen = [...new Set([...(state.zahlungspersonen || []).map(p => p.name), ...state.kosten.map(k => k.bezahltVon)].filter(Boolean))];
+  sel.innerHTML = `<option value="">${esc(tt('Alle'))}</option>` + namen.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + `<option value="__ohne">${esc(tt('Ohne Angabe'))}</option>`;
+  sel.value = f.person || '';
+  const n = _kfChips(f).length, z = document.getElementById('kosten-filter-zahl');
+  if (z) { z.textContent = n; z.style.display = n ? '' : 'none'; }
+}
+function _kfZeitraum(f) {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth(), iso = x => x.toISOString().slice(0, 10);
+  if (f.zeit === 'monat') return [iso(new Date(Date.UTC(y, m, 1))), iso(new Date(Date.UTC(y, m + 1, 0)))];
+  if (f.zeit === 'vormonat') return [iso(new Date(Date.UTC(y, m - 1, 1))), iso(new Date(Date.UTC(y, m, 0)))];
+  if (f.zeit === 'jahr') return [y + '-01-01', y + '-12-31'];
+  if (f.zeit === 'vorjahr') return [(y - 1) + '-01-01', (y - 1) + '-12-31'];
+  if (f.zeit === 'eigen') return [f.von || '0000-01-01', f.bis || '9999-12-31'];
+  return null;
+}
+function _kfPasst(k, f) {
+  if (f.art === 'budget' && !_imBudget(k)) return false;
+  if (f.art === 'nib' && (k.status === 'Storniert' || _imBudget(k))) return false;
+  if (f.status && (k.status || 'Bezahlt') !== f.status) return false;
+  if (f.person && (f.person === '__ohne' ? !!k.bezahltVon : k.bezahltVon !== f.person)) return false;
+  const z = _kfZeitraum(f); if (z) { const dt = String(k.datum || '').slice(0, 10); if (!dt || dt < z[0] || dt > z[1]) return false; }
+  if (f.beleg === 'mit' && !(k.scanUrl || k.scanData)) return false;
+  if (f.beleg === 'ohne' && (k.scanUrl || k.scanData)) return false;
+  return true;
+}
+function _kfChips(f) {
+  const T = { art: { budget: 'Im Budget', nib: 'Nicht im Budget / Eigenleistung' }, status: { Bezahlt: 'Bezahlt', Ausstehend: 'Offen', Storniert: 'Storniert' },
+    zeit: { monat: 'Dieser Monat', vormonat: 'Letzter Monat', jahr: 'Dieses Jahr', vorjahr: 'Letztes Jahr', eigen: 'Eigener Zeitraum' }, beleg: { mit: 'Mit Beleg', ohne: 'Ohne Beleg' } };
+  const chip = (key, text) => `<span class="k-chip" onclick="_kfWeg('${key}')" role="button" title="${esc(tt('Filter entfernen'))}">${esc(text)} ✕</span>`;
+  const out = [];
+  if (f.art) out.push(chip('art', tt(T.art[f.art] || f.art)));
+  if (f.status) out.push(chip('status', tt(T.status[f.status] || f.status)));
+  if (f.person) out.push(chip('person', f.person === '__ohne' ? tt('Bezahlt von: ohne Angabe') : tt('Bezahlt von') + ': ' + f.person));
+  if (f.zeit) out.push(chip('zeit', f.zeit === 'eigen' ? `${f.von ? fmtDate(f.von) : '…'} – ${f.bis ? fmtDate(f.bis) : '…'}` : tt(T.zeit[f.zeit])));
+  if (f.beleg) out.push(chip('beleg', tt(T.beleg[f.beleg])));
+  return out;
+}
 function renderKosten() {
   const search = (document.getElementById('kosten-search')?.value || '').toLowerCase();
   // Kategorie-Filter: Liste aus Budget-Kategorien + allen genutzten Kategorien (auch „ohne Kategorie")
@@ -9938,17 +10023,20 @@ function renderKosten() {
       (ohne ? `<option value="__ohne" ${filterKat === '__ohne' ? 'selected' : ''}>${esc(tt('Ohne Kategorie'))}</option>` : '');
     fSel.value = filterKat;
   }
+  const kf = _kfLesen(); _kfPersonen(kf);
   const items = state.kosten.filter(k =>
-    (!filterKat || (filterKat === '__ohne' ? !k.kat : k.kat === filterKat)) &&
+    (!filterKat || (filterKat === '__ohne' ? !k.kat : k.kat === filterKat)) && _kfPasst(k, kf) &&
     ((k.beschr || '').toLowerCase().includes(search) || (k.kat || '').toLowerCase().includes(search) || _katName(k.kat || '').toLowerCase().includes(search) || (k.anbieter||'').toLowerCase().includes(search))
   );
   const fInfo = document.getElementById('kosten-filter-info');
   if (fInfo) {
-    const gefiltert = filterKat || search;
+    const chips = _kfChips(kf);
+    const gefiltert = filterKat || search || chips.length;
     fInfo.style.display = gefiltert ? '' : 'none';
     if (gefiltert) {
       const summe = items.filter(k => k.status !== 'Storniert').reduce((s2, k) => s2 + (parseFloat(k.betrag) || 0), 0);
-      fInfo.innerHTML = `${items.length} ${tt(items.length === 1 ? 'Ausgabe' : 'Ausgaben')} · <strong data-private>${fmt(summe)}</strong>` +
+      fInfo.innerHTML = (chips.length ? `<div style="margin-bottom:4px">${chips.join('')}</div>` : '') +
+        `${items.length} ${tt(items.length === 1 ? 'Ausgabe' : 'Ausgaben')} · <strong data-private>${fmt(summe)}</strong>` +
         (filterKat ? ` <button type="button" onclick="openMappe(document.getElementById('kosten-filter-kat').value)">📁 ${esc(tt('Mappe als PDF'))}</button>` +
                      ` <button type="button" onclick="document.getElementById('kosten-filter-kat').value='';renderKosten()">✕ ${esc(tt('Filter aufheben'))}</button>` : '');
     }
@@ -9977,7 +10065,7 @@ function renderKosten() {
   const tbody = document.getElementById('kosten-table');
   if (items.length === 0) {
     // Bei aktiver Suche "Keine Treffer" statt "Noch keine Ausgaben" (wirkte, als waeren Daten weg)
-    tbody.innerHTML = ((search || filterKat) && state.kosten.length)
+    tbody.innerHTML = ((search || filterKat || _kfChips(kf).length) && state.kosten.length)
       ? `<tr><td colspan="8"><div class="empty"><div class="icon">🔍</div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`
       : `<tr><td colspan="8"><div class="empty"><div class="icon">💶</div><p>Noch keine Ausgaben erfasst</p></div></td></tr>`;
   } else {
@@ -19347,6 +19435,16 @@ function resetAngKI() {
   document.getElementById('ang-ki-save-btn').style.display = 'none';
 }
 
+function _angFilterSetzen() {
+  const f = { status: document.getElementById('ang-f-status')?.value || '', kat: document.getElementById('ang-f-kat')?.value || '' };
+  try { localStorage.setItem('planory_angfilter', JSON.stringify(f)); } catch (e) {}
+  renderAngebote();
+}
+function _angFilterLeeren() {
+  try { localStorage.removeItem('planory_angfilter'); } catch (e) {}
+  const s2 = document.getElementById('ang-f-suche'); if (s2) s2.value = '';
+  renderAngebote();
+}
 function renderAngebote() {
   state.angebote = state.angebote || [];
   refreshAllKatSelects('', ['ang-kat','zp-kat']);
@@ -19370,8 +19468,40 @@ function renderAngebote() {
     return;
   }
 
+  // Filter (Status, Kategorie, Suche) – Status/Kategorie pro Geraet gemerkt
+  let af = {}; try { af = JSON.parse(localStorage.getItem('planory_angfilter') || '{}') || {}; } catch (e) {}
+  const kSel = document.getElementById('ang-f-kat');
+  if (kSel) {
+    const genutzt = [...new Set(state.angebote.map(a => a.kat).filter(Boolean))];
+    kSel.innerHTML = `<option value="">${esc(tt('Alle Kategorien'))}</option>` + genutzt.map(n => `<option value="${esc(n)}">${esc(_katName(n))}</option>`).join('');
+    kSel.value = genutzt.includes(af.kat) ? af.kat : '';
+  }
+  const sSel = document.getElementById('ang-f-status'); if (sSel) sSel.value = af.status || '';
+  const such = (document.getElementById('ang-f-suche')?.value || '').toLowerCase();
+  const heute0 = new Date(); heute0.setHours(0, 0, 0, 0);
+  const passt = a => {
+    if (af.kat && a.kat !== af.kat) return false;
+    if (af.status === 'offen' && !(a.status === 'Ausstehend' || a.status === 'In Verhandlung')) return false;
+    if (af.status === 'abgelaufen' && !(a.gueltig && new Date(a.gueltig) < heute0 && (a.status === 'Ausstehend' || a.status === 'In Verhandlung'))) return false;
+    if (af.status && !['offen', 'abgelaufen'].includes(af.status) && a.status !== af.status) return false;
+    if (such && ![a.beschr, a.anbieter, a.kat, a.notiz].some(x => String(x || '').toLowerCase().includes(such))) return false;
+    return true;
+  };
+  const liste = state.angebote.filter(passt);
+  const aInfo = document.getElementById('ang-f-info');
+  if (aInfo) {
+    const an = !!(af.kat || af.status || such);
+    aInfo.style.display = an ? '' : 'none';
+    if (an) aInfo.innerHTML = `${liste.length} ${tt(liste.length === 1 ? 'Angebot' : 'Angebote')} · <strong data-private>${fmt(liste.reduce((s2, a) => s2 + (parseFloat(a.betrag) || 0), 0))}</strong> <button type="button" onclick="_angFilterLeeren()">✕ ${esc(tt('Filter aufheben'))}</button>`;
+  }
+  if (!liste.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon">🔍</div><p>${_lang === 'en' ? 'No matches – adjust search or filter.' : 'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`;
+    if (_angView === 'vergleich') renderAngVergleich();
+    return;
+  }
+
   const statusBadge = { Ausstehend: 'badge-yellow', Angenommen: 'badge-green', Abgelehnt: 'badge-red', 'In Verhandlung': 'badge-blue', Umgewandelt: 'badge-gray' };
-  tbody.innerHTML = [...state.angebote].reverse().map(a => {
+  tbody.innerHTML = [...liste].reverse().map(a => {
     const now      = new Date(); now.setHours(0,0,0,0);
     const gueltigD = a.gueltig ? new Date(a.gueltig) : null;
     const isExpired = gueltigD && gueltigD < now && a.status === 'Ausstehend';
