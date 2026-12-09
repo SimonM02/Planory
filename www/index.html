@@ -2477,6 +2477,12 @@ try {
 
   /* Planory-Symbole (eigener Satz, statt Emoji) */
   svg.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  button svg.ico { width: 17px; height: 17px; display: inline-block; vertical-align: -3px; flex-shrink: 0; }
+  .btn svg.ico, .chart-tab svg.ico { margin-right: 1px; }
+  .empty .icon svg.ico { width: 42px; height: 42px; margin: 0 auto; stroke-width: 1.5; opacity: .85; }
+  .qt-ic svg.ico { width: 24px; height: 24px; }
+  .suche-treffer svg.ico, #ob-modules svg.ico, .modul-liste svg.ico { width: 20px; height: 20px; }
+  span svg.ico { display: inline-block; vertical-align: -4px; }
   #planory-symbole .f { fill: rgba(255,159,28,.28); stroke: var(--accent); }
   .nav-item .icon:has(svg.ico) { width: 20px; display: inline-flex; align-items: center; justify-content: center; opacity: 1; color: var(--text2); }
   .nav-item.active .icon:has(svg.ico), .nav-item:hover .icon:has(svg.ico) { color: var(--text); }
@@ -2529,7 +2535,7 @@ try {
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" id="planory-symbole"><symbol id="i-start" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M9.5 20.5v-5.2a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3v5.2z"/><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.5 9v10a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 19V9"/></symbol><symbol id="i-budget" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2a8.8 8.8 0 0 1 8.8 8.8H12z"/><path d="M20.8 12A8.8 8.8 0 1 1 12 3.2"/></symbol><symbol id="i-ausgaben" viewBox="0 0 24 24"><rect x="2.8" y="5.8" width="18.4" height="13.4" rx="2.6"/><path d="M2.8 10h18.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="14" y="13" width="4.2" height="2.9" rx="1.2"/></symbol><symbol id="i-rechnung" viewBox="0 0 24 24"><path d="M6 3.2h12a.8.8 0 0 1 .8.8v16.6l-2.3-1.4-2.3 1.4-2.2-1.4-2.3 1.4-2.3-1.4-2.2 1.4V4a.8.8 0 0 1 .8-.8z"/><path d="M8.8 8h6.4M8.8 11.4h6.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.8" y="14.2" width="3.8" height="2.6" rx=".9"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8.2V6a2.5 2.5 0 0 1 2.5-2.5h2.2M15.8 3.5H18A2.5 2.5 0 0 1 20.5 6v2.2M20.5 15.8V18a2.5 2.5 0 0 1-2.5 2.5h-2.2M8.2 20.5H6A2.5 2.5 0 0 1 3.5 18v-2.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="7" y="7.5" width="10" height="9" rx="1.6"/><path d="M5.5 12h13"/></symbol><symbol id="i-angebote" viewBox="0 0 24 24"><rect x="4.8" y="4.5" width="14.4" height="16.3" rx="2.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.6" y="2.6" width="6.8" height="3.8" rx="1.3"/><path d="M8.4 11h7.2M8.4 14.6h4.6"/></symbol><symbol id="i-zahlungen" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="14.8" r="3"/></symbol><symbol id="i-zeitplan" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="6.6" y="12.4" width="6.6" height="2.6" rx="1.3"/><path d="M10.8 17.4h6.6"/></symbol><symbol id="i-aufgaben" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4"/><path d="m8 12.3 2.7 2.7 5.3-6"/></symbol><symbol id="i-helfer" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.2"/><path d="M3 19.6c.5-3.4 2.9-5.4 6-5.4s5.5 2 6 5.4"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="16.8" cy="9.2" r="2.6"/><path d="M16.6 14.6c2.4.1 4 1.7 4.4 4.6"/></symbol><symbol id="i-tagebuch" viewBox="0 0 24 24"><path d="M5.2 5.3A2.3 2.3 0 0 1 7.5 3h11.3v14.5H7.5a2.3 2.3 0 0 0-2.3 2.3z"/><path d="M5.2 19.8A2.2 2.2 0 0 0 7.4 22h11.4v-4.5"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9" y="6.6" width="6.4" height="3.4" rx="1.1"/></symbol><symbol id="i-fotos" viewBox="0 0 24 24"><path d="M3 8.6A2.1 2.1 0 0 1 5.1 6.5h2.3l1.4-2h6.4l1.4 2h2.3A2.1 2.1 0 0 1 21 8.6v9.3a2.1 2.1 0 0 1-2.1 2.1H5.1A2.1 2.1 0 0 1 3 17.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="13.1" r="3.5"/></symbol><symbol id="i-plaene" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2"/><path d="M3.2 12.4h7.4V3.2M14.6 12.4h6.2M10.6 16.4v4.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10.6" y="12.4" width="10.2" height="8.4" rx="0"/></symbol><symbol id="i-maengel" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M10.4 4.6a1.85 1.85 0 0 1 3.2 0l7.6 13.2a1.85 1.85 0 0 1-1.6 2.8H4.4a1.85 1.85 0 0 1-1.6-2.8z"/><path d="M12 9.4v4.4M12 16.9v.1"/></symbol><symbol id="i-wartung" viewBox="0 0 24 24"><path d="M14.8 3.6a5 5 0 0 0-5 6.5L3.7 16.2a2.2 2.2 0 0 0 3.1 3.1l6.1-6.1a5 5 0 0 0 6.5-5l-3 3-2.9-.5-.5-2.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5.3" cy="17.7" r="1.2"/></symbol><symbol id="i-kontakte" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="15.2" rx="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9.3" cy="10.4" r="2.5"/><path d="M5.8 16.4c.6-1.9 1.9-2.9 3.5-2.9s2.9 1 3.5 2.9M15 9.6h3M15 13h3"/></symbol><symbol id="i-dokumente" viewBox="0 0 24 24"><path d="M3 7.2a2 2 0 0 1 2-2h4l2.2 2.3H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M3 11h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-notizen" viewBox="0 0 24 24"><path d="M5.2 3.6h13.6a1.4 1.4 0 0 1 1.4 1.4v9.7l-5.5 5.7H5.2a1.4 1.4 0 0 1-1.4-1.4V5a1.4 1.4 0 0 1 1.4-1.4z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M14.7 20.4v-4.3a1.4 1.4 0 0 1 1.4-1.4h4.1z"/><path d="M7.6 8.6h8.8M7.6 12h5.6"/></symbol><symbol id="i-aufteilung" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2v17.6a8.8 8.8 0 0 0 0-17.6z"/></symbol><symbol id="i-entwicklung" viewBox="0 0 24 24"><path d="M3.6 3.6v14.6a2.2 2.2 0 0 0 2.2 2.2h14.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M7.2 16.4v-2.8l3.6-3.8 3 2.6 5-5.6v9.6z"/><path d="m7.2 13.6 3.6-3.8 3 2.6 5-5.6"/></symbol><symbol id="i-einstellungen" viewBox="0 0 24 24"><path d="M4 6.6h8.4M17.6 6.6H20M4 17.4h2.4M11.6 17.4H20"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="15" cy="6.6" r="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9" cy="17.4" r="2.6"/></symbol><symbol id="i-suche" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-projekt" viewBox="0 0 24 24"><path d="M3.2 20.6h17.6M5.8 20.6V10.2L12 5l6.2 5.2v10.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9.6" y="14.4" width="4.8" height="6.2" rx="1"/></symbol><symbol id="i-kran" viewBox="0 0 24 24"><path d="M15.4 20.8V4.4M18.6 20.8V4.4M13.4 20.8h7.2M5 4.4h16M7.6 4.4v3.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="5.8" y="7.6" width="3.6" height="3.4" rx=".8"/></symbol><symbol id="i-hilfe" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="8.8"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.4M12 16.8v.1"/></symbol><symbol id="i-abmelden" viewBox="0 0 24 24"><path d="M14.2 4.2H6.4A1.8 1.8 0 0 0 4.6 6v12a1.8 1.8 0 0 0 1.8 1.8h7.8"/><path d="M10.2 12h10.2M16.8 8.4l3.6 3.6-3.6 3.6"/></symbol><symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10" y="12.6" width="4" height="4" rx="1"/></symbol><symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m7 9.8 5 5 5-5"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" id="planory-symbole"><symbol id="i-start" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M9.5 20.5v-5.2a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3v5.2z"/><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.5 9v10a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 19V9"/></symbol><symbol id="i-budget" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2a8.8 8.8 0 0 1 8.8 8.8H12z"/><path d="M20.8 12A8.8 8.8 0 1 1 12 3.2"/></symbol><symbol id="i-ausgaben" viewBox="0 0 24 24"><rect x="2.8" y="5.8" width="18.4" height="13.4" rx="2.6"/><path d="M2.8 10h18.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="14" y="13" width="4.2" height="2.9" rx="1.2"/></symbol><symbol id="i-rechnung" viewBox="0 0 24 24"><path d="M6 3.2h12a.8.8 0 0 1 .8.8v16.6l-2.3-1.4-2.3 1.4-2.2-1.4-2.3 1.4-2.3-1.4-2.2 1.4V4a.8.8 0 0 1 .8-.8z"/><path d="M8.8 8h6.4M8.8 11.4h6.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.8" y="14.2" width="3.8" height="2.6" rx=".9"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8.2V6a2.5 2.5 0 0 1 2.5-2.5h2.2M15.8 3.5H18A2.5 2.5 0 0 1 20.5 6v2.2M20.5 15.8V18a2.5 2.5 0 0 1-2.5 2.5h-2.2M8.2 20.5H6A2.5 2.5 0 0 1 3.5 18v-2.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="7" y="7.5" width="10" height="9" rx="1.6"/><path d="M5.5 12h13"/></symbol><symbol id="i-angebote" viewBox="0 0 24 24"><rect x="4.8" y="4.5" width="14.4" height="16.3" rx="2.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.6" y="2.6" width="6.8" height="3.8" rx="1.3"/><path d="M8.4 11h7.2M8.4 14.6h4.6"/></symbol><symbol id="i-zahlungen" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="14.8" r="3"/></symbol><symbol id="i-zeitplan" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="6.6" y="12.4" width="6.6" height="2.6" rx="1.3"/><path d="M10.8 17.4h6.6"/></symbol><symbol id="i-aufgaben" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4"/><path d="m8 12.3 2.7 2.7 5.3-6"/></symbol><symbol id="i-helfer" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.2"/><path d="M3 19.6c.5-3.4 2.9-5.4 6-5.4s5.5 2 6 5.4"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="16.8" cy="9.2" r="2.6"/><path d="M16.6 14.6c2.4.1 4 1.7 4.4 4.6"/></symbol><symbol id="i-tagebuch" viewBox="0 0 24 24"><path d="M5.2 5.3A2.3 2.3 0 0 1 7.5 3h11.3v14.5H7.5a2.3 2.3 0 0 0-2.3 2.3z"/><path d="M5.2 19.8A2.2 2.2 0 0 0 7.4 22h11.4v-4.5"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9" y="6.6" width="6.4" height="3.4" rx="1.1"/></symbol><symbol id="i-fotos" viewBox="0 0 24 24"><path d="M3 8.6A2.1 2.1 0 0 1 5.1 6.5h2.3l1.4-2h6.4l1.4 2h2.3A2.1 2.1 0 0 1 21 8.6v9.3a2.1 2.1 0 0 1-2.1 2.1H5.1A2.1 2.1 0 0 1 3 17.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="13.1" r="3.5"/></symbol><symbol id="i-plaene" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2"/><path d="M3.2 12.4h7.4V3.2M14.6 12.4h6.2M10.6 16.4v4.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10.6" y="12.4" width="10.2" height="8.4" rx="0"/></symbol><symbol id="i-maengel" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M10.4 4.6a1.85 1.85 0 0 1 3.2 0l7.6 13.2a1.85 1.85 0 0 1-1.6 2.8H4.4a1.85 1.85 0 0 1-1.6-2.8z"/><path d="M12 9.4v4.4M12 16.9v.1"/></symbol><symbol id="i-wartung" viewBox="0 0 24 24"><path d="M14.8 3.6a5 5 0 0 0-5 6.5L3.7 16.2a2.2 2.2 0 0 0 3.1 3.1l6.1-6.1a5 5 0 0 0 6.5-5l-3 3-2.9-.5-.5-2.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5.3" cy="17.7" r="1.2"/></symbol><symbol id="i-kontakte" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="15.2" rx="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9.3" cy="10.4" r="2.5"/><path d="M5.8 16.4c.6-1.9 1.9-2.9 3.5-2.9s2.9 1 3.5 2.9M15 9.6h3M15 13h3"/></symbol><symbol id="i-dokumente" viewBox="0 0 24 24"><path d="M3 7.2a2 2 0 0 1 2-2h4l2.2 2.3H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M3 11h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-notizen" viewBox="0 0 24 24"><path d="M5.2 3.6h13.6a1.4 1.4 0 0 1 1.4 1.4v9.7l-5.5 5.7H5.2a1.4 1.4 0 0 1-1.4-1.4V5a1.4 1.4 0 0 1 1.4-1.4z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M14.7 20.4v-4.3a1.4 1.4 0 0 1 1.4-1.4h4.1z"/><path d="M7.6 8.6h8.8M7.6 12h5.6"/></symbol><symbol id="i-aufteilung" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2v17.6a8.8 8.8 0 0 0 0-17.6z"/></symbol><symbol id="i-entwicklung" viewBox="0 0 24 24"><path d="M3.6 3.6v14.6a2.2 2.2 0 0 0 2.2 2.2h14.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M7.2 16.4v-2.8l3.6-3.8 3 2.6 5-5.6v9.6z"/><path d="m7.2 13.6 3.6-3.8 3 2.6 5-5.6"/></symbol><symbol id="i-einstellungen" viewBox="0 0 24 24"><path d="M4 6.6h8.4M17.6 6.6H20M4 17.4h2.4M11.6 17.4H20"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="15" cy="6.6" r="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9" cy="17.4" r="2.6"/></symbol><symbol id="i-suche" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-projekt" viewBox="0 0 24 24"><path d="M3.2 20.6h17.6M5.8 20.6V10.2L12 5l6.2 5.2v10.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9.6" y="14.4" width="4.8" height="6.2" rx="1"/></symbol><symbol id="i-kran" viewBox="0 0 24 24"><path d="M15.4 20.8V4.4M18.6 20.8V4.4M13.4 20.8h7.2M5 4.4h16M7.6 4.4v3.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="5.8" y="7.6" width="3.6" height="3.4" rx=".8"/></symbol><symbol id="i-hilfe" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="8.8"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.4M12 16.8v.1"/></symbol><symbol id="i-abmelden" viewBox="0 0 24 24"><path d="M14.2 4.2H6.4A1.8 1.8 0 0 0 4.6 6v12a1.8 1.8 0 0 0 1.8 1.8h7.8"/><path d="M10.2 12h10.2M16.8 8.4l3.6 3.6-3.6 3.6"/></symbol><symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10" y="12.6" width="4" height="4" rx="1"/></symbol><symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m7 9.8 5 5 5-5"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6.5 3.2h7.6l4.7 4.7v11.6a1.4 1.4 0 0 1-1.4 1.4H6.5a1.4 1.4 0 0 1-1.4-1.4V4.6a1.4 1.4 0 0 1 1.4-1.4z"/><path d="M13.9 3.4v4.7h4.7"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="7.8" y="12.2" width="8.4" height="4.8" rx="1.3"/></symbol><symbol id="i-mappe" viewBox="0 0 24 24"><path d="M3.2 7a2 2 0 0 1 2-2h4.1l2 2.2h7.5a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.4" y="11.2" width="7.2" height="5" rx="1.2"/></symbol><symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 6.4c-1.8-1.5-4.6-2.1-8.4-1.8v13.6c3.8-.3 6.6.3 8.4 1.8 1.8-1.5 4.6-2.1 8.4-1.8V4.6c-3.8-.3-6.6.3-8.4 1.8z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 6.4v13.6c1.8-1.5 4.6-2.1 8.4-1.8V4.6c-3.8-.3-6.6.3-8.4 1.8z"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M4 5.2h16l-6.2 7.4v5.6l-3.6 1.8v-7.4z"/></symbol><symbol id="i-liste" viewBox="0 0 24 24"><path d="M9.2 6.5h11M9.2 12h11M9.2 17.5h11"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5" cy="6.5" r="1.5"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5" cy="12" r="1.5"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5" cy="17.5" r="1.5"/></symbol><symbol id="i-vergleich" viewBox="0 0 24 24"><path d="M12 4v16M5 20.4h14M6.4 7.6h11.2"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M3.4 14.2 6.4 8l3 6.2a3 3 0 0 1-6 0zM14.6 14.2l3-6.2 3 6.2a3 3 0 0 1-6 0z"/></symbol><symbol id="i-stern" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="m12 3.4 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.8l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol><symbol id="i-glocke" viewBox="0 0 24 24"><path d="M6.2 16.4V11a5.8 5.8 0 0 1 11.6 0v5.4l1.6 2H4.6z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M10 18.4a2 2 0 0 0 4 0z"/></symbol><symbol id="i-sprache" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8S9.6 5.6 12 3.2z"/></symbol><symbol id="i-mond" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M19.8 14.6A8.2 8.2 0 0 1 9.4 4.2a8.2 8.2 0 1 0 10.4 10.4z"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.6 9.4A8 8 0 0 0 5 8M4.4 14.6A8 8 0 0 0 19 16"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M4.6 3.8V8h4.2zM19.4 20.2V16h-4.2z"/></symbol><symbol id="i-loeschen" viewBox="0 0 24 24"><path d="M4 6.6h16M9.4 6.4V4.6a1.2 1.2 0 0 1 1.2-1.2h2.8a1.2 1.2 0 0 1 1.2 1.2v1.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M6 6.6h12l-.9 12.6a1.6 1.6 0 0 1-1.6 1.4H8.5a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M10.2 10.6v6M13.8 10.6v6"/></symbol><symbol id="i-stift" viewBox="0 0 24 24"><path d="M15.6 4.8a2.2 2.2 0 0 1 3.1 3.1L8.4 18.2l-4.2 1.1 1.1-4.2z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="m13.8 6.6 3.6 3.6 1.3-1.3a2.2 2.2 0 0 0-3.1-3.1z"/></symbol><symbol id="i-auge" viewBox="0 0 24 24"><path d="M2.6 12S6 5.6 12 5.6 21.4 12 21.4 12 18 18.4 12 18.4 2.6 12 2.6 12z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="3.2"/></symbol><symbol id="i-auge_zu" viewBox="0 0 24 24"><path d="M2.6 12S6 5.6 12 5.6c2 0 3.7.7 5.1 1.7M21.4 12s-1.2 2.3-3.5 4.1M12 18.4c-2.1 0-3.9-.8-5.3-1.9"/><path d="m4 20 16-16"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M9.7 14.3a3.2 3.2 0 0 1 4.6-4.6z"/></symbol><symbol id="i-blitz" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M13.4 2.8 5 13.6h6.2l-1 7.6 8.4-10.8h-6.2z"/></symbol><symbol id="i-flagge" viewBox="0 0 24 24"><path d="M5.4 21V3.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M5.4 4.2h12.4l-2.6 4.4 2.6 4.4H5.4z"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="8.2" r="3.8"/><path d="M4.6 20.2c.8-4 3.7-6.4 7.4-6.4s6.6 2.4 7.4 6.4"/></symbol><symbol id="i-uhr" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12.6" r="8"/><path d="M12 8.4v4.4l2.8 1.8M9.4 2.8h5.2"/></symbol><symbol id="i-wetter" viewBox="0 0 24 24"><path d="M7.4 18.6h9.8a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8 1.4 3.2 3.2 0 0 0 .6 6.2z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="16.8" cy="6.4" r="2.6"/></symbol><symbol id="i-wasser" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.4s6.2 6.6 6.2 11a6.2 6.2 0 0 1-12.4 0c0-4.4 6.2-11 6.2-11z"/></symbol><symbol id="i-feuer" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 21a6.6 6.6 0 0 0 6.6-6.6c0-4-3.4-6.2-4.2-10.6-2.6 1.6-3.6 4.2-3.4 6.6-1.2-.8-2-2-2.2-3.4-2 1.8-3.4 4.2-3.4 7.4A6.6 6.6 0 0 0 12 21z"/></symbol><symbol id="i-statik" viewBox="0 0 24 24"><path d="M3.4 20.6h17.2M5.6 20.6V9.4M18.4 20.6V9.4M3.6 9.4h16.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M5.6 9.4 12 3.6l6.4 5.8z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="1.6"/></symbol><symbol id="i-blitzklein" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M13.4 2.8 5 13.6h6.2l-1 7.6 8.4-10.8h-6.2z"/></symbol><symbol id="i-idee" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2a6.4 6.4 0 0 0-3.8 11.6V17h7.6v-2.2A6.4 6.4 0 0 0 12 3.2z"/><path d="M9.2 20.6h5.6"/></symbol><symbol id="i-herz" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></symbol><symbol id="i-geld" viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="2.2"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="2.8"/><path d="M6.2 9.4v5.2M17.8 9.4v5.2"/></symbol><symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 6.6h16M4 12h16M4 17.4h16"/></symbol><symbol id="i-mehr" viewBox="0 0 24 24"><circle cx="5.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.4" cy="12" r="1.3"/></symbol><symbol id="i-haken" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.2"/></symbol><symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-klammer" viewBox="0 0 24 24"><path d="M20 11.4 12.2 19.2a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.4-6-6.4-11a6.4 6.4 0 0 1 12.8 0c0 5-6.4 11-6.4 11z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="10" r="2.6"/></symbol></svg>
 
 <!-- ══════════════════════════════════════
      AUTH OVERLAY (Login / Register)
@@ -2937,34 +2943,34 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <!-- Step 1: Willkommen -->
       <div class="ob-step" data-step="0">
         <div style="text-align:center;margin-bottom:28px">
-          <div style="font-size:3.5rem;margin-bottom:14px">👋</div>
+          <div style="margin-bottom:14px;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:54px;height:54px;margin:0 auto;stroke-width:1.4"><use href="#i-projekt"/></svg></div>
           <h2 style="font-size:1.7rem;font-weight:800;color:var(--text);letter-spacing:-0.5px;margin-bottom:10px">Willkommen bei Plan<span style="color:#ff9f1c">ory</span>!</h2>
           <p style="color:var(--text2);line-height:1.65;font-size:0.9rem">Dein digitaler Bauassistent. Budget, Rechnungen, Angebote, Zeitplan, Bautagebuch und Unterlagen – alles an einem Ort.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:24px">
           <div style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:13px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow)">
-            <span style="font-size:1.4rem;flex-shrink:0">💶</span>
-            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Kosten &amp; Budget</div><div style="font-size:0.76rem;color:var(--text3)">Rechnungen per Foto scannen, Budget je Gewerk, Zahlungstermine</div></div>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-ausgaben"/></svg></span>
+            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Kosten &amp; Budget</div><div style="font-size:0.76rem;color:var(--text3)">Rechnungen fotografieren, Budget je Gewerk, Zahlungstermine, Filter</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:13px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow)">
-            <span style="font-size:1.4rem;flex-shrink:0">📋</span>
-            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Angebote</div><div style="font-size:0.76rem;color:var(--text3)">Einlesen, nachverhandelte Versionen, Angebote vergleichen</div></div>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-angebote"/></svg></span>
+            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Angebote</div><div style="font-size:0.76rem;color:var(--text3)">Einlesen samt PDF, Versionen, Angebote vergleichen</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:13px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow)">
-            <span style="font-size:1.4rem;flex-shrink:0">📆</span>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-zeitplan"/></svg></span>
             <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Zeitplan &amp; Aufgaben</div><div style="font-size:0.76rem;color:var(--text3)">Bauphasen, Termine und To-dos – mit Erinnerung</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:13px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow)">
-            <span style="font-size:1.4rem;flex-shrink:0">📓</span>
-            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Bautagebuch &amp; Fotos</div><div style="font-size:0.76rem;color:var(--text3)">Tagesberichte, Fotoalben, Buch als PDF</div></div>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-tagebuch"/></svg></span>
+            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Bautagebuch &amp; Fotos</div><div style="font-size:0.76rem;color:var(--text3)">Tagesberichte mit Stunden, Fotoalben, Buch als PDF</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:13px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow)">
-            <span style="font-size:1.4rem;flex-shrink:0">📐</span>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-plaene"/></svg></span>
             <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Pläne, Mängel &amp; Wartung</div><div style="font-size:0.76rem;color:var(--text3)">Markierungen im Grundriss, Mängelliste, Wartungstermine</div></div>
           </div>
           <div style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:13px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow)">
-            <span style="font-size:1.4rem;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg></span>
-            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">KI-Bauberater</div><div style="font-size:0.76rem;color:var(--text3)">Analysiert dein Budget &amp; warnt vor Kostenfallen</div></div>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-dokumente"/></svg></span>
+            <div><div style="font-weight:700;font-size:0.88rem;color:var(--text)">Unterlagen &amp; Alltag</div><div style="font-size:0.76rem;color:var(--text3)">Dokumente, Teilen aus Gmail, Suche, Rückgängig</div></div>
           </div>
         </div>
       </div>
@@ -2977,25 +2983,25 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <div onclick="selectObType('Neubau',this)"
             style="display:flex;gap:14px;align-items:center;border-radius:12px;padding:15px 16px;border:2px solid #ff9f1c;background:#fff3e0;cursor:pointer;transition:all 0.15s"
             class="ob-selected">
-            <span style="font-size:1.5rem;flex-shrink:0">🏠</span>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-projekt"/></svg></span>
             <div><div style="font-weight:700;color:var(--text)">Neubau</div><div style="font-size:0.76rem;color:var(--text3)">Haus oder Wohnung neu bauen</div></div>
           </div>
           <div onclick="selectObType('Umbau',this)"
             style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:15px 16px;border:2px solid var(--border);cursor:pointer;transition:all 0.15s"
             onmouseover="if(!this.classList.contains('ob-selected'))this.style.borderColor='var(--accent)'" onmouseout="if(!this.classList.contains('ob-selected'))this.style.borderColor='var(--border)'">
-            <span style="font-size:1.5rem;flex-shrink:0">🔨</span>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-kran"/></svg></span>
             <div><div style="font-weight:700;color:var(--text)">Umbau / Erweiterung</div><div style="font-size:0.76rem;color:var(--text3)">Bestehendes erweitern oder umbauen</div></div>
           </div>
           <div onclick="selectObType('Sanierung',this)"
             style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:15px 16px;border:2px solid var(--border);cursor:pointer;transition:all 0.15s"
             onmouseover="if(!this.classList.contains('ob-selected'))this.style.borderColor='var(--accent)'" onmouseout="if(!this.classList.contains('ob-selected'))this.style.borderColor='var(--border)'">
-            <span style="font-size:1.5rem;flex-shrink:0">🔧</span>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-wartung"/></svg></span>
             <div><div style="font-weight:700;color:var(--text)">Sanierung / Renovierung</div><div style="font-size:0.76rem;color:var(--text3)">Modernisieren und instand setzen</div></div>
           </div>
           <div onclick="selectObType('Sonstiges',this)"
             style="display:flex;gap:14px;align-items:center;background:white;border-radius:12px;padding:15px 16px;border:2px solid var(--border);cursor:pointer;transition:all 0.15s"
             onmouseover="if(!this.classList.contains('ob-selected'))this.style.borderColor='var(--accent)'" onmouseout="if(!this.classList.contains('ob-selected'))this.style.borderColor='var(--border)'">
-            <span style="font-size:1.5rem;flex-shrink:0">📋</span>
+            <span style="flex-shrink:0;color:var(--text)"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#i-angebote"/></svg></span>
             <div><div style="font-weight:700;color:var(--text)">Sonstiges</div><div style="font-size:0.76rem;color:var(--text3)">Anderes Bauprojekt</div></div>
           </div>
         </div>
@@ -3056,25 +3062,25 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
               style="padding:7px 14px;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:'Hanken Grotesk',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--text2)"
               onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
               onmouseout="if(!this.classList.contains('ob-tpl-active')){this.style.borderColor='var(--border)';this.style.color='var(--text2)'}">
-              🏠 Neubau
+              <svg class="ico" aria-hidden="true"><use href="#i-projekt"/></svg> Neubau
             </button>
             <button type="button" onclick="applyObBudgetTemplate('umbau',this)"
               style="padding:7px 14px;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:'Hanken Grotesk',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--text2)"
               onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
               onmouseout="if(!this.classList.contains('ob-tpl-active')){this.style.borderColor='var(--border)';this.style.color='var(--text2)'}">
-              🔨 Umbau
+              <svg class="ico" aria-hidden="true"><use href="#i-kran"/></svg> Umbau
             </button>
             <button type="button" onclick="applyObBudgetTemplate('sanierung',this)"
               style="padding:7px 14px;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:'Hanken Grotesk',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--text2)"
               onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
               onmouseout="if(!this.classList.contains('ob-tpl-active')){this.style.borderColor='var(--border)';this.style.color='var(--text2)'}">
-              🔧 Sanierung
+              <svg class="ico" aria-hidden="true"><use href="#i-wartung"/></svg> Sanierung
             </button>
             <button type="button" onclick="applyObBudgetTemplate('leer',this)"
               style="padding:7px 14px;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:'Hanken Grotesk',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--text2)"
               onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
               onmouseout="if(!this.classList.contains('ob-tpl-active')){this.style.borderColor='var(--border)';this.style.color='var(--text2)'}">
-              ✏️ Manuell
+              <svg class="ico" aria-hidden="true"><use href="#i-stift"/></svg> Manuell
             </button>
           </div>
         </div>
@@ -3163,11 +3169,11 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
   </button>
 </div>
 
-<button id="privacy-pill" type="button" onclick="togglePrivacy()" title="Beträge wieder anzeigen">🙈 Beträge verborgen · anzeigen</button>
+<button id="privacy-pill" type="button" onclick="togglePrivacy()" title="Beträge wieder anzeigen"><svg class="ico" aria-hidden="true"><use href="#i-auge_zu"/></svg> Beträge verborgen · anzeigen</button>
 <div id="mobile-topbar" style="display:none">
   <button onclick="toggleMobileSidebar()" style="background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--text2);padding:4px;flex-shrink:0;line-height:1">☰</button>
   <span id="mobile-topbar-title">Planory</span>
-  <button onclick="openSuche()" aria-label="Suchen" title="Suchen" style="margin-left:auto;background:none;border:none;cursor:pointer;font-size:1.15rem;color:var(--text2);padding:4px 6px;flex-shrink:0;line-height:1">🔍</button>
+  <button onclick="openSuche()" aria-label="Suchen" title="Suchen" style="margin-left:auto;background:none;border:none;cursor:pointer;font-size:1.15rem;color:var(--text2);padding:4px 6px;flex-shrink:0;line-height:1"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></button>
 </div>
 <button id="sidebar-show-btn" onclick="toggleSidebar()" title="Menü einblenden">☰</button>
 <div class="sidebar">
@@ -3262,7 +3268,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
   </nav>
   <div style="padding:10px 10px 0">
-    <button id="sidebar-pro-btn" onclick="openPaywall()" style="display:none;width:100%;background:linear-gradient(135deg,#ff9f1c,#f57a00);border:none;border-radius:9px;padding:9px 10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.82rem;font-weight:800;color:#fff;cursor:pointer;text-align:center;margin-bottom:8px;box-shadow:0 2px 8px rgba(245,122,0,0.28)">⭐ Planory Pro</button>
+    <button id="sidebar-pro-btn" onclick="openPaywall()" style="display:none;width:100%;background:linear-gradient(135deg,#ff9f1c,#f57a00);border:none;border-radius:9px;padding:9px 10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.82rem;font-weight:800;color:#fff;cursor:pointer;text-align:center;margin-bottom:8px;box-shadow:0 2px 8px rgba(245,122,0,0.28)"><svg class="ico" aria-hidden="true"><use href="#i-stern"/></svg> Planory Pro</button>
     <button onclick="showPage('settings')" style="width:100%;background:none;border:1.5px solid var(--border);border-radius:9px;padding:8px 10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all 0.15s"
       onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
       onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text2)'">
@@ -3273,7 +3279,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <span id="auth-user-email" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:0.78rem">v3.0 · Planory</span>
     <button onclick="doLogout()" title="Abmelden"
       style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:0.9rem;padding:2px 4px;flex-shrink:0"
-      onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='var(--text3)'">⎋</button>
+      onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='var(--text3)'"><svg class="ico" aria-hidden="true"><use href="#i-abmelden"/></svg></button>
   </div>
 </div>
 
@@ -3295,8 +3301,8 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <!-- Schnellzugriff: die häufigsten Aktionen mit einem Tipp -->
     <div id="quick-access" style="margin-bottom:22px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em" data-i18n="qa_title">⚡ Schnellzugriff</div>
-        <button onclick="openQuickAccessEdit()" title="Schnellzugriff anpassen" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:4px">✏️ Anpassen</button>
+        <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em" data-i18n="qa_title">Schnellzugriff</div>
+        <button onclick="openQuickAccessEdit()" title="Schnellzugriff anpassen" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:4px"><svg class="ico" aria-hidden="true"><use href="#i-stift"/></svg> Anpassen</button>
       </div>
       <div id="qa-tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px"></div>
     </div>
@@ -3304,9 +3310,9 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div id="dash-reminders" style="margin-bottom:22px"></div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
-      <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em">💶 Budget</div>
+      <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:6px"><svg class="ico" aria-hidden="true" style="width:15px;height:15px"><use href="#i-budget"/></svg>Budget</div>
       <button id="privacy-btn" class="sw-toggle" role="switch" aria-checked="true" aria-label="Beträge anzeigen" onclick="togglePrivacy()" title="Beträge auf allen Seiten verbergen/anzeigen">
-        <span class="sw-label">👁 Beträge sichtbar</span><span class="sw-track"><span class="sw-knob"></span></span>
+        <span class="sw-label">Beträge sichtbar</span><span class="sw-track"><span class="sw-knob"></span></span>
       </button>
     </div>
     <div class="cards-grid" id="dash-cards">
@@ -3395,7 +3401,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <!-- Empty state -->
       <div id="ki-empty" style="background:var(--surface);padding:24px 24px 20px">
         <div style="display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--accent-light);border-radius:11px;border:1.5px dashed var(--accent)">
-          <span style="font-size:1.2rem">💡</span>
+          <span style="color:var(--text)"><svg class="ico" aria-hidden="true"><use href="#i-idee"/></svg></span>
           <span style="font-size:0.85rem;color:var(--accent);font-weight:600">Klicke „Analysieren" – der KI-Bauberater prüft dein gesamtes Projekt und gibt dir konkrete Handlungsempfehlungen.</span>
         </div>
       </div>
@@ -3435,9 +3441,9 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div class="page-header">
       <div><h2 data-i18n="ph_kosten_t">Rechnungen &amp; Ausgaben</h2><p data-i18n="ph_kosten_s">Ausgaben erfassen oder Rechnungen scannen</p></div>
       <div style="display:flex;gap:8px">
-        <button class="btn btn-ghost" onclick="exportKostenPDF()" title="Als PDF exportieren">📄 PDF</button>
-        <button class="btn btn-ghost" onclick="openMappe(document.getElementById('kosten-filter-kat').value)" title="Alle Rechnungen einer Kategorie mit Belegen als PDF">📁 Mappe</button>
-        <button class="btn btn-ghost" onclick="showPage('rechnungen')" title="Nur die eingescannten Rechnungen (Belege) anzeigen">🗂️ Gescannte Rechnungen</button>
+        <button class="btn btn-ghost" onclick="exportKostenPDF()" title="Als PDF exportieren"><svg class="ico" aria-hidden="true"><use href="#i-pdf"/></svg> PDF</button>
+        <button class="btn btn-ghost" onclick="openMappe(document.getElementById('kosten-filter-kat').value)" title="Alle Rechnungen einer Kategorie mit Belegen als PDF"><svg class="ico" aria-hidden="true"><use href="#i-mappe"/></svg> Mappe</button>
+        <button class="btn btn-ghost" onclick="showPage('rechnungen')" title="Nur die eingescannten Rechnungen (Belege) anzeigen"><svg class="ico" aria-hidden="true"><use href="#i-rechnung"/></svg> Gescannte Rechnungen</button>
         <button class="btn btn-ghost" onclick="openModal('modal-rechnung-scan')" style="border-color:#6d28d9;color:#6d28d9"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> Rechnung scannen</button>
         <button class="btn btn-primary" onclick="openModal('modal-kosten')">+ Ausgabe erfassen</button>
       </div>
@@ -3471,7 +3477,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <div class="k-filter">
             <select id="kosten-filter-kat" data-noi18n onchange="renderKosten()" aria-label="Kategorie"></select>
             <input class="search-bar" id="kosten-search" placeholder="🔍 Suchen..." oninput="renderKosten()">
-            <button type="button" class="btn btn-ghost k-filter-knopf" id="kosten-filter-knopf" onclick="_kfUmschalten()" aria-expanded="false">⚙︎ Filter<span id="kosten-filter-zahl" class="k-filter-zahl" style="display:none"></span></button>
+            <button type="button" class="btn btn-ghost k-filter-knopf" id="kosten-filter-knopf" onclick="_kfUmschalten()" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg> Filter<span id="kosten-filter-zahl" class="k-filter-zahl" style="display:none"></span></button>
           </div>
         </div>
         <div id="kosten-filter-mehr" class="k-filter-mehr" style="display:none">
@@ -3575,8 +3581,8 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div class="page-header">
       <div><h2 data-i18n="ph_tagebuch_t">Bautagebuch</h2><p data-i18n="ph_tagebuch_s">Tagesberichte, Arbeitszeiten &amp; Mannschaft</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-ghost" onclick="exportTagebuchPDF()" title="Als PDF exportieren">📄 PDF</button>
-        <button class="btn btn-ghost" onclick="openModal('modal-baubuch')" title="Erinnerungs-Buch mit Fotos erstellen">📖 Buch</button>
+        <button class="btn btn-ghost" onclick="exportTagebuchPDF()" title="Als PDF exportieren"><svg class="ico" aria-hidden="true"><use href="#i-pdf"/></svg> PDF</button>
+        <button class="btn btn-ghost" onclick="openModal('modal-baubuch')" title="Erinnerungs-Buch mit Fotos erstellen"><svg class="ico" aria-hidden="true"><use href="#i-buch"/></svg> Buch</button>
         <button class="btn btn-primary" onclick="openModal('modal-tagebuch')">+ Eintrag</button>
       </div>
     </div>
@@ -3594,7 +3600,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div><h2 data-i18n="ph_notizen_t">Notizen & Dokumente</h2><p data-i18n="ph_notizen_s">Notizen, Baupläne, Verträge und Genehmigungen</p></div>
       <div style="display:flex;gap:8px">
         <input type="file" id="datei-upload-input" accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx,.xls,.xlsx" multiple style="display:none" onchange="uploadDokument(this)">
-        <button class="btn btn-ghost" id="dokument-upload-btn" onclick="document.getElementById('datei-upload-input').click()">📎 Dokument</button>
+        <button class="btn btn-ghost" id="dokument-upload-btn" onclick="document.getElementById('datei-upload-input').click()"><svg class="ico" aria-hidden="true"><use href="#i-klammer"/></svg> Dokument</button>
         <button class="btn btn-primary" onclick="openModal('modal-notiz')">+ Notiz</button>
       </div>
     </div>
@@ -3672,7 +3678,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
             <div style="padding-top:8px;border-top:1px solid var(--border)">
               <button class="btn btn-danger" style="font-size:0.8rem;padding:7px 14px"
                 onclick="deleteProject(currentProjectId)">
-                🗑 Projekt löschen
+                <svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg> Projekt löschen
               </button>
             </div>
           </div>
@@ -3691,7 +3697,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
                 <div style="font-size:0.85rem;font-weight:600;color:var(--text)">Daten neu laden</div>
                 <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Normalerweise nicht nötig – holt bei Bedarf den neuesten Stand aus der Cloud.</div>
               </div>
-              <button onclick="refreshApp()" class="btn btn-ghost" style="font-size:0.8rem;flex-shrink:0">🔄 Neu laden</button>
+              <button onclick="refreshApp()" class="btn btn-ghost" style="font-size:0.8rem;flex-shrink:0"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg> Neu laden</button>
             </div>
           </div>
         </div>
@@ -3721,7 +3727,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
               </div>
               <span id="notif-status-badge" class="badge badge-gray" style="flex-shrink:0">–</span>
             </div>
-            <button id="notif-allow-btn" onclick="enableNotifications()" class="btn btn-primary" style="font-size:0.82rem">🔔 Erlauben</button>
+            <button id="notif-allow-btn" onclick="enableNotifications()" class="btn btn-primary" style="font-size:0.82rem"><svg class="ico" aria-hidden="true"><use href="#i-glocke"/></svg> Erlauben</button>
             <div id="push-register-row" style="display:none;gap:8px;flex-direction:column">
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button onclick="subscribeToPushAndConfirm()" class="btn btn-ghost" style="font-size:0.8rem;flex:1;min-width:160px" id="push-reg-btn">📱 Dieses Gerät registrieren</button>
@@ -3741,23 +3747,21 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
             <div id="plan-free-card" style="display:none;border-radius:12px;border:1.5px solid var(--border);overflow:hidden">
               <div style="padding:16px 18px;background:var(--surface2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
                 <div>
-                  <div style="font-weight:700;font-size:0.92rem;color:var(--text);margin-bottom:3px">Kostenlos</div>
-                  <div style="font-size:0.78rem;color:var(--text3)">Grundfunktionen inklusive</div>
+                  <div style="font-weight:700;font-size:0.92rem;color:var(--text);margin-bottom:3px">Ohne Abo</div>
+                  <div style="font-size:0.78rem;color:var(--text3)">Ansehen &amp; Abhaken frei</div>
                 </div>
                 <span style="background:#e2e8f0;color:#475569;font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap">GRATIS</span>
               </div>
               <div style="padding:14px 18px;background:var(--surface);display:flex;flex-direction:column;gap:10px">
                 <div style="font-size:0.8rem;color:var(--text2);line-height:1.6">
-                  ✅ Rechnungen, Ausgaben &amp; Budget<br>
-                  ✅ Planung &amp; To-do-Listen<br>
-                  ✅ Notizen &amp; Dokumente<br>
-                  🔒 KI-Bauberater (Pro)<br>
-                  🔒 Unbegrenzte Projekte (Pro)
+                  ✓ Alle Daten ansehen &amp; Aufgaben abhaken<br>
+                  ✓ Mit Abo: alles eintragen, Rechnungen scannen, Angebote vergleichen<br>
+                  ✓ Mit Abo: Teilen → Planory, unbegrenzte Projekte
                 </div>
                 <button id="btn-stripe-upgrade" onclick="startStripeCheckout()"
                   style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:9px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:white;cursor:pointer;transition:opacity 0.15s"
                   onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
-                  ⭐ Jetzt auf Pro upgraden
+                  <svg class="ico" aria-hidden="true"><use href="#i-stern"/></svg> Jetzt auf Pro upgraden
                 </button>
               </div>
             </div>
@@ -3766,23 +3770,23 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
             <div id="plan-pro-card" style="display:none;border-radius:12px;border:2px solid var(--accent);overflow:hidden">
               <div style="padding:16px 18px;background:linear-gradient(135deg,#fff3e0,#ffe9c7);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
                 <div>
-                  <div style="font-weight:700;font-size:0.92rem;color:#1e1b4b;margin-bottom:3px">Pro-Mitglied ⭐</div>
+                  <div style="font-weight:700;font-size:0.92rem;color:#1e1b4b;margin-bottom:3px">Abo aktiv</div>
                   <div style="font-size:0.78rem;color:#8a5200">Alle Funktionen freigeschaltet</div>
                 </div>
                 <span style="background:var(--accent);color:var(--accent-text);font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap">PRO AKTIV</span>
               </div>
               <div style="padding:14px 18px;background:var(--surface);display:flex;flex-direction:column;gap:10px">
                 <div style="font-size:0.8rem;color:var(--text2);line-height:1.6">
-                  ✅ Alle Funktionen inklusive KI-Bauberater<br>
-                  ✅ Unbegrenzte Projekte<br>
-                  ✅ Prioritäts-Support<br>
+                  ✓ Alles eintragen &amp; bearbeiten<br>
+                  ✓ Rechnungen scannen, Angebote einlesen &amp; vergleichen<br>
+                  ✓ Unbegrenzte Projekte<br>
                   <span id="plan-period-end" style="font-size:0.75rem;color:var(--text3)"></span>
                 </div>
                 <button id="btn-stripe-portal" onclick="openStripePortal()"
                   style="width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:9px;padding:10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.85rem;font-weight:600;color:var(--text2);cursor:pointer;transition:all 0.15s"
                   onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
                   onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text2)'">
-                  ⚙️ Abo verwalten / kündigen
+                  <svg class="ico" aria-hidden="true"><use href="#i-einstellungen"/></svg> Abo verwalten / kündigen
                 </button>
               </div>
             </div>
@@ -3808,7 +3812,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
               style="width:100%;background:white;border:1.5px solid var(--border);border-radius:9px;padding:10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.85rem;font-weight:600;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s"
               onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
               onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text2)'">
-              ⎋ Abmelden
+              <svg class="ico" aria-hidden="true"><use href="#i-abmelden"/></svg> Abmelden
             </button>
 
             <div style="border-top:1px solid var(--border);padding-top:12px">
@@ -3817,7 +3821,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
                 style="width:100%;background:var(--danger-light);border:1.5px solid #fecaca;border-radius:9px;padding:10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.85rem;font-weight:700;color:var(--danger);cursor:pointer;transition:all 0.15s"
                 onmouseover="this.style.background='var(--danger)';this.style.color='white'"
                 onmouseout="this.style.background='var(--danger-light)';this.style.color='var(--danger)'">
-                🗑 Account dauerhaft löschen
+                <svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg> Account dauerhaft löschen
               </button>
               <div style="font-size:0.74rem;color:var(--text3);margin-top:6px;line-height:1.4">
                 Löscht deinen Account und alle Daten unwiderruflich. Diese Aktion kann nicht rückgängig gemacht werden.
@@ -3875,7 +3879,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
         </div>
 
         <div style="background:var(--accent-light);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px">
-          <div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:6px">💡 Hinweis</div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:6px">Hinweis</div>
           <div style="font-size:0.81rem;color:var(--text2);line-height:1.55">Ausgeblendete Module werden nur versteckt – deine Daten bleiben erhalten. Du kannst Module jederzeit wieder einblenden.</div>
         </div>
       </div>
@@ -3903,13 +3907,13 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div class="photo-upload-area" onclick="openPhotoPicker()">
       <input type="file" id="foto-input" accept="image/*" multiple style="display:none" onchange="addPhotos(this)">
-      <div class="icon">📸</div>
+      <div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg></div>
       <p>Fotos hier ablegen oder klicken zum Auswählen</p>
       <small>JPG, PNG, WEBP – mehrere Dateien möglich</small>
     </div>
     <div class="chart-tabs" style="margin-bottom:16px">
-      <button class="chart-tab active" id="foto-tab-alben" onclick="setFotoView('alben',this)">📁 Alben</button>
-      <button class="chart-tab" id="foto-tab-alle" onclick="setFotoView('alle',this)">🖼 Alle Fotos</button>
+      <button class="chart-tab active" id="foto-tab-alben" onclick="setFotoView('alben',this)"><svg class="ico" aria-hidden="true"><use href="#i-mappe"/></svg> Alben</button>
+      <button class="chart-tab" id="foto-tab-alle" onclick="setFotoView('alle',this)"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg> Alle Fotos</button>
     </div>
     <div style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <input class="search-bar" id="foto-search" placeholder="🔍 Suchen..." oninput="renderFotos()" style="width:180px">
@@ -3975,11 +3979,11 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
 
     <div class="chart-tabs" style="margin-bottom:20px" id="doku-filter-tabs">
       <button class="chart-tab active" onclick="filterDoku('',this)">Alle</button>
-      <button class="chart-tab" onclick="filterDoku('Elektro',this)">⚡ Elektro</button>
-      <button class="chart-tab" onclick="filterDoku('Wasser',this)">💧 Wasser</button>
-      <button class="chart-tab" onclick="filterDoku('Heizung',this)">🔥 Heizung</button>
-      <button class="chart-tab" onclick="filterDoku('Statik',this)">🏗️ Statik</button>
-      <button class="chart-tab" onclick="filterDoku('Sonstiges',this)">📋 Sonstiges</button>
+      <button class="chart-tab" onclick="filterDoku('Elektro',this)"><svg class="ico" aria-hidden="true"><use href="#i-blitz"/></svg> Elektro</button>
+      <button class="chart-tab" onclick="filterDoku('Wasser',this)"><svg class="ico" aria-hidden="true"><use href="#i-wasser"/></svg> Wasser</button>
+      <button class="chart-tab" onclick="filterDoku('Heizung',this)"><svg class="ico" aria-hidden="true"><use href="#i-feuer"/></svg> Heizung</button>
+      <button class="chart-tab" onclick="filterDoku('Statik',this)"><svg class="ico" aria-hidden="true"><use href="#i-statik"/></svg> Statik</button>
+      <button class="chart-tab" onclick="filterDoku('Sonstiges',this)"><svg class="ico" aria-hidden="true"><use href="#i-angebote"/></svg> Sonstiges</button>
     </div>
 
     <div class="doku-grid" id="doku-grid"></div>
@@ -4019,7 +4023,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div class="page-header">
       <div><h2 data-i18n="ph_helfer_t">Helfer</h2><p data-i18n="ph_helfer_s">Plane, wann du wie viele Helfer brauchst</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-ghost" onclick="openHelferListe()">👥 Meine Helfer</button>
+        <button class="btn btn-ghost" onclick="openHelferListe()"><svg class="ico" aria-hidden="true"><use href="#i-helfer"/></svg> Meine Helfer</button>
         <button class="btn btn-primary" onclick="resetEinsatzModal();openModal('modal-einsatz')">+ Helfer-Tag</button>
       </div>
     </div>
@@ -4056,7 +4060,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div><h2 data-i18n="ph_angebote_t">Angebote</h2><p data-i18n="ph_angebote_s">Angebote erfassen, vergleichen und zu Rechnungen umwandeln</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="openModal('modal-angebot-ki')"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> KI einlesen</button>
-        <button class="btn btn-ghost" id="ang-ki-wahl-btn" onclick="openAngKiWahl()">✨ Angebote vergleichen</button>
+        <button class="btn btn-ghost" id="ang-ki-wahl-btn" onclick="openAngKiWahl()"><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg> Angebote vergleichen</button>
         <button class="btn btn-primary" onclick="openNeuesAngebot()">+ Angebot</button>
       </div>
     </div>
@@ -4067,8 +4071,8 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div class="card"><div class="card-label">Gesamtvolumen</div><div class="card-value" id="ang-volumen">€ 0</div></div>
     </div>
     <div class="chart-tabs" style="margin-bottom:16px">
-      <button class="chart-tab active" id="ang-tab-liste" onclick="setAngView('liste',this)">📋 Liste</button>
-      <button class="chart-tab" id="ang-tab-vergleich" onclick="setAngView('vergleich',this)">⚖️ Vergleich</button>
+      <button class="chart-tab active" id="ang-tab-liste" onclick="setAngView('liste',this)"><svg class="ico" aria-hidden="true"><use href="#i-angebote"/></svg> Liste</button>
+      <button class="chart-tab" id="ang-tab-vergleich" onclick="setAngView('vergleich',this)"><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg> Vergleich</button>
     </div>
     <div id="ang-liste-view">
       <div class="table-wrap mobile-cards">
@@ -4107,7 +4111,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div class="page-header">
       <div><h2 data-i18n="ph_maengel_t">Mängel</h2><p data-i18n="ph_maengel_s">Mängel dokumentieren, fotografieren &amp; nachverfolgen</p></div>
       <div style="display:flex;gap:8px">
-        <button class="btn btn-ghost" onclick="exportMaengelPDF()" title="Als PDF exportieren">📄 PDF</button>
+        <button class="btn btn-ghost" onclick="exportMaengelPDF()" title="Als PDF exportieren"><svg class="ico" aria-hidden="true"><use href="#i-pdf"/></svg> PDF</button>
         <button class="btn btn-primary" onclick="openModal('modal-mangel')">+ Mangel</button>
       </div>
     </div>
@@ -4132,7 +4136,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div><h2 data-i18n="ph_rechnungen_t">Gescannte Rechnungen</h2><p data-i18n="ph_rechnungen_s">Alle automatisch eingescannten Rechnungen</p></div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-ghost" onclick="showPage('kosten')" title="Zurück zu Rechnungen &amp; Ausgaben">← Zurück</button>
-        <button class="btn btn-ghost" onclick="exportRechnungenPDF()" title="Als PDF exportieren">📄 PDF</button>
+        <button class="btn btn-ghost" onclick="exportRechnungenPDF()" title="Als PDF exportieren"><svg class="ico" aria-hidden="true"><use href="#i-pdf"/></svg> PDF</button>
         <button class="btn btn-ghost" onclick="openModal('modal-rechnung-scan')" style="border-color:#6d28d9;color:#6d28d9"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> Neue Rechnung scannen</button>
       </div>
     </div>
@@ -4164,7 +4168,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
   <div class="page" id="page-kostenaufteilung">
     <div class="page-header">
       <div><h2 data-i18n="ph_kostenaufteilung_t">Kostenaufteilung</h2><p data-i18n="ph_kostenaufteilung_s">Wer hat wie viel bezahlt?</p></div>
-      <button class="btn btn-ghost" onclick="showPage('settings')" style="font-size:0.8rem">⚙ Personen verwalten</button>
+      <button class="btn btn-ghost" onclick="showPage('settings')" style="font-size:0.8rem"><svg class="ico" aria-hidden="true"><use href="#i-einstellungen"/></svg> Personen verwalten</button>
     </div>
     <div id="kostenaufteilung-content"></div>
   </div>
@@ -4233,9 +4237,9 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div id="k-beleg-preview" style="display:none;margin-bottom:8px;align-items:center;gap:10px">
         <img id="k-beleg-img" alt="Beleg" style="max-height:120px;max-width:100%;border-radius:8px;border:1px solid var(--border);cursor:pointer"
           onclick="_zeigeBeleg(_kBeleg || this.src, 'Beleg', '')">
-        <button type="button" class="btn btn-ghost" style="font-size:0.78rem;margin-top:8px" onclick="clearKostenBeleg()">🗑 Bild entfernen</button>
+        <button type="button" class="btn btn-ghost" style="font-size:0.78rem;margin-top:8px" onclick="clearKostenBeleg()"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg> Bild entfernen</button>
       </div>
-      <button type="button" class="btn btn-ghost" id="k-beleg-btn" style="font-size:0.85rem" onclick="document.getElementById('k-beleg-input').click()">📎 Bild hinzufügen</button>
+      <button type="button" class="btn btn-ghost" id="k-beleg-btn" style="font-size:0.85rem" onclick="document.getElementById('k-beleg-input').click()"><svg class="ico" aria-hidden="true"><use href="#i-klammer"/></svg> Bild hinzufügen</button>
       <input type="file" id="k-beleg-input" accept="image/*" style="display:none" onchange="onKostenBelegPick(this)">
     </div>
     <div class="modal-actions">
@@ -4301,7 +4305,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
 
     <div id="scan-upload-area" style="margin-bottom:16px">
       <button type="button" onclick="scanTakePhoto()" class="btn btn-primary"
-        style="width:100%;margin-bottom:10px;padding:14px;font-size:0.95rem;display:flex;align-items:center;justify-content:center;gap:8px">📷 Rechnung abfotografieren</button>
+        style="width:100%;margin-bottom:10px;padding:14px;font-size:0.95rem;display:flex;align-items:center;justify-content:center;gap:8px"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg> Rechnung abfotografieren</button>
       <div onclick="document.getElementById('scan-file-input').click()"
         style="border:2px dashed var(--border);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all 0.18s;background:var(--surface2)"
         onmouseover="this.style.borderColor='#6d28d9';this.style.background='#f5f3ff'"
@@ -4427,7 +4431,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div class="modal-actions" style="margin-top:16px">
       <button class="btn btn-ghost" onclick="closeModal('modal-budget-drilldown')">Schließen</button>
-      <button class="btn btn-ghost" onclick="closeModal('modal-budget-drilldown');openMappe(_pendingKostenKat)">📁 Mappe als PDF</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-budget-drilldown');openMappe(_pendingKostenKat)"><svg class="ico" aria-hidden="true"><use href="#i-mappe"/></svg> Mappe als PDF</button>
       <button class="btn btn-primary" onclick="closeModal('modal-budget-drilldown');openModal('modal-kosten')">+ Ausgabe hinzufügen</button>
     </div>
   </div>
@@ -4521,7 +4525,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div id="tb-wetter-chips" class="wx-chips" data-noi18n style="margin-bottom:8px"></div>
       <div style="display:flex;gap:8px;align-items:center">
         <input type="number" id="tb-temp" placeholder="°C" step="0.1" style="width:90px;text-align:center" title="Temperatur">
-        <button type="button" class="btn btn-ghost" style="white-space:nowrap;font-size:0.8rem;padding:6px 10px" onclick="fetchWetter(true)" id="tb-wetter-btn">🌡️ Abrufen</button>
+        <button type="button" class="btn btn-ghost" style="white-space:nowrap;font-size:0.8rem;padding:6px 10px" onclick="fetchWetter(true)" id="tb-wetter-btn"><svg class="ico" aria-hidden="true"><use href="#i-wetter"/></svg> Abrufen</button>
       </div>
     </div>
     <div class="form-row">
@@ -4529,7 +4533,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div id="tb-worker-rows" style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn btn-ghost" style="flex:1;min-width:150px;font-size:0.8rem" onclick="addWorkerRow()">+ Arbeiter hinzufügen</button>
-        <button type="button" class="btn btn-ghost" style="flex:1;min-width:150px;font-size:0.8rem" onclick="tbStundenFuerAlle()">⏱ Gleiche Stunden für alle</button>
+        <button type="button" class="btn btn-ghost" style="flex:1;min-width:150px;font-size:0.8rem" onclick="tbStundenFuerAlle()"><svg class="ico" aria-hidden="true"><use href="#i-uhr"/></svg> Gleiche Stunden für alle</button>
       </div>
     </div>
     <div class="form-row">
@@ -4692,7 +4696,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div id="ang-version-liste" style="display:flex;flex-direction:column;gap:6px"></div>
       <div id="ang-version-knoepfe" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
         <button type="button" class="btn btn-ghost" id="ang-version-neu-btn" onclick="angNeueVersion()">＋ Neue Version (nachverhandelt)</button>
-        <button type="button" class="btn btn-ghost" id="ang-version-ki-btn" style="display:none" onclick="angVersionenKI()">✨ Versionen vergleichen</button>
+        <button type="button" class="btn btn-ghost" id="ang-version-ki-btn" style="display:none" onclick="angVersionenKI()"><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg> Versionen vergleichen</button>
       </div>
     </div>
     <div class="modal-actions">
@@ -4723,7 +4727,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div id="ang-kiw-info" style="font-size:0.78rem;color:var(--text3);margin-top:10px"></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-ang-ki-wahl')">Abbrechen</button>
-      <button class="btn btn-primary" id="ang-kiw-los" onclick="angKiWahlLos()" disabled>✨ Vergleichen</button>
+      <button class="btn btn-primary" id="ang-kiw-los" onclick="angKiWahlLos()" disabled><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg> Vergleichen</button>
     </div>
   </div>
 </div>
@@ -4769,7 +4773,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-angebot-ki');resetAngKI()">Abbrechen</button>
       <button id="ang-ki-scan-btn" class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="scanAngKI()"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> Auslesen</button>
-      <button id="ang-ki-save-btn" class="btn btn-primary" style="display:none" onclick="confirmAngKI()">✅ Übernehmen</button>
+      <button id="ang-ki-save-btn" class="btn btn-primary" style="display:none" onclick="confirmAngKI()"><svg class="ico" aria-hidden="true"><use href="#i-haken"/></svg> Übernehmen</button>
     </div>
   </div>
 </div>
@@ -4900,7 +4904,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-foto-batch');fotoBatchFiles=[]">Abbrechen</button>
-      <button id="foto-batch-btn" class="btn btn-primary" onclick="confirmBatchPhotos()">📸 Hochladen</button>
+      <button id="foto-batch-btn" class="btn btn-primary" onclick="confirmBatchPhotos()"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg> Hochladen</button>
     </div>
   </div>
 </div>
@@ -4966,7 +4970,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div id="gr-pin-fotos-preview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" id="gr-pin-del-btn" onclick="deletePinFromModal()" style="display:none;color:var(--danger);border-color:var(--danger)">🗑 Löschen</button>
+      <button class="btn btn-ghost" id="gr-pin-del-btn" onclick="deletePinFromModal()" style="display:none;color:var(--danger);border-color:var(--danger)"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg> Löschen</button>
       <button class="btn btn-ghost" onclick="closeModal('modal-grundriss-pin')">Abbrechen</button>
       <button class="btn btn-primary" onclick="savePinModal()">Speichern</button>
     </div>
@@ -5054,7 +5058,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div id="bb-status" style="font-size:0.84rem;font-weight:700;color:var(--accent);margin-top:10px;min-height:1.2em"></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-baubuch')">Abbrechen</button>
-      <button class="btn btn-primary" id="bb-start" onclick="baubuchErstellen()">📖 Buch erstellen</button>
+      <button class="btn btn-primary" id="bb-start" onclick="baubuchErstellen()"><svg class="ico" aria-hidden="true"><use href="#i-buch"/></svg> Buch erstellen</button>
     </div>
   </div>
 </div>
@@ -5076,7 +5080,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div id="mp-status" style="font-size:0.84rem;font-weight:700;color:var(--accent);margin-top:10px;min-height:1.2em"></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-mappe')">Abbrechen</button>
-      <button class="btn btn-primary" id="mp-start" onclick="mappeErstellen()">📁 PDF erstellen</button>
+      <button class="btn btn-primary" id="mp-start" onclick="mappeErstellen()"><svg class="ico" aria-hidden="true"><use href="#i-mappe"/></svg> PDF erstellen</button>
     </div>
   </div>
 </div>
@@ -5261,7 +5265,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
 <!-- Schnellzugriff anpassen -->
 <div class="modal-overlay" id="modal-qa-edit">
   <div class="modal">
-    <h3>⚡ Schnellzugriff anpassen</h3>
+    <h3>Schnellzugriff anpassen</h3>
     <p style="font-size:0.82rem;color:var(--text3);margin:-4px 0 10px">Wähle, welche Knöpfe oben im Dashboard erscheinen sollen.</p>
     <div id="qa-edit-list" style="max-height:50vh;overflow-y:auto"></div>
     <div class="modal-actions">
@@ -5589,54 +5593,54 @@ function updateProjectHeader() {
 
 // ──────────────── EINMAL-HINWEISE ────────────────
 const PAGE_HINTS = {
-  dashboard:      'Dein Projektüberblick – Budget, Fortschritt, offene Aufgaben und „Demnächst fällig". Ganz oben der Schnellzugriff: die wichtigsten Aktionen mit einem Tipp – über „✏️ Anpassen" stellst du ihn selbst zusammen. Der KI-Bauberater analysiert alles auf Knopfdruck.',
-  kosten:         'Erfasse Ausgaben manuell oder scanne Rechnungen per Foto – die KI liest Betrag, Datum und Anbieter automatisch heraus. Ist eine Rechnung mit gleichem Betrag schon eingebucht, fragt Planory nach. Über „📁 Mappe“ bekommst du alle Rechnungen einer Kategorie samt Belegen als PDF.',
+  dashboard: 'Dein Projektüberblick – Budget, Fortschritt, offene Aufgaben und „Demnächst fällig“. Ganz oben der Schnellzugriff (über „Anpassen“ stellst du ihn selbst zusammen). Mit der Lupe oben – am Computer Strg/⌘ + K – findest du jeden Eintrag. Beträge kannst du mit einem Tipp verbergen, wenn jemand mitschaut.',
+  kosten: 'Erfasse Ausgaben manuell oder fotografiere die Rechnung – Betrag, Firma und Datum werden automatisch erkannt. Gleiche Rechnungen erkennt Planory. Mit „Filter“ suchst du nach Zeitraum, „Bezahlt von“, offenen Rechnungen, fehlenden Belegen oder Ausgaben außerhalb des Budgets. „Mappe“ macht aus einer Kategorie ein PDF mit allen Belegen. Gelöscht? Einfach „Rückgängig“.',
   budget:         'Teile dein Budget auf Gewerke auf und sieh auf einen Blick, wo du über- oder unterschreitest. Tippe auf eine Kategorie für Details und die PDF-Mappe.',
   meilensteine:   'Definiere wichtige Bauphasen mit Terminen. Überfällige Meilensteine werden automatisch rot markiert.',
-  aufgaben:       'Links „Heute“, „Kommende Tage“ und deine Kategorien. Kreis antippen = erledigt (bei wiederkehrenden Aufgaben springt das Datum weiter). Unteraufgaben über „⑂+“, schnell anlegen mit der Zeile „+ Aufgabe hinzufügen“.',
-  tagebuch:       'Tagesberichte mit Arbeitern, Stunden, Wetter und Fotos. Das aktuelle Wetter wird bei neuen Einträgen automatisch geladen (Adresse in den Einstellungen nötig). Über „📖 Buch“ machst du aus deinem Tagebuch ein Fotobuch als PDF.',
-  dokumente:      'Notizen mit „Was ist zu tun“ und Ergebnis, plus Ablage für Baupläne, Genehmigungen und Verträge (bis 50 MB je Datei).',
+  aufgaben: 'Links „Heute“, „Kommende Tage“ und deine Kategorien. Kreis antippen = erledigt (wiederkehrende Aufgaben springen zum nächsten Datum). Unteraufgaben über „⑂+“, mit der Person siehst du, wer zuständig ist. Auf Wunsch gleichst du Aufgaben mit Todoist ab (Einstellungen).',
+  tagebuch: 'Tagesberichte mit Arbeitern, Stunden, Wetter und Fotos. Stunden einfach eintippen (z. B. 7,5) – „Gleiche Stunden für alle“ füllt alle Zeilen. Das Wetter wird automatisch geladen (Adresse in den Einstellungen). Über „Buch“ wird dein Tagebuch ein Fotobuch als PDF.',
+  dokumente: 'Notizen mit „Was ist zu tun“ und Ergebnis, plus Ablage für Baupläne, Genehmigungen und Verträge (bis 50 MB je Datei). Am iPhone schickst du ein PDF auch direkt aus Gmail oder Dateien: Teilen → Planory.',
   kontakte:       'Alle Handwerker und Ansprechpartner – mit Gewerk, Telefon, E-Mail und Status.',
-  angebote:       'Erfasse Angebote mit Fotos oder PDFs – oder lies sie per KI ein. Nachverhandelt? Lege im Angebot eine neue Version an. Mit „Angebote vergleichen“ siehst du, was bei welcher Firma dabei ist und wo sich die Preise unterscheiden. Ein angenommenes Angebot wandelst du mit einem Klick in eine Rechnung um.',
+  angebote: 'Erfasse Angebote mit Fotos oder PDFs – oder lies sie automatisch ein, das Original-PDF bleibt dabei als Anhang. Nachverhandelt? Lege eine neue Version an. „Angebote vergleichen“ zeigt, was bei welcher Firma dabei ist. Oben filterst du nach Status und Kategorie; ein angenommenes Angebot wird mit einem Klick zur Rechnung.',
   zahlungsplan:   'Hier planst du Zahlungen, die noch kommen – z. B. Teilzahlungen an den Baumeister nach Baufortschritt. Planory erinnert dich vor der Fälligkeit. Hakst du eine Zahlung ab, wird die passende offene Rechnung auf „Bezahlt“ gesetzt, wenn sie eindeutig zuzuordnen ist.',
   maengel:        'Dokumentiere Baumängel mit Fotos, Verantwortlichem und Behebungsdatum – wichtig für Gewährleistungsansprüche. Die Mängelliste gibt es auch als PDF für die Übergabe.',
-  rechnungen:     'Hier findest du alle per KI eingescannten Rechnungen mit Beleg – zum Filtern, Suchen und als PDF.',
+  rechnungen: 'Alle gescannten Rechnungen mit Original-Beleg – zum Filtern, Suchen und als PDF.',
   kostenchart:    'Grafische Auswertung der Ausgaben – je Monat, aufsummiert über die Zeit und nach Kategorie.',
   kostenaufteilung: 'Zeigt, wer wie viel bezahlt hat – z. B. Kredit, Eigenkapital oder eine Person. Grundlage ist „Bezahlt von“ bei jeder Ausgabe; die Namen legst du in den Einstellungen unter Zahlungspersonen an.',
   gantt:          'Alle Bauphasen und Meilensteine in einer Zeitleiste – nach Datum sortiert.',
   dokumentation:  'Halte fest, wo Leitungen und Rohre verlaufen und was versteckt verbaut ist – mit Raum, Fotos und Warnhinweis. Hilfreich, bevor später gebohrt oder umgebaut wird.',
   wartung:        'Wartungskalender für regelmäßige Prüfungen (Heizung, Aufzug, etc.) mit Intervallen und Erinnerungen.',
-  settings:       'Projektdaten und Adresse, Sprache, Mitteilungen, Zahlungspersonen, dunkles Design und welche Bereiche angezeigt werden. Zwischen mehreren Projekten wechselst du über das Logo oben links.',
+  settings: 'Projektdaten und Adresse, Sprache, Mitteilungen, Zahlungspersonen, hell/dunkel, Todoist und welche Bereiche angezeigt werden. Unter „Mein Plan“ verwaltest du dein Abo. Zwischen mehreren Projekten wechselst du über das Logo oben links.',
   planung:        'Dein Zeitplan: Bauphasen mit Zeitraum und darin die einzelnen Termine. Status antippen (Offen → In Arbeit → Erledigt), mit 🔔 an einen Termin erinnern lassen. „KI-Zeitplan“ schlägt dir Phasen und Termine für dein Projekt vor.',
   helfer:         'Plane Helfer-Tage: wann du wie viele Helfer brauchst und wer kommt. Offene Plätze und Stunden siehst du auf einen Blick; eingeteilte Helfer landen automatisch im Bautagebuch.',
   fotos:          'Lade mehrere Fotos auf einmal hoch – sie werden als Album mit Datum und Kategorie abgelegt. Ansicht nach Alben oder alle Fotos, mit Suche.',
-  grundrisse:     'Lade deine Pläne als Bild oder PDF hoch und tippe auf eine Stelle, um sie zu markieren – z. B. wo eine Leitung, ein Rohr oder ein Anschluss liegt, mit Notiz und Fotos.',
+  grundrisse: 'Lade deine Pläne als Bild oder PDF hoch (am iPhone auch direkt über Teilen → Planory) und tippe auf eine Stelle, um sie zu markieren – z. B. wo eine Leitung, ein Rohr oder ein Anschluss liegt, mit Notiz und Fotos.',
 };
 
 // Englische Fassung der Seiten-Hinweise (Auswahl ueber _pageHint)
 const PAGE_HINTS_EN = {
-  dashboard:      'Your project at a glance – budget, progress, open tasks and "Due soon". At the top is Quick Access: your most-used actions – build your own with "✏️ Customise". The AI construction advisor analyses everything at the touch of a button.',
-  kosten:         'Record expenses manually or scan invoices with a photo – the AI reads the amount, date and vendor automatically. If an invoice with the same amount is already booked, Planory asks first. With "📁 Folder" you get all invoices of a category including receipts as one PDF.',
+  dashboard: 'Your project at a glance – budget, progress, open tasks and "Due soon". At the top is Quick Access (build your own with "Customise"). Use the magnifier at the top – Ctrl/⌘ + K on a computer – to find any entry. Hide amounts with one tap when someone is looking.',
+  kosten: 'Record expenses manually or take a photo of the invoice – amount, company and date are recognised automatically. Planory spots duplicate invoices. Use "Filter" to narrow by period, "Paid by", open invoices, missing receipts or expenses outside the budget. "Folder" turns a category into one PDF with all receipts. Deleted by mistake? Just tap "Undo".',
   budget:         'Split your budget across trades and see at a glance where you are over or under. Tap a category for details and the PDF folder.',
   meilensteine:   'Define key construction phases with dates. Overdue milestones are highlighted in red automatically.',
-  aufgaben:       'On the left: “Today”, “Next days” and your categories. Tap the circle to complete (recurring tasks move to their next date). Add subtasks with “⑂+”, add tasks quickly with “+ Add task”.',
-  tagebuch:       'Daily reports with workers, hours, weather and photos. The current weather is loaded automatically for new entries (address required in settings). With "📖 Book" you turn your diary into a photo book as PDF.',
-  dokumente:      'Notes with "What to do" and outcome, plus storage for plans, permits and contracts (up to 50 MB per file).',
+  aufgaben: 'On the left: "Today", "Next days" and your categories. Tap the circle to complete (recurring tasks move to their next date). Add subtasks with "⑂+" and assign a person to see who is responsible. You can also sync tasks with Todoist (settings).',
+  tagebuch: 'Daily reports with workers, hours, weather and photos. Just type the hours (e.g. 7.5) – "Same hours for everyone" fills every row. The weather is loaded automatically (address in settings). With "Book" your diary becomes a photo book as PDF.',
+  dokumente: 'Notes with "What to do" and outcome, plus storage for plans, permits and contracts (up to 50 MB per file). On iPhone you can also send a PDF straight from Gmail or Files: Share → Planory.',
   kontakte:       'All tradespeople and contacts – with trade, phone, email and status.',
-  angebote:       'Add quotes with photos or PDFs – or import them via AI. Renegotiated? Create a new version inside the quote. "Compare quotes" shows what each company includes and where the prices differ. Turn an accepted quote into an invoice with one click.',
+  angebote: 'Add quotes with photos or PDFs – or import them automatically; the original PDF stays attached. Renegotiated? Create a new version. "Compare quotes" shows what each company includes. Filter by status and category at the top; turn an accepted quote into an invoice with one click.',
   zahlungsplan:   'Plan upcoming payments here – e.g. part payments to the builder as construction progresses. Planory reminds you before they are due. When you tick off a payment, the matching open invoice is set to "Paid" if it can be clearly matched.',
   maengel:        'Document defects with photos, responsible person and fix date – important for warranty claims. The defect list is also available as a PDF for the handover.',
-  rechnungen:     'Here you will find all invoices scanned by the AI with their receipts – to filter, search and export as PDF.',
+  rechnungen: 'All scanned invoices with the original receipt – to filter, search and export as PDF.',
   kostenchart:    'Graphical analysis of expenses – per month, cumulative over time and by category.',
   kostenaufteilung: 'Shows who paid how much – e.g. loan, equity or a person. It is based on "Paid by" for each expense; you set up the names in the settings under payment people.',
   gantt:          'All building phases and milestones in one timeline – sorted by date.',
   dokumentation:  'Record where cables and pipes run and what is hidden in the walls – with room, photos and a warning note. Useful before drilling or renovating later.',
   wartung:        'Maintenance calendar for regular checks (heating, lift, etc.) with intervals and reminders.',
-  settings:       'Project details and address, language, notifications, payment people, dark mode and which areas are shown. Switch between projects via the logo at the top left.',
+  settings: 'Project details and address, language, notifications, payment people, light/dark, Todoist and which areas are shown. Manage your subscription under "My plan". Switch between projects via the logo at the top left.',
   planung:        'Your schedule: building phases with a time span and the individual dates inside. Tap the status (Open → In progress → Done) and use 🔔 to get reminded of a date. "AI schedule" suggests phases and dates for your project.',
   helfer:         'Plan helper days: when you need how many helpers and who is coming. Open spots and hours at a glance; assigned helpers are added to the site diary automatically.',
   fotos:          'Upload several photos at once – they are stored as an album with date and category. View by albums or all photos, with search.',
-  grundrisse:     'Upload your plans as an image or PDF and tap a spot to mark it – e.g. where a cable, pipe or connection is, with a note and photos.',
+  grundrisse: 'Upload your plans as an image or PDF (on iPhone also via Share → Planory) and tap a spot to mark it – e.g. where a cable, pipe or connection is, with a note and photos.',
 };
 function _pageHint(pageId) {
   if (typeof _lang !== 'undefined' && _lang === 'en' && PAGE_HINTS_EN[pageId]) return PAGE_HINTS_EN[pageId];
@@ -5646,7 +5650,7 @@ function _pageHint(pageId) {
 let _seenHints =  new Set(JSON.parse(localStorage.getItem('bauplan_seen_hints') || '[]'));
 // Geaenderte Hinweise (neue Funktionen) erscheinen einmal neu – auch wenn der alte schon weggeklickt war.
 // Bei einer inhaltlichen Aenderung eines Hinweises hier die Nummer erhoehen.
-const PAGE_HINT_VER = { angebote: 2, kosten: 2, budget: 2, tagebuch: 2, dokumente: 2, kostenaufteilung: 2, dokumentation: 2, settings: 2 };
+const PAGE_HINT_VER = { angebote: 3, kosten: 3, budget: 2, tagebuch: 3, dokumente: 3, kostenaufteilung: 2, dokumentation: 2, settings: 3, dashboard: 2, aufgaben: 2, grundrisse: 2, rechnungen: 2 };
 const _hintKey = id => (PAGE_HINT_VER[id] > 1 ? id + '@' + PAGE_HINT_VER[id] : id);
 
 function dismissHint(pageId) {
@@ -5664,7 +5668,7 @@ function showPageHint(pageId) {
   const bar = document.createElement('div');
   bar.id = 'page-hint-' + pageId;
   bar.style.cssText = 'display:flex;align-items:flex-start;gap:10px;background:var(--accent-light);border:1.5px solid var(--accent);border-radius:10px;padding:10px 14px;margin-bottom:20px;font-size:0.82rem;color:var(--text2);line-height:1.5;transition:opacity 0.2s,transform 0.2s;opacity:0;transform:translateY(-8px)';
-  bar.innerHTML = `<span style="font-size:1rem;flex-shrink:0;margin-top:1px">💡</span><span style="flex:1">${_pageHint(pageId)}</span><button onclick="dismissHint('${pageId}')" style="background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text3);padding:0;line-height:1;flex-shrink:0" title="Schließen">×</button>`;
+  bar.innerHTML = `<span style="flex-shrink:0;margin-top:1px;color:var(--text)">${ico('idee')}</span><span style="flex:1">${_pageHint(pageId)}</span><button onclick="dismissHint('${pageId}')" style="background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text3);padding:0;line-height:1;flex-shrink:0" title="Schließen">×</button>`;
   const header = page.querySelector('.page-header');
   if (header) header.insertAdjacentElement('afterend', bar);
   else page.insertAdjacentElement('afterbegin', bar);
@@ -5805,7 +5809,7 @@ function renderZeitplan() {
             ${sortedSecs.map(s => `<option value="${s.id}" ${String(s.id)===_plAbschnittVon(m, zu)?'disabled':''}>${escA(s.name)}${String(s.id)===_plAbschnittVon(m, zu)?' ✓':''}</option>`).join('')}
             <option value="${PL_OHNE}">${escA(tt('Ohne Abschnitt'))}</option>
           </select>` : ''}
-          <button class="pl-idel" onclick="planDelItem(${m.id})" title="${escA(tt('Löschen'))}">🗑</button>
+          <button class="pl-idel" onclick="planDelItem(${m.id})" title="${escA(tt('Löschen'))}"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
         </span>
       </div>
     </div>`;
@@ -5828,9 +5832,9 @@ function renderZeitplan() {
           <span class="pl-chev" onclick="planToggleSection(${s.id})">▼</span>
           <input class="pl-secname" value="${escA(s.name)}" onchange="planRenameSection(${s.id},this.value)" aria-label="${escA(tt('Name des Abschnitts'))}">
           <span class="pl-count" title="${done}/${total} ${_lang==='en'?'done':'erledigt'}">${done}/${total} ✓</span>
-          <button class="pl-secdel" onclick="planDelSection(${s.id})" title="${escA(tt('Abschnitt löschen'))}">🗑</button>
+          <button class="pl-secdel" onclick="planDelSection(${s.id})" title="${escA(tt('Abschnitt löschen'))}"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
         </div>
-        <button type="button" class="pl-range ${s.start||s.end?'':'pl-range-leer'}" onclick="planToggleZeitraum(${s.id})">📅 ${_plZeitraumText(s)} <span class="pl-range-edit">· ${tt(offen?'Zeitraum schließen':'Zeitraum ändern')}</span></button>
+        <button type="button" class="pl-range ${s.start||s.end?'':'pl-range-leer'}" onclick="planToggleZeitraum(${s.id})"><svg class="ico" aria-hidden="true"><use href="#i-kalender"/></svg> ${_plZeitraumText(s)} <span class="pl-range-edit">· ${tt(offen?'Zeitraum schließen':'Zeitraum ändern')}</span></button>
         ${offen ? `<div class="pl-span">
           <label><span class="pl-span-lbl">${_lang==='en'?'from':'von'}</span><input type="date" value="${s.start||''}" onchange="planSetSecStart(${s.id},this.value)" onblur="_plNachDatum()"></label>
           <label><span class="pl-span-lbl">${_lang==='en'?'to':'bis'}</span><input type="date" value="${s.end||''}" onchange="planSetSecEnd(${s.id},this.value)" onblur="_plNachDatum()"></label>
@@ -6041,7 +6045,7 @@ const I18N = {
     sec_uebersicht:'Übersicht', sec_finanzen:'Finanzen', sec_planung:'Planung',
     sec_tagebuch:'Doku & Fotos', sec_kontakte:'Kontakte',
     nav_grp_finanzen:'Zahlungen & Auswertungen', nav_grp_mehr:'Mehr',
-    qa_title:'⚡ Schnellzugriff', qa_scan:'Rechnung scannen', qa_expense:'Ausgabe erfassen',
+    qa_title:'Schnellzugriff', qa_scan:'Rechnung scannen', qa_expense:'Ausgabe erfassen',
     qa_task:'Aufgabe', qa_budget:'Budget', qa_photo:'Foto',
     ph_kosten_t:'Rechnungen & Ausgaben', ph_kosten_s:'Ausgaben erfassen oder Rechnungen scannen',
     ph_budget_t:'Budget', ph_budget_s:'Kategorien-Budget mit Gesamtübersicht',
@@ -6075,7 +6079,7 @@ const I18N = {
     sec_uebersicht:'Overview', sec_finanzen:'Finances', sec_planung:'Planning',
     sec_tagebuch:'Docs & Photos', sec_kontakte:'Contacts',
     nav_grp_finanzen:'Payments & Reports', nav_grp_mehr:'More',
-    qa_title:'⚡ Quick access', qa_scan:'Scan invoice', qa_expense:'Add expense',
+    qa_title:'Quick access', qa_scan:'Scan invoice', qa_expense:'Add expense',
     qa_task:'Task', qa_budget:'Budget', qa_photo:'Photo',
     ph_kosten_t:'Invoices & Expenses', ph_kosten_s:'Log expenses or scan invoices',
     ph_budget_t:'Budget', ph_budget_s:'Category budgets with overall view',
@@ -6117,6 +6121,218 @@ function t(key) { return I18N[_lang]?.[key] ?? I18N.de[key] ?? key; }
 //  bzw. i18nMissing('fr')  (listet alle Texte ohne diese Sprache auf).
 // ══════════════════════════════════════════════════════════════════════════
 const TEXTE = {
+  "Statik": { en: "Structure" },
+  "Klicke auf den Plan, um eine Markierung hinzuzufügen · Klicke auf einen Pin, um ihn zu bearbeiten · „Vergrößern“ zum Reinzoomen": { en: "Click the plan to add a marker · click a pin to edit it · “Enlarge” to zoom in" },
+  "Noch keine Buchungen in dieser Kategorie": { en: "No bookings in this category yet" },
+  "Noch keine Meilensteine – fang mit deinen Bauphasen an!": { en: "No milestones yet – start with your building phases!" },
+  "Noch keine Einträge – füge deine erste Phase hinzu!": { en: "No entries yet – add your first phase!" },
+  "Noch keine Fotos vorhanden.": { en: "No photos yet." },
+  "Noch kein Plan hochgeladen": { en: "No plan uploaded yet" },
+  "Kein Mail erhalten? Prüfe deinen Spam-Ordner.": { en: "No email? Check your spam folder." },
+  "Ohne Abo": { en: "Without subscription" },
+  "Ansehen & Abhaken frei": { en: "View & tick off for free" },
+  "Abo aktiv": { en: "Subscription active" },
+  "✓ Alle Daten ansehen & Aufgaben abhaken": { en: "✓ View all data & tick off tasks" },
+  "✓ Mit Abo: alles eintragen, Rechnungen scannen, Angebote vergleichen": { en: "✓ With subscription: add everything, scan invoices, compare quotes" },
+  "✓ Mit Abo: Teilen → Planory, unbegrenzte Projekte": { en: "✓ With subscription: Share → Planory, unlimited projects" },
+  "✓ Alles eintragen & bearbeiten": { en: "✓ Add & edit everything" },
+  "✓ Rechnungen scannen, Angebote einlesen & vergleichen": { en: "✓ Scan invoices, import & compare quotes" },
+  "✓ Unbegrenzte Projekte": { en: "✓ Unlimited projects" },
+  "Mit dem Planory-Abo:": { en: "With the Planory subscription:" },
+  "✓ Teilen → Planory (PDF aus Gmail & Co.)": { en: "✓ Share → Planory (PDF from Gmail & co.)" },
+  "Rechnungen fotografieren, Budget je Gewerk, Zahlungstermine, Filter": { en: "Photograph invoices, budget per trade, payment dates, filters" },
+  "Einlesen samt PDF, Versionen, Angebote vergleichen": { en: "Import incl. PDF, versions, compare quotes" },
+  "Tagesberichte mit Stunden, Fotoalben, Buch als PDF": { en: "Daily reports with hours, photo albums, book as PDF" },
+  "Unterlagen & Alltag": { en: "Documents & everyday" },
+  "Dokumente, Teilen aus Gmail, Suche, Rückgängig": { en: "Documents, share from Gmail, search, undo" },
+  // ── ohne Emoji (Knoepfe haben jetzt eigene Symbole) ──
+  "Bitte einen Namen für die neue Person eingeben": { en: "Please enter a name for the new person" },
+  "Beleg wird später hochgeladen – Ausgabe ist eingebucht": { en: "Receipt will be uploaded later – the expense is booked" },
+  "Abmelden gerade nicht möglich – deine Änderungen konnten noch nicht gesichert werden. Bitte Verbindung prüfen und neu laden.": { en: "Can't sign out right now – your changes couldn't be saved yet. Please check your connection and reload." },
+  "Anhang konnte nicht verarbeitet werden – Angebot ohne Anhang gespeichert": { en: "Attachment couldn't be processed – quote saved without attachment" },
+  "Betrag muss größer als 0 sein": { en: "Amount must be greater than 0" },
+  "Bild konnte nicht verarbeitet werden": { en: "Image couldn't be processed" },
+  "Bitte bestätige die Datenschutzinformation": { en: "Please confirm the privacy notice" },
+  "Bitte eine Beschreibung eingeben": { en: "Please enter a description" },
+  "Bitte eine Bezeichnung eingeben": { en: "Please enter a name" },
+  "Bitte zuerst eine Projektadresse in den Einstellungen eintragen": { en: "Please add a project address in the settings first" },
+  "Datei zu groß für den Anhang (max ~1 MB) – Angebot wurde ohne Anhang gespeichert": { en: "File too large for the attachment (max ~1 MB) – quote saved without attachment" },
+  "Dein Browser unterstützt keine Mitteilungen. Bitte die App zum Home-Bildschirm hinzufügen (iOS 16.4+)": { en: "Your browser doesn't support notifications. Please add the app to your home screen (iOS 16.4+)" },
+  "Du kannst das letzte Projekt nicht löschen": { en: "You can't delete the last project" },
+  "Gerätespeicher voll – deine Daten sind sicher in der Cloud": { en: "Device storage full – your data is safe in the cloud" },
+  "Keine Verbindung zur Cloud – bitte zuerst neu laden": { en: "No connection to the cloud – please reload first" },
+  "Lokaler Speicher voll – Daten werden nur in der Cloud gesichert": { en: "Local storage full – data is saved only in the cloud" },
+  "Lokaler Speicher voll – Fotos wurden nicht dauerhaft gespeichert": { en: "Local storage full – photos were not saved permanently" },
+  "Mitteilungen brauchen die neueste App-Version – bitte das Update aus dem App Store installieren": { en: "Notifications need the latest app version – please install the update from the App Store" },
+  "Mitteilungen nicht erlaubt – bitte in den iOS-Einstellungen unter Planory freigeben": { en: "Notifications not allowed – please enable them for Planory in your iOS settings" },
+  "Mitteilungen wurden nicht erlaubt": { en: "Notifications were not allowed" },
+  "Nicht eingeloggt": { en: "Not signed in" },
+  "Ort nicht gefunden": { en: "Location not found" },
+  "PDF-Bibliothek nicht geladen. Bitte Seite neu laden.": { en: "PDF library not loaded. Please reload the page." },
+  "Verbindung zum Server fehlgeschlagen – Änderungen werden vorerst nicht gespeichert": { en: "Connection to the server failed – changes won't be saved for now" },
+  "Wetter konnte nicht geladen werden": { en: "Weather couldn't be loaded" },
+  "Änderung nicht synchronisiert – bitte Verbindung prüfen und neu laden": { en: "Change not synced – please check your connection and reload" },
+  "Abhängigkeit gespeichert": { en: "Dependency saved" },
+  "Account wurde gelöscht.": { en: "Account deleted." },
+  "Angebot erkannt – bitte prüfen": { en: "Quote recognised – please review" },
+  "Angebot gespeichert": { en: "Quote saved" },
+  "Daten aktualisiert": { en: "Data updated" },
+  "Daten in Cloud gespeichert!": { en: "Data saved to the cloud!" },
+  "Daten übernommen – bitte Kategorie und Status noch setzen": { en: "Data applied – please still set category and status" },
+  "Foto aktualisiert": { en: "Photo updated" },
+  "Gerät registriert – Push aktiv": { en: "Device registered – push active" },
+  "Käufe wiederhergestellt": { en: "Purchases restored" },
+  "Mangel gespeichert": { en: "Defect saved" },
+  "Markierung aktualisiert": { en: "Marker updated" },
+  "Person hinzugefügt": { en: "Person added" },
+  "Projekt gespeichert": { en: "Project saved" },
+  "Rechnung eingebucht und gespeichert!": { en: "Invoice booked and saved!" },
+  "Status aktualisiert": { en: "Status updated" },
+  "Stockwerk aktualisiert": { en: "Floor updated" },
+  "Zahlung gespeichert": { en: "Payment saved" },
+  "Angebot in Rechnung umgewandelt – bitte prüfen & speichern": { en: "Quote converted into an invoice – please review & save" },
+  "Bautagebuch als PDF gespeichert": { en: "Site diary saved as PDF" },
+  "Gescannte Rechnungen als PDF gespeichert": { en: "Scanned invoices saved as PDF" },
+  "Mängel als PDF gespeichert": { en: "Defects saved as PDF" },
+  "Rechnungen & Ausgaben als PDF gespeichert": { en: "Invoices & expenses saved as PDF" },
+  "Abhängigkeit gelöscht": { en: "Dependency deleted" },
+  "Abschnitt gelöscht": { en: "Section deleted" },
+  "Album gelöscht": { en: "Album deleted" },
+  "Angebot gelöscht": { en: "Quote deleted" },
+  "Aufgabe gelöscht": { en: "Task deleted" },
+  "Ausgabe gelöscht": { en: "Expense deleted" },
+  "Dokument gelöscht": { en: "Document deleted" },
+  "Dokumentation gelöscht": { en: "Documentation deleted" },
+  "Eigenleistung gelöscht": { en: "Own-work entry deleted" },
+  "Eintrag gelöscht": { en: "Entry deleted" },
+  "Foto gelöscht": { en: "Photo deleted" },
+  "Helfer gelöscht": { en: "Helper deleted" },
+  "Helfer-Tag gelöscht": { en: "Helper day deleted" },
+  "Kontakt gelöscht": { en: "Contact deleted" },
+  "Mangel gelöscht": { en: "Defect deleted" },
+  "Markierung gelöscht": { en: "Marker deleted" },
+  "Meilenstein gelöscht": { en: "Milestone deleted" },
+  "Notiz gelöscht": { en: "Note deleted" },
+  "Person gelöscht": { en: "Person deleted" },
+  "Phase gelöscht": { en: "Phase deleted" },
+  "Rechnung gelöscht": { en: "Invoice deleted" },
+  "Stockwerk gelöscht": { en: "Floor deleted" },
+  "Wartung gelöscht": { en: "Maintenance task deleted" },
+  "Zahlung gelöscht": { en: "Payment deleted" },
+  "Bild hinzufügen": { en: "Add image" },
+  "Wasser / Sanitär": { en: "Water / plumbing" },
+  "Meine Helfer": { en: "My helpers" },
+  "Budget auf einen Blick": { en: "Budget at a glance" },
+  "Helfer-Tag anlegen": { en: "Add helper day" },
+  "Helfer-Tag bearbeiten": { en: "Edit helper day" },
+  "Welche Daten werden gespeichert?": { en: "What data is stored?" },
+  "Zu den Einstellungen": { en: "Go to settings" },
+  "Importieren": { en: "Import" },
+  "Hochladen": { en: "Upload" },
+  "Erlauben": { en: "Allow" },
+  "PDF": { en: "PDF" },
+  "Beträge verborgen": { en: "Amounts hidden" },
+  "Beträge sichtbar": { en: "Amounts visible" },
+  "Beträge werden auf allen Seiten verborgen": { en: "Amounts are now hidden on all pages" },
+  "Beträge sind wieder sichtbar": { en: "Amounts are visible again" },
+  "Beträge verborgen · anzeigen": { en: "Amounts hidden · show" },
+  "Buch erstellen": { en: "Create book" },
+  "Buch": { en: "Book" },
+  "„Von\" liegt nach „Bis\"": { en: "“From” is after “To”" },
+  "Buch erstellt": { en: "Book created" },
+  "Versionen vergleichen": { en: "Compare versions" },
+  "Angebote vergleichen": { en: "Compare quotes" },
+  "Angebote miteinander vergleichen": { en: "Compare quotes with each other" },
+  "Vergleichen": { en: "Compare" },
+  "Dokumentation erfassen": { en: "Add documentation" },
+  "Fotos hochladen": { en: "Upload photos" },
+  "Wartungsaufgabe anlegen": { en: "Add maintenance task" },
+  "Als bezahlt markiert": { en: "Marked as paid" },
+  "Benachrichtigungen aktiviert": { en: "Notifications enabled" },
+  "Cloud-Daten geladen": { en: "Cloud data loaded" },
+  "Projekt gelöscht": { en: "Project deleted" },
+  "Ausgabe aktualisiert": { en: "Expense updated" },
+  "Ausgabe eingebucht": { en: "Expense booked" },
+  "Aufgabe erledigt": { en: "Task done" },
+  "PDF exportieren": { en: "Export PDF" },
+  "Von Cloud laden": { en: "Load from cloud" },
+  "Cloud überschreibt alles": { en: "Cloud overwrites everything" },
+  "Diagnose": { en: "Diagnostics" },
+  "Server-Push testen": { en: "Test server push" },
+  "Geplante prüfen": { en: "Check scheduled" },
+  "Projekt löschen": { en: "Delete project" },
+  "Neu generieren": { en: "Regenerate" },
+  "Umbau": { en: "Conversion" },
+  "Sanierung": { en: "Refurbishment" },
+  "Manuell": { en: "Manual" },
+  "Person:": { en: "Person:" },
+  "Dokument": { en: "Document" },
+  "Rechnungen, Ausgaben & Budget": { en: "Invoices, expenses & budget" },
+  "Planung & To-do-Listen": { en: "Planning & to-do lists" },
+  "Notizen & Dokumente": { en: "Notes & documents" },
+  "Jetzt auf Pro upgraden": { en: "Upgrade to Pro now" },
+  "Alle Funktionen inklusive KI-Bauberater": { en: "All features including AI construction advisor" },
+  "Unbegrenzte Projekte": { en: "Unlimited projects" },
+  "Prioritäts-Support": { en: "Priority support" },
+  "Account dauerhaft löschen": { en: "Delete account permanently" },
+  "Zahlungspersonen": { en: "Payers" },
+  "Hinweis": { en: "Note" },
+  "Meilensteine": { en: "Milestones" },
+  "Ablaufplan": { en: "Sequence plan" },
+  "Balken ziehen zum Verschieben · rechten Rand ziehen zum Verlängern": { en: "Drag bar to move · drag right edge to extend" },
+  "Alben": { en: "Albums" },
+  "Alle Fotos": { en: "All photos" },
+  "Mappe": { en: "Folder" },
+  "PDF erstellen": { en: "Create PDF" },
+  "Nur Fotos und PDFs können angehängt werden": { en: "Only photos and PDFs can be attached" },
+  "Datei zu groß für den Anhang (max ~1 MB) – Angebot wurde ohne diesen Anhang gespeichert": { en: "File too large for the attachment (max ~1 MB) – quote saved without this attachment" },
+  "Anhang konnte nicht verarbeitet werden – Angebot ohne diesen Anhang gespeichert": { en: "Attachment could not be processed – quote saved without this attachment" },
+  "Liste": { en: "List" },
+  "Vergleich": { en: "Comparison" },
+  "Personen verwalten": { en: "Manage people" },
+  "Rechnung erkannt – bitte prüfen und bestätigen": { en: "Invoice detected – please check and confirm" },
+  "Abrufen": { en: "Fetch" },
+  "Gleiche Stunden für alle": { en: "Same hours for all" },
+  "Erkannte Daten – bitte prüfen und ggf. korrigieren:": { en: "Detected data – please check and correct if needed:" },
+  "Eigenleistung aktualisiert": { en: "Own work updated" },
+  "Eigenleistung gespeichert": { en: "Own work saved" },
+  "Mitteilungen aktiviert": { en: "Notifications enabled" },
+  "Test": { en: "Test" },
+  "Browser-Einstellungen öffnen": { en: "Open browser settings" },
+  "Lokale Daten durch Cloud ersetzt": { en: "Local data replaced with cloud" },
+  "Zur Cloud gespeichert": { en: "Saved to cloud" },
+  "Alle lokalen Daten auf diesem Gerät werden durch die Cloud-Version ersetzt. Fortfahren?": { en: "All local data on this device will be replaced with the cloud version. Continue?" },
+  "Meilenstein aktualisiert": { en: "Milestone updated" },
+  "Meilenstein gespeichert": { en: "Milestone saved" },
+  "Meilenstein abgehakt": { en: "Milestone checked off" },
+  "Aufgabe aktualisiert": { en: "Task updated" },
+  "Aufgabe gespeichert": { en: "Task saved" },
+  "Eintrag aktualisiert": { en: "Entry updated" },
+  "Tagebucheintrag gespeichert": { en: "Diary entry saved" },
+  "Notiz aktualisiert": { en: "Note updated" },
+  "Notiz gespeichert": { en: "Note saved" },
+  "Kontakt aktualisiert": { en: "Contact updated" },
+  "Kontakt gespeichert": { en: "Contact saved" },
+  "Phase aktualisiert": { en: "Phase updated" },
+  "Phase gespeichert": { en: "Phase saved" },
+  "Eintrag gespeichert": { en: "Entry saved" },
+  "Stockwerk angelegt": { en: "Floor created" },
+  "Wartung aktualisiert": { en: "Maintenance updated" },
+  "Wartungsaufgabe gespeichert": { en: "Maintenance task saved" },
+  "Dieses Angebot wurde bereits in eine Rechnung umgewandelt": { en: "This quote has already been converted into an invoice" },
+  "Daten wiederhergestellt!": { en: "Data restored!" },
+  "Server-Push gesendet!": { en: "Server push sent!" },
+  "Nur-Lese-Modus · Abo aktivieren": { en: "Read-only mode · Activate subscription" },
+  "Bauphasen (Zeitplan)": { en: "Construction phases (schedule)" },
+  "Planory Pro beinhaltet:": { en: "Planory Pro includes:" },
+  "KI-Bauberater – automatische Projektanalyse": { en: "AI construction advisor – automatic project analysis" },
+  "Alle zukünftigen Pro-Funktionen": { en: "All future Pro features" },
+  "Jetzt Pro werden": { en: "Become Pro now" },
+  "Wasser": { en: "Water" },
+  "Verbindung wieder da – aktuelle Daten werden geladen…": { en: "Back online – loading the latest data…" },
+  "PDF wird für die KI noch nicht unterstützt – bitte den Angebotstext einfügen oder ein Foto verwenden": { en: "PDF is not supported by the AI yet – please paste the quote text or use a photo" },
+  "Heizung / Gas": { en: "Heating / gas" },
+  "Dach & Fassade": { en: "Roof & facade" },
   // ── Toast-/Dialog-Meldungen (Stapel 2) ──
   "Abo gerade nicht verfügbar – bitte später erneut versuchen": { en: "Subscription not available right now – please try again later" },
   "Abschnitt inkl. seiner Unterpunkte löschen?": { en: "Delete section including its sub-items?" },
@@ -8534,23 +8750,23 @@ async function _appleAboImWeb() {
 // ──────────────── SETTINGS ────────────────
 // ──────────────── MODULES ────────────────
 const MODULES = [
-  { id: 'kosten',           label: 'Rechnungen & Ausgaben', icon: '💶', group: 'Finanzen',   default: true, desc: 'Ausgaben erfassen, Rechnungen per Foto scannen, PDF-Mappe je Kategorie' },
-  { id: 'angebote',         label: 'Angebote',            icon: '📋', group: 'Finanzen',   default: true, desc: 'Angebote mit Fotos/PDFs, Versionen, Angebote vergleichen' },
-  { id: 'rechnungen',       label: 'Gescannte Rechnungen', icon: '🗂️', group: 'Finanzen',   default: true, desc: 'Alle gescannten Rechnungen mit Beleg' },
-  { id: 'zahlungsplan',     label: 'Zahlungstermine',     icon: '📅', group: 'Finanzen',   default: true, desc: 'Teilzahlungen mit Fälligkeit und Erinnerung' },
-  { id: 'kostenchart',      label: 'Kostenentwicklung',   icon: '📈', group: 'Finanzen',   default: true, desc: 'Ausgaben je Monat und Kategorie als Grafik' },
-  { id: 'kostenaufteilung', label: 'Kostenaufteilung',    icon: '👥', group: 'Finanzen',   default: true, desc: 'Wer hat wie viel bezahlt (z. B. Kredit, Eigenkapital)' },
-  { id: 'budget',           label: 'Budget',              icon: '📊', group: 'Finanzen',   default: true, desc: 'Budget je Gewerk – geplant gegen ausgegeben' },
-  { id: 'planung',          label: 'Zeitplan',            icon: '📆', group: 'Planung',    default: true, desc: 'Bauphasen und Termine, auf Wunsch per KI vorgeschlagen' },
-  { id: 'aufgaben',         label: 'Aufgaben',            icon: '✅', group: 'Planung',    default: true, desc: 'To-dos mit Fälligkeit, Wiederholung und Unteraufgaben' },
-  { id: 'helfer',           label: 'Helfer',              icon: '🤝', group: 'Planung',    default: false, desc: 'Helfer-Tage planen, Stunden erfassen' },
-  { id: 'maengel',          label: 'Mängel',              icon: '⚠️', group: 'Tagebuch',   default: true, desc: 'Mängel mit Fotos erfassen, Liste als PDF' },
-  { id: 'fotos',            label: 'Fotos',               icon: '📸', group: 'Tagebuch',   default: true, desc: 'Baufortschritt in Fotoalben' },
-  { id: 'tagebuch',         label: 'Bautagebuch',         icon: '📓', group: 'Tagebuch',   default: true, desc: 'Tagesberichte mit Wetter, Arbeitern und Fotos – auch als Buch' },
-  { id: 'notizen',          label: 'Notizen',             icon: '📎', group: 'Tagebuch',   default: true, desc: 'Notizen und Dokumente wie Pläne, Verträge, Genehmigungen' },
-  { id: 'kontakte',         label: 'Handwerker',          icon: '👷', group: 'Kontakte',   default: true, desc: 'Handwerker und Ansprechpartner mit Telefon und E-Mail' },
-  { id: 'dokumentation',    label: 'Leitungen & Rohre',   icon: '📐', group: 'Gebäude',    default: true, desc: 'Wo Leitungen und Rohre verlaufen – mit Fotos und Warnhinweis' },
-  { id: 'wartung',          label: 'Wartung',             icon: '🔧', group: 'Gebäude',    default: true, desc: 'Wiederkehrende Wartungen mit Erinnerung' },
+  { id: 'kosten',           label: 'Rechnungen & Ausgaben', icon: ico('ausgaben'), group: 'Finanzen',   default: true, desc: 'Ausgaben erfassen, Rechnungen per Foto scannen, PDF-Mappe je Kategorie' },
+  { id: 'angebote',         label: 'Angebote',            icon: ico('angebote'), group: 'Finanzen',   default: true, desc: 'Angebote mit Fotos/PDFs, Versionen, Angebote vergleichen' },
+  { id: 'rechnungen',       label: 'Gescannte Rechnungen', icon: ico('rechnung'), group: 'Finanzen',   default: true, desc: 'Alle gescannten Rechnungen mit Beleg' },
+  { id: 'zahlungsplan',     label: 'Zahlungstermine',     icon: ico('zahlungen'), group: 'Finanzen',   default: true, desc: 'Teilzahlungen mit Fälligkeit und Erinnerung' },
+  { id: 'kostenchart',      label: 'Kostenentwicklung',   icon: ico('entwicklung'), group: 'Finanzen',   default: true, desc: 'Ausgaben je Monat und Kategorie als Grafik' },
+  { id: 'kostenaufteilung', label: 'Kostenaufteilung',    icon: ico('helfer'), group: 'Finanzen',   default: true, desc: 'Wer hat wie viel bezahlt (z. B. Kredit, Eigenkapital)' },
+  { id: 'budget',           label: 'Budget',              icon: ico('budget'), group: 'Finanzen',   default: true, desc: 'Budget je Gewerk – geplant gegen ausgegeben' },
+  { id: 'planung',          label: 'Zeitplan',            icon: ico('zeitplan'), group: 'Planung',    default: true, desc: 'Bauphasen und Termine, auf Wunsch per KI vorgeschlagen' },
+  { id: 'aufgaben',         label: 'Aufgaben',            icon: ico('aufgaben'), group: 'Planung',    default: true, desc: 'To-dos mit Fälligkeit, Wiederholung und Unteraufgaben' },
+  { id: 'helfer',           label: 'Helfer',              icon: ico('helfer'), group: 'Planung',    default: false, desc: 'Helfer-Tage planen, Stunden erfassen' },
+  { id: 'maengel',          label: 'Mängel',              icon: ico('maengel'), group: 'Tagebuch',   default: true, desc: 'Mängel mit Fotos erfassen, Liste als PDF' },
+  { id: 'fotos',            label: 'Fotos',               icon: ico('fotos'), group: 'Tagebuch',   default: true, desc: 'Baufortschritt in Fotoalben' },
+  { id: 'tagebuch',         label: 'Bautagebuch',         icon: ico('tagebuch'), group: 'Tagebuch',   default: true, desc: 'Tagesberichte mit Wetter, Arbeitern und Fotos – auch als Buch' },
+  { id: 'notizen',          label: 'Notizen',             icon: ico('klammer'), group: 'Tagebuch',   default: true, desc: 'Notizen und Dokumente wie Pläne, Verträge, Genehmigungen' },
+  { id: 'kontakte',         label: 'Handwerker',          icon: ico('kontakte'), group: 'Kontakte',   default: true, desc: 'Handwerker und Ansprechpartner mit Telefon und E-Mail' },
+  { id: 'dokumentation',    label: 'Leitungen & Rohre',   icon: ico('plaene'), group: 'Gebäude',    default: true, desc: 'Wo Leitungen und Rohre verlaufen – mit Fotos und Warnhinweis' },
+  { id: 'wartung',          label: 'Wartung',             icon: ico('wartung'), group: 'Gebäude',    default: true, desc: 'Wiederkehrende Wartungen mit Erinnerung' },
 ];
 
 function getModules() {
@@ -9028,20 +9244,21 @@ const AI_SVG = `<svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1
 // ── Schnellzugriff (auf dem Dashboard, vom Nutzer selbst zusammenstellbar) ────
 const QUICK_ACTIONS = [
   { key:'scan',          icon:AI_SVG, label:'Rechnung scannen',  en:'Scan invoice',     run:"openModal('modal-rechnung-scan')" },
-  { key:'expense',       icon:'💶', label:'Ausgabe erfassen',    en:'Add expense',      run:"openModal('modal-kosten')" },
-  { key:'task',          icon:'✅', label:'Aufgabe',             en:'Task',             run:"tkNeu()" },
-  { key:'diary',         icon:'📓', label:'Bautagebuch-Eintrag', en:'Site diary entry', run:"openModal('modal-tagebuch')" },
-  { key:'photo',         icon:'📸', label:'Foto hinzufügen',     en:'Add photo',        run:"openPhotoPicker()" },
-  { key:'angebot',       icon:'📋', label:'Angebot erfassen',    en:'Add quote',        run:"openNeuesAngebot()" },
-  { key:'milestone',     icon:'🏁', label:'Meilenstein',         en:'Milestone',        run:"openModal('modal-milestone')" },
-  { key:'zahlung',       icon:'📅', label:'Zahlung erfassen',    en:'Add payment',      run:"openModal('modal-zahlung')" },
-  { key:'wartung',       icon:'🔧', label:'Wartung anlegen',     en:'Add maintenance',  run:"resetWartungModal();openModal('modal-wartung')" },
-  { key:'maengel',       icon:'⚠️', label:'Mangel erfassen',     en:'Log defect',       run:"openModal('modal-mangel')" },
-  { key:'kontakt',       icon:'👷', label:'Kontakt',             en:'Contact',          run:"openModal('modal-kontakt')" },
-  { key:'notiz',         icon:'📝', label:'Notiz',               en:'Note',             run:"openModal('modal-notiz')" },
-  { key:'budget',        icon:'📊', label:'Budget ansehen',      en:'View budget',      run:"showPage('budget')" }
+  { key:'expense',       icon:ico('ausgaben'), label:'Ausgabe erfassen',    en:'Add expense',      run:"openModal('modal-kosten')" },
+  { key:'task',          icon:ico('aufgaben'), label:'Aufgabe',             en:'Task',             run:"tkNeu()" },
+  { key:'diary',         icon:ico('tagebuch'), label:'Bautagebuch-Eintrag', en:'Site diary entry', run:"openModal('modal-tagebuch')" },
+  { key:'photo',         icon:ico('fotos'), label:'Foto hinzufügen',     en:'Add photo',        run:"openPhotoPicker()" },
+  { key:'angebot',       icon:ico('angebote'), label:'Angebot erfassen',    en:'Add quote',        run:"openNeuesAngebot()" },
+  { key:'milestone',     icon:ico('flagge'), label:'Meilenstein',         en:'Milestone',        run:"openModal('modal-milestone')" },
+  { key:'zahlung',       icon:ico('zahlungen'), label:'Zahlung erfassen',    en:'Add payment',      run:"openModal('modal-zahlung')" },
+  { key:'wartung',       icon:ico('wartung'), label:'Wartung anlegen',     en:'Add maintenance',  run:"resetWartungModal();openModal('modal-wartung')" },
+  { key:'maengel',       icon:ico('maengel'), label:'Mangel erfassen',     en:'Log defect',       run:"openModal('modal-mangel')" },
+  { key:'kontakt',       icon:ico('kontakte'), label:'Kontakt',             en:'Contact',          run:"openModal('modal-kontakt')" },
+  { key:'notiz',         icon:ico('notizen'), label:'Notiz',               en:'Note',             run:"openModal('modal-notiz')" },
+  { key:'budget',        icon:ico('budget'), label:'Budget ansehen',      en:'View budget',      run:"showPage('budget')" }
 ];
 const QA_DEFAULT = ['scan','expense','task','diary','photo','budget'];
+function ico(n) { return '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 function _qaEnabled() {
   try { const s = JSON.parse(localStorage.getItem('quickAccess')); if (Array.isArray(s)) return s; } catch(e) {}
   return QA_DEFAULT.slice();
@@ -9299,18 +9516,18 @@ async function _androidZurueck() {
 // ─── Suche über alles ────────────────────────────────────────────────────────
 // Durchsucht die Einträge des offenen Projekts (Text-Felder + Beträge) und springt zum Eintrag.
 const SUCHE_TYPEN = [
-  { t: 'kosten',        seite: 'kosten',        edit: 'editKosten',    icon: '💶', name: 'Ausgabe' },
-  { t: 'angebote',      seite: 'angebote',      edit: 'editAngebot',   icon: '📄', name: 'Angebot' },
-  { t: 'zahlungen',     seite: 'zahlungsplan',  edit: 'editZahlung',   icon: '📅', name: 'Zahlung' },
-  { t: 'aufgaben',      seite: 'aufgaben',      edit: 'editTask',      icon: '✅', name: 'Aufgabe' },
-  { t: 'notizen',       seite: 'dokumente',     edit: 'editNotiz',     icon: '📝', name: 'Notiz' },
-  { t: 'kontakte',      seite: 'kontakte',      edit: 'editKontakt',   icon: '👷', name: 'Kontakt' },
-  { t: 'tagebuch',      seite: 'tagebuch',      edit: 'editDiary',     icon: '📓', name: 'Bautagebuch' },
-  { t: 'maengel',       seite: 'maengel',       edit: 'editMangel',    icon: '⚠️', name: 'Mangel' },
-  { t: 'meilensteine',  seite: 'planung',       edit: 'editMilestone', icon: '🏁', name: 'Meilenstein' },
-  { t: 'wartungen',     seite: 'wartung',       edit: 'editWartung',   icon: '🔧', name: 'Wartung' },
-  { t: 'dokumentation', seite: 'dokumentation', edit: 'editDoku',      icon: '🏠', name: 'Gebäude-Doku' },
-  { t: 'gescannteRechnungen', seite: 'rechnungen', edit: '',          icon: '🧾', name: 'Rechnung' },
+  { t: 'kosten',        seite: 'kosten',        edit: 'editKosten',    icon: ico('ausgaben'), name: 'Ausgabe' },
+  { t: 'angebote',      seite: 'angebote',      edit: 'editAngebot',   icon: ico('pdf'), name: 'Angebot' },
+  { t: 'zahlungen',     seite: 'zahlungsplan',  edit: 'editZahlung',   icon: ico('zahlungen'), name: 'Zahlung' },
+  { t: 'aufgaben',      seite: 'aufgaben',      edit: 'editTask',      icon: ico('aufgaben'), name: 'Aufgabe' },
+  { t: 'notizen',       seite: 'dokumente',     edit: 'editNotiz',     icon: ico('notizen'), name: 'Notiz' },
+  { t: 'kontakte',      seite: 'kontakte',      edit: 'editKontakt',   icon: ico('kontakte'), name: 'Kontakt' },
+  { t: 'tagebuch',      seite: 'tagebuch',      edit: 'editDiary',     icon: ico('tagebuch'), name: 'Bautagebuch' },
+  { t: 'maengel',       seite: 'maengel',       edit: 'editMangel',    icon: ico('maengel'), name: 'Mangel' },
+  { t: 'meilensteine',  seite: 'planung',       edit: 'editMilestone', icon: ico('flagge'), name: 'Meilenstein' },
+  { t: 'wartungen',     seite: 'wartung',       edit: 'editWartung',   icon: ico('wartung'), name: 'Wartung' },
+  { t: 'dokumentation', seite: 'dokumentation', edit: 'editDoku',      icon: ico('projekt'), name: 'Gebäude-Doku' },
+  { t: 'gescannteRechnungen', seite: 'rechnungen', edit: '',          icon: ico('rechnung'), name: 'Rechnung' },
 ];
 const _SUCHE_OHNE = /^(id|_.*|.*url|url|data|.*data|path|.*path|dateien|datei|fotos|photos|versionen|kiVergleiche|kiFirmen|color|farbe)$/i;
 const _norm = x => String(x == null ? '' : x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -9437,16 +9654,16 @@ function renderDashReminders() {
   const items = [];
   const w = (state.wartungen || []).filter(x => !x.erledigt).map(x => ({ x, d: _wartungNextDate(x) }))
     .filter(o => o.d && !isNaN(o.d)).sort((a,b) => a.d - b.d)[0];
-  if (w) items.push({ icon:'🔧', label:_en?'Next maintenance':'Nächste Wartung', name:w.x.name || (_en?'Maintenance':'Wartung'), date:w.d.toISOString().slice(0,10) });
+  if (w) items.push({ icon:ico('wartung'), label:_en?'Next maintenance':'Nächste Wartung', name:w.x.name || (_en?'Maintenance':'Wartung'), date:w.d.toISOString().slice(0,10) });
   const z = (state.zahlungen || []).filter(x => x.status !== 'Bezahlt' && x.faellig)
     .sort((a,b) => new Date(a.faellig) - new Date(b.faellig))[0];
-  if (z) items.push({ icon:'📅', label:_en?'Next payment':'Nächste Zahlung', name:(z.beschr||z.empfaenger||(_en?'Payment':'Zahlung')) + (z.betrag ? ' · '+fmt(z.betrag) : ''), date:z.faellig });
+  if (z) items.push({ icon:ico('zahlungen'), label:_en?'Next payment':'Nächste Zahlung', name:(z.beschr||z.empfaenger||(_en?'Payment':'Zahlung')) + (z.betrag ? ' · '+fmt(z.betrag) : ''), date:z.faellig });
   const ms = (state.meilensteine || []).filter(m => !m.done && String(m.status || '').toLowerCase() !== 'erledigt' && m.datum)
     .sort((a,b) => new Date(a.datum) - new Date(b.datum))[0];
-  if (ms) items.push({ icon:'🏁', label:_en?'Next milestone':'Nächster Meilenstein', name:ms.name || ms.title || ms.titel || (_en?'Milestone':'Meilenstein'), date:ms.datum });
+  if (ms) items.push({ icon:ico('flagge'), label:_en?'Next milestone':'Nächster Meilenstein', name:ms.name || ms.title || ms.titel || (_en?'Milestone':'Meilenstein'), date:ms.datum });
   if (!items.length) { el.innerHTML = ''; return; }
   el.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px">
-    <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px">🔔 ${_en?'Due soon':'Demnächst fällig'}</div>
+    <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px">${ico('glocke')} ${_en?'Due soon':'Demnächst fällig'}</div>
     <div style="display:flex;flex-direction:column;gap:8px">
       ${items.map(i => {
         const d = _daysUntilDateStr(i.date), over = d < 0;
@@ -10085,7 +10302,7 @@ function renderKosten() {
       const summe = items.filter(k => k.status !== 'Storniert').reduce((s2, k) => s2 + (parseFloat(k.betrag) || 0), 0);
       fInfo.innerHTML = (chips.length ? `<div style="margin-bottom:4px">${chips.join('')}</div>` : '') +
         `${items.length} ${tt(items.length === 1 ? 'Ausgabe' : 'Ausgaben')} · <strong data-private>${fmt(summe)}</strong>` +
-        (filterKat ? ` <button type="button" onclick="openMappe(document.getElementById('kosten-filter-kat').value)">📁 ${esc(tt('Mappe als PDF'))}</button>` +
+        (filterKat ? ` <button type="button" onclick="openMappe(document.getElementById('kosten-filter-kat').value)"><svg class="ico" aria-hidden="true"><use href="#i-mappe"/></svg> ${esc(tt('Mappe als PDF'))}</button>` +
                      ` <button type="button" onclick="document.getElementById('kosten-filter-kat').value='';renderKosten()">✕ ${esc(tt('Filter aufheben'))}</button>` : '');
     }
   }
@@ -10114,8 +10331,8 @@ function renderKosten() {
   if (items.length === 0) {
     // Bei aktiver Suche "Keine Treffer" statt "Noch keine Ausgaben" (wirkte, als waeren Daten weg)
     tbody.innerHTML = ((search || filterKat || _kfChips(kf).length) && state.kosten.length)
-      ? `<tr><td colspan="8"><div class="empty"><div class="icon">🔍</div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`
-      : `<tr><td colspan="8"><div class="empty"><div class="icon">💶</div><p>Noch keine Ausgaben erfasst</p></div></td></tr>`;
+      ? `<tr><td colspan="8"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`
+      : `<tr><td colspan="8"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-ausgaben"/></svg></div><p>Noch keine Ausgaben erfasst</p></div></td></tr>`;
   } else {
     tbody.innerHTML = [...items].reverse().map(k => {
       const netto = k.netto ?? k.betrag;
@@ -10384,7 +10601,7 @@ function renderBudget() {
     document.getElementById('bg-segment-bar').innerHTML = '<div style="width:100%;background:var(--surface3);height:100%"></div>';
     document.getElementById('bg-legend').innerHTML = '<p style="color:var(--text3);font-size:0.85rem">Noch keine Kategorien angelegt</p>';
     document.getElementById('budget-bars').innerHTML = '';
-    document.getElementById('budget-table').innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon">📊</div><p>+ Kategorie hinzufügen um Budget aufzuteilen</p></div></td></tr>`;
+    document.getElementById('budget-table').innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-budget"/></svg></div><p>+ Kategorie hinzufügen um Budget aufzuteilen</p></div></td></tr>`;
     return;
   }
 
@@ -10904,7 +11121,7 @@ function _setzePrivacy(verborgen, melden) {
   const b = document.getElementById('privacy-btn');
   if (b) {
     b.setAttribute('aria-checked', verborgen ? 'false' : 'true'); b.setAttribute('aria-label', tt('Beträge anzeigen'));
-    const l = b.querySelector('.sw-label'); if (l) l.textContent = verborgen ? tt('🙈 Beträge verborgen') : tt('👁 Beträge sichtbar');
+    const l = b.querySelector('.sw-label'); if (l) l.textContent = verborgen ? tt('Beträge verborgen') : tt('Beträge sichtbar');
   }
   if (melden) showToast(verborgen ? tt('🙈 Beträge werden auf allen Seiten verborgen') : tt('👁 Beträge sind wieder sichtbar'), 'success');
 }
@@ -11585,7 +11802,7 @@ function renderMilestones() {
   const el = document.getElementById('milestone-list');
   if (!el) { if (typeof renderZeitplan === 'function') renderZeitplan(); return; }
   if (state.meilensteine.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">🏁</div><p>Noch keine Meilensteine – fang mit deinen Bauphasen an!</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-flagge"/></svg></div><p>Noch keine Meilensteine – fang mit deinen Bauphasen an!</p></div>`;
     return;
   }
   el.innerHTML = state.meilensteine.map(m => `
@@ -12197,7 +12414,7 @@ function renderTasks() {
         <span class="tk-kathash" style="color:${_tkFarbe(kat.color)}">#</span>
         <input id="tk-kat-name" class="tk-katname" value="${esc(kat.name)}" onchange="tkKatUmbenennen(${kat.id}, this.value)" aria-label="${esc(tt('Name der Kategorie'))}">
         <span class="tk-farben">${TK_FARBEN.map(f => `<button type="button" class="tk-farbe ${f === kat.color ? 'on' : ''}" style="background:${f}" onclick="tkKatFarbe(${kat.id}, '${f}')" aria-label="${esc(tt('Farbe'))}"></button>`).join('')}</span>
-        <button type="button" class="tk-katdel" onclick="tkKatLoeschen(${kat.id})" title="${esc(tt('Kategorie löschen'))}">🗑</button>
+        <button type="button" class="tk-katdel" onclick="tkKatLoeschen(${kat.id})" title="${esc(tt('Kategorie löschen'))}"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
       </div>`;
     } else titel = tt('Ohne Kategorie');
     sub = `${o.length} ${tt(o.length === 1 ? 'offene Aufgabe' : 'offene Aufgaben')}`;
@@ -12896,7 +13113,7 @@ async function fetchWetter(manuell = false) {
 function renderDiary() {
   const el = document.getElementById('diary-list');
   if (state.tagebuch.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">📓</div><p>Noch keine Einträge im Bautagebuch</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-tagebuch')">+ Eintrag</button></div>`;
+    el.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-tagebuch"/></svg></div><p>Noch keine Einträge im Bautagebuch</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-tagebuch')">+ Eintrag</button></div>`;
     return;
   }
   el.innerHTML = [...state.tagebuch]
@@ -12939,7 +13156,7 @@ function renderDiary() {
 function renderDiarySummary() {
   const el = document.getElementById('diary-summary');
   if (state.tagebuch.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">📊</div><p>${tt('Noch keine Einträge vorhanden.')}</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-budget"/></svg></div><p>${tt('Noch keine Einträge vorhanden.')}</p></div>`;
     return;
   }
 
@@ -13140,7 +13357,7 @@ async function deleteNotiz(id) {
 function renderNotizen() {
   const el = document.getElementById('notiz-list');
   if (state.notizen.length === 0) {
-    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon">📎</div><p>Noch keine Notizen</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-notiz')">+ Notiz</button></div>`;
+    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-klammer"/></svg></div><p>Noch keine Notizen</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-notiz')">+ Notiz</button></div>`;
   } else {
     el.innerHTML = [...state.notizen].reverse().map(n => {
       const taskBadge = n.__taskId
@@ -13347,7 +13564,7 @@ function renderDokumente() {
   state.dateien = state.dateien || [];
   const section = document.getElementById('datei-section');
   if (state.dateien.length === 0) {
-    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon">📁</div><p>Noch keine Dokumente – lade Baupläne, Verträge oder Genehmigungen hoch</p></div>`;
+    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-mappe"/></svg></div><p>Noch keine Dokumente – lade Baupläne, Verträge oder Genehmigungen hoch</p></div>`;
     section.style.display = 'block';
     return;
   }
@@ -13357,7 +13574,7 @@ function renderDokumente() {
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <span style="font-size:1.8rem;line-height:1">${dateiIcon(d.type)}</span>
         <div style="display:flex;gap:4px">
-          <button class="action-btn" onclick="openDokument(${d.id})" title="Öffnen">🔍</button>
+          <button class="action-btn" onclick="openDokument(${d.id})" title="Öffnen"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></button>
           <button class="action-btn" onclick="downloadDokument(${d.id})" title="Herunterladen">⬇️</button>
           <button class="action-btn ic del" onclick="deleteDokument(${d.id})" title="Löschen">${_icMuell()}</button>
         </div>
@@ -13432,7 +13649,7 @@ async function deleteKontakt(id) {
 function renderKontakte() {
   const tbody = document.getElementById('kontakt-table');
   if (state.kontakte.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon">👷</div><p>Noch keine Kontakte</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-kontakt')">+ Kontakt anlegen</button></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-kontakte"/></svg></div><p>Noch keine Kontakte</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-kontakt')">+ Kontakt anlegen</button></div></td></tr>`;
     return;
   }
   tbody.innerHTML = state.kontakte.map(k => `
@@ -13543,13 +13760,13 @@ function renderGantt() {
   if (!container) { if (typeof renderZeitplan === 'function') renderZeitplan(); return; }
 
   if (state.gantt.length === 0) {
-    container.innerHTML = `<div class="empty"><div class="icon">📅</div><p>Noch keine Einträge – füge deine erste Phase hinzu!</p></div>`;
+    container.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-zahlungen"/></svg></div><p>Noch keine Einträge – füge deine erste Phase hinzu!</p></div>`;
     return;
   }
 
   const validGantt = state.gantt.filter(g => g.start && g.end && !isNaN(new Date(g.start)) && !isNaN(new Date(g.end)));
   if (validGantt.length === 0) {
-    container.innerHTML = `<div class="empty"><div class="icon">📅</div><p>Noch keine gültigen Einträge – füge Phasen mit Start- und Enddatum hinzu!</p></div>`;
+    container.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-zahlungen"/></svg></div><p>Noch keine gültigen Einträge – füge Phasen mit Start- und Enddatum hinzu!</p></div>`;
     return;
   }
 
@@ -14124,7 +14341,7 @@ function renderAlbumGrid(fotos) {
   grid.innerHTML = fotos.map(f => `
     <div style="position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer" onclick="openLightbox(${f.id})">
       <img src="${f.url||f.data||''}" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-      <button class="photo-card-del" onclick="event.stopPropagation();deletePhotoFromAlbum(${f.id})" title="Löschen" style="opacity:0;position:absolute;top:5px;right:5px">🗑</button>
+      <button class="photo-card-del" onclick="event.stopPropagation();deletePhotoFromAlbum(${f.id})" title="Löschen" style="opacity:0;position:absolute;top:5px;right:5px"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
       <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);color:white;font-size:0.65rem;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.title||''}</div>
     </div>`).join('');
   // hover effect
@@ -14278,13 +14495,13 @@ function renderFotos() {
   const el = document.getElementById('photo-grid');
   if (!el) return;
   if (items.length === 0) {
-    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon">📸</div><p>Noch keine Fotos – lade dein erstes Bild hoch!</p></div>`;
+    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg></div><p>Noch keine Fotos – lade dein erstes Bild hoch!</p></div>`;
     return;
   }
   el.innerHTML = [...items].reverse().map(f => `
     <div class="photo-card" onclick="openLightbox(${f.id})">
-      <button class="photo-card-del" onclick="event.stopPropagation();deletePhoto(${f.id})" title="Löschen">🗑</button>
-      <button class="photo-card-del" onclick="event.stopPropagation();editFoto(${f.id})" title="Bearbeiten" style="right:36px;background:var(--accent)">✏️</button>
+      <button class="photo-card-del" onclick="event.stopPropagation();deletePhoto(${f.id})" title="Löschen"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
+      <button class="photo-card-del" onclick="event.stopPropagation();editFoto(${f.id})" title="Bearbeiten" style="right:36px;background:var(--accent)"><svg class="ico" aria-hidden="true"><use href="#i-stift"/></svg></button>
       <img src="${f.url || f.data || ''}" alt="${f.title||''}" loading="lazy">
       <div class="photo-card-info">
         <div class="photo-card-title">${f.title||'Foto'}</div>
@@ -14616,8 +14833,8 @@ function renderFotos() {
 
     if (albums.length === 0 && legacyFotos.length === 0) {
       el.innerHTML = (search || filterKat) && ((state.fotos||[]).length || (state.fotoAlben||[]).length)
-        ? `<div class="empty" style="grid-column:1/-1"><div class="icon">🔍</div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div>`
-        : `<div class="empty" style="grid-column:1/-1"><div class="icon">📸</div><p>Noch keine Fotos – lade dein erstes Bild hoch!</p></div>`;
+        ? `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div>`
+        : `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg></div><p>Noch keine Fotos – lade dein erstes Bild hoch!</p></div>`;
       return;
     }
 
@@ -14642,7 +14859,7 @@ function renderFotos() {
       </div>`;
     }).join('') + legacyFotos.map(f => `
       <div class="photo-card" onclick="openLightbox(${f.id})">
-        <button class="photo-card-del" onclick="event.stopPropagation();deletePhoto(${f.id})" title="Löschen">🗑</button>
+        <button class="photo-card-del" onclick="event.stopPropagation();deletePhoto(${f.id})" title="Löschen"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
         <img src="${f.url||f.data||''}" alt="${f.title||''}" loading="lazy">
         <div class="photo-card-info">
           <div class="photo-card-title">${f.title||'Foto'}</div>
@@ -14659,14 +14876,14 @@ function renderFotos() {
   );
   if (allFotos.length === 0) {
     el.innerHTML = (search || filterKat) && (state.fotos||[]).length
-      ? `<div class="empty" style="grid-column:1/-1"><div class="icon">🔍</div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div>`
-      : `<div class="empty" style="grid-column:1/-1"><div class="icon">📸</div><p>Noch keine Fotos vorhanden.</p></div>`;
+      ? `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div>`
+      : `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-fotos"/></svg></div><p>Noch keine Fotos vorhanden.</p></div>`;
     return;
   }
   el.innerHTML = [...allFotos].reverse().map(f => `
     <div class="photo-card" onclick="openLightbox(${f.id})">
-      <button class="photo-card-del" onclick="event.stopPropagation();deletePhoto(${f.id})" title="Löschen">🗑</button>
-      <button class="photo-card-del" onclick="event.stopPropagation();editFoto(${f.id})" title="Bearbeiten" style="right:36px;background:var(--accent)">✏️</button>
+      <button class="photo-card-del" onclick="event.stopPropagation();deletePhoto(${f.id})" title="Löschen"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
+      <button class="photo-card-del" onclick="event.stopPropagation();editFoto(${f.id})" title="Bearbeiten" style="right:36px;background:var(--accent)"><svg class="ico" aria-hidden="true"><use href="#i-stift"/></svg></button>
       <img src="${f.url||f.data||''}" alt="${f.title||''}" loading="lazy">
       <div class="photo-card-info">
         <div class="photo-card-title">${f.title||'Foto'}</div>
@@ -14974,14 +15191,14 @@ function renderGrundrissFloor(grundrissId) {
 
   const planHtml = g.bild
     ? `<div style="display:flex;justify-content:flex-end;margin-bottom:8px">
-         <button class="btn btn-ghost" onclick="openGrundrissZoom(${grundrissId})" style="font-size:0.82rem">🔍 Vergrößern</button>
+         <button class="btn btn-ghost" onclick="openGrundrissZoom(${grundrissId})" style="font-size:0.82rem"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg> Vergrößern</button>
        </div>
        <div id="gr-plan-wrap" style="position:relative;display:inline-block;max-width:100%;cursor:crosshair"
          onclick="handleGrundrissClick(event,${grundrissId})">
          <img src="${g.bild}" id="gr-plan-img" style="display:block;max-width:100%;border-radius:10px;user-select:none" draggable="false">
          ${pinsHtml}
        </div>
-       <div style="margin-top:10px;font-size:0.78rem;color:var(--text3)">💡 Klicke auf den Plan um eine Markierung hinzuzufügen · Klicke auf einen Pin um ihn zu bearbeiten · „🔍 Vergrößern" zum Reinzoomen</div>`
+       <div style="margin-top:10px;font-size:0.78rem;color:var(--text3)">${ico('idee')} ${tt('Klicke auf den Plan, um eine Markierung hinzuzufügen · Klicke auf einen Pin, um ihn zu bearbeiten · „Vergrößern“ zum Reinzoomen')}</div>`
     : `<div style="border:2px dashed var(--border);border-radius:12px;padding:40px;text-align:center;color:var(--text3)">
          <div style="font-size:2rem;margin-bottom:10px">🗺️</div>
          <div style="font-weight:600;margin-bottom:8px">Noch kein Plan hochgeladen</div>
@@ -15017,8 +15234,8 @@ function renderGrundrissFloor(grundrissId) {
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
       <div style="font-weight:700;font-size:1rem;color:var(--text)">${g.name}</div>
       <div style="display:flex;gap:8px">
-        <button class="btn btn-ghost" style="font-size:0.8rem" onclick="openAddGrundrissModal(${grundrissId})">✏️ Bearbeiten</button>
-        <button class="btn btn-ghost" style="font-size:0.8rem;color:var(--danger);border-color:var(--danger)" onclick="deleteGrundriss(${grundrissId})">🗑 Löschen</button>
+        <button class="btn btn-ghost" style="font-size:0.8rem" onclick="openAddGrundrissModal(${grundrissId})"><svg class="ico" aria-hidden="true"><use href="#i-stift"/></svg> Bearbeiten</button>
+        <button class="btn btn-ghost" style="font-size:0.8rem;color:var(--danger);border-color:var(--danger)" onclick="deleteGrundriss(${grundrissId})"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg> Löschen</button>
       </div>
     </div>
     <div style="overflow-x:auto">${planHtml}</div>
@@ -15257,7 +15474,7 @@ function renderGrPinFotosPreview() {
       <img src="${src}" style="width:100%;height:100%;object-fit:cover;cursor:pointer" onclick="openGrPinFotoLightbox(${i})" title="Foto öffnen">
       <div style="position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:2px 3px;background:rgba(0,0,0,0.55)">
         <button onclick="openGrPinFotoLightbox(${i})"
-          style="background:none;color:white;border:none;font-size:0.6rem;cursor:pointer;padding:0" title="Öffnen">🔍</button>
+          style="background:none;color:white;border:none;font-size:0.6rem;cursor:pointer;padding:0" title="Öffnen"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></button>
         <button onclick="downloadGrPinFoto(${i})"
           style="background:none;color:white;border:none;font-size:0.6rem;cursor:pointer;padding:0" title="Herunterladen">⬇</button>
         <button onclick="removeGrPinFoto(${i})"
@@ -15389,7 +15606,7 @@ function renderDoku() {
 
   if (items.length === 0) {
     el.innerHTML = `<div class="empty" style="grid-column:1/-1">
-      <div class="icon">📐</div>
+      <div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-plaene"/></svg></div>
       <p>Noch keine Einträge – dokumentiere z.B. wo Leitungen verlaufen!</p>
     </div>`;
     return;
@@ -15645,7 +15862,7 @@ function renderWartung() {
   });
 
   if (sorted.length === 0) {
-    list.innerHTML = `<div class="empty"><div class="icon">🔧</div><p>Noch keine Wartungen – z.B. Heizungsservice</p><button class="btn btn-primary" style="margin-top:12px" onclick="resetWartungModal();openModal('modal-wartung')">+ Wartung anlegen</button></div>`;
+    list.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-wartung"/></svg></div><p>Noch keine Wartungen – z.B. Heizungsservice</p><button class="btn btn-primary" style="margin-top:12px" onclick="resetWartungModal();openModal('modal-wartung')">+ Wartung anlegen</button></div>`;
     document.getElementById('w-total').textContent = '0';
     document.getElementById('w-overdue').textContent = '0';
     document.getElementById('w-soon').textContent = '0';
@@ -16025,7 +16242,7 @@ function renderHelfer() {
 
   const list = document.getElementById('helfer-list');
   if (!state.helfereinsaetze.length) {
-    list.innerHTML = `<div class="empty"><div class="icon">🤝</div><p>Noch keine Helfer-Tage geplant</p><button class="btn btn-primary" style="margin-top:12px" onclick="resetEinsatzModal();openModal('modal-einsatz')">+ Helfer-Tag anlegen</button></div>`;
+    list.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-helfer"/></svg></div><p>Noch keine Helfer-Tage geplant</p><button class="btn btn-primary" style="margin-top:12px" onclick="resetEinsatzModal();openModal('modal-einsatz')">+ Helfer-Tag anlegen</button></div>`;
   } else {
     const ordered = [...upcoming, ...sorted.filter(e => e.datum < todayStr).reverse()];
     list.innerHTML = ordered.map(e => {
@@ -16858,7 +17075,7 @@ async function doRegister() {
         ${isNativeApp() ? `<div id="bestaetigung-warten" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.84rem;color:var(--text2);margin:-6px 0 18px">
           <span style="width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;display:inline-block;animation:spin 0.9s linear infinite"></span>Danach geht es hier automatisch weiter.</div>` : ''}
         <div style="background:var(--surface2);border-radius:10px;padding:14px;font-size:0.82rem;color:var(--text2);margin-bottom:20px;line-height:1.5">
-          💡 Kein Mail erhalten? Prüfe deinen Spam-Ordner.<br>
+          ${ico('idee')} Kein Mail erhalten? Prüfe deinen Spam-Ordner.<br>
           Der Link ist 24 Stunden gültig.
         </div>
         ${isNativeApp() ? `<button onclick="_bestaetigungVersuch(true)" id="btn-bestaetigt" class="btn btn-primary" style="width:100%;margin-bottom:10px">Ich habe bestätigt</button>
@@ -18416,8 +18633,8 @@ function showWelcomeMessage() {
   const days = 30;
   const title = en ? 'Welcome to Planory!' : 'Willkommen bei Planory!';
   const body = en
-    ? `Your project is set up. You have a full <b>${days}-day free month</b> – every feature unlocked: budget, invoice scanning, the AI construction advisor and more.<br><br>After that you can keep going with <b>Planory Pro</b> – anytime under Settings. Your data always stays visible.`
-    : `Dein Projekt ist angelegt. Du hast jetzt einen ganzen <b>Gratismonat (${days} Tage)</b> – alle Funktionen frei: Budget, Rechnungen scannen, KI-Bauberater und mehr.<br><br>Danach kannst du mit <b>Planory Pro</b> weiterarbeiten – jederzeit in den Einstellungen. Deine Daten bleiben immer sichtbar.`;
+    ? `Your project is set up. For <b>${days} days</b> everything is unlocked. Good first steps:<br>• Take a photo of an invoice – amount, company and date are filled in<br>• Add your quotes and compare them<br>• Use the magnifier at the top to find anything<br><br>After that you can keep going with the subscription – anytime under Settings. Your data always stays visible.`
+    : `Dein Projekt ist angelegt. <b>${days} Tage</b> lang ist alles frei. Gute erste Schritte:<br>• Eine Rechnung fotografieren – Betrag, Firma und Datum werden ausgefüllt<br>• Angebote erfassen und vergleichen<br>• Mit der Lupe oben findest du jederzeit alles<br><br>Danach kannst du mit dem Abo weiterarbeiten – jederzeit in den Einstellungen. Deine Daten bleiben immer sichtbar.`;
   const btn = en ? "Let's go" : 'Los geht’s';
   const el = document.getElementById('modal-welcome');
   if (!el) return;
@@ -18482,7 +18699,7 @@ function renderAbhaengigkeiten() {
   if (!el) return;
 
   if (state.abhaengigkeiten.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">🔗</div><p>Noch keine Blöcke – füge deine erste Phase hinzu!<br><span style="font-size:0.78rem">Beispiel: Fundament → Rohbau → Dach</span></p></div>`;
+    el.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></div><p>Noch keine Blöcke – füge deine erste Phase hinzu!<br><span style="font-size:0.78rem">Beispiel: Fundament → Rohbau → Dach</span></p></div>`;
     return;
   }
 
@@ -18529,7 +18746,7 @@ function renderAbhaengigkeiten() {
                   <!-- Notiz -->
                   ${b.notiz ? `<div style="font-size:0.73rem;color:var(--text3);margin-top:5px;border-top:1px solid ${sc.border};padding-top:5px">${b.notiz}</div>` : ''}
                   <!-- Delete -->
-                  <button onclick="deleteAbhBlock(${b.id})" style="position:absolute;bottom:8px;right:8px;background:none;border:none;color:var(--text3);cursor:pointer;font-size:0.8rem;opacity:0.5" onmouseover="this.style.opacity='1';this.style.color='var(--danger)'" onmouseout="this.style.opacity='0.5';this.style.color='var(--text3)'">🗑</button>
+                  <button onclick="deleteAbhBlock(${b.id})" style="position:absolute;bottom:8px;right:8px;background:none;border:none;color:var(--text3);cursor:pointer;font-size:0.8rem;opacity:0.5" onmouseover="this.style.opacity='1';this.style.color='var(--danger)'" onmouseout="this.style.opacity='0.5';this.style.color='var(--text3)'"><svg class="ico" aria-hidden="true"><use href="#i-loeschen"/></svg></button>
                 </div>`;
               }).join('')}
               <!-- Add to this column -->
@@ -18806,7 +19023,7 @@ function _renderAngVersionen(a) {
         <strong>V${v.nr}</strong>${marke} <span style="color:var(--text3)">· ${fmtDate(v.datum)}</span> · <span style="font-family:'JetBrains Mono',monospace;font-weight:600;white-space:nowrap">${fmt(v.betrag)}</span> ${i > 0 ? _angDiffHtml(d) : ''}
         ${v.aenderung ? `<div style="font-size:0.75rem;color:var(--text2);word-break:break-word">${esc(v.aenderung)}</div>` : ''}
       </div>
-      ${n ? `<button type="button" class="action-btn ang-klammer" onclick="openAngebotDatei(${a.id}, null${v.jetzt ? '' : ', ' + v.nr})" title="${esc(n + ' ' + tt('Anhänge'))}" style="flex-shrink:0">📎${n > 1 ? `<span style="font-size:0.7rem;font-weight:700;margin-left:1px">${n}</span>` : ''}</button>` : ''}
+      ${n ? `<button type="button" class="action-btn ang-klammer" onclick="openAngebotDatei(${a.id}, null${v.jetzt ? '' : ', ' + v.nr})" title="${esc(n + ' ' + tt('Anhänge'))}" style="flex-shrink:0"><svg class="ico" aria-hidden="true"><use href="#i-klammer"/></svg>${n > 1 ? `<span style="font-size:0.7rem;font-weight:700;margin-left:1px">${n}</span>` : ''}</button>` : ''}
       ${(!v.jetzt && !_angVersionModus) ? `<button type="button" class="action-btn del" onclick="angVersionLoeschen(${a.id}, ${v.nr})" title="${esc(tt('Entfernen'))}" style="flex-shrink:0">✕</button>` : ''}
     </div>`;
   }).reverse().join('');
@@ -18904,7 +19121,7 @@ function renderAngVergleich() {
   if (!el) return;
   const angebote = state.angebote || [];
   if (angebote.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">⚖️</div><p>Keine Angebote vorhanden.<br>Erfasse zuerst Angebote und weise ihnen eine Kategorie zu.</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg></div><p>Keine Angebote vorhanden.<br>Erfasse zuerst Angebote und weise ihnen eine Kategorie zu.</p></div>`;
     return;
   }
   const groups = {};
@@ -18920,7 +19137,7 @@ function renderAngVergleich() {
         <span class="badge badge-gray" style="font-size:0.78rem;padding:4px 10px">${kat}</span>
         <span style="font-size:0.78rem;color:var(--text3)">${offers.length} Angebot${offers.length!==1?'e':''}</span>
         ${offers.length > 1 ? `<span style="font-size:0.75rem;color:var(--success);font-weight:600">· Günstigstes: ${fmt(minBetrag)}</span>` : ''}
-        ${offers.length > 1 ? `<button type="button" class="btn btn-ghost ang-vgl-ki" style="margin-left:auto;padding:5px 10px;font-size:0.75rem" onclick="openAngKiWahl(_angVglKats[${gi}])">✨ ${_lang === 'en' ? 'Compare quotes' : 'Angebote vergleichen'}</button>` : ''}
+        ${offers.length > 1 ? `<button type="button" class="btn btn-ghost ang-vgl-ki" style="margin-left:auto;padding:5px 10px;font-size:0.75rem" onclick="openAngKiWahl(_angVglKats[${gi}])"><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg> ${_lang === 'en' ? 'Compare quotes' : 'Angebote vergleichen'}</button>` : ''}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
         ${sorted.map((a,i) => {
@@ -18958,7 +19175,7 @@ function _angKlammer(a) {
   const n = _angDateien(a).length;
   if (!n) return '';
   const titel = n === 1 ? (_angDateien(a)[0].name || tt('Anhang')) : `${n} ${tt('Anhänge')}`;
-  return `<button class="action-btn ang-klammer" onclick="openAngebotDatei(${a.id})" title="${esc(titel)}">📎${n > 1 ? `<span style="font-size:0.7rem;font-weight:700;margin-left:1px">${n}</span>` : ''}</button>`;
+  return `<button class="action-btn ang-klammer" onclick="openAngebotDatei(${a.id})" title="${esc(titel)}"><svg class="ico" aria-hidden="true"><use href="#i-klammer"/></svg>${n > 1 ? `<span style="font-size:0.7rem;font-weight:700;margin-left:1px">${n}</span>` : ''}</button>`;
 }
 // Ein Anhang: direkt oeffnen. Mehrere: Fenster „Anhänge" mit Vorschaubildern (idx = bestimmter Anhang).
 function openAngebotDatei(id, idx, vNr) {   // vNr = Anhaenge einer frueheren Version
@@ -19323,7 +19540,7 @@ function _angKiZeigen(a, von, nach) {
       ${von === nach ? (en ? 'Please choose two different versions.' : 'Bitte zwei verschiedene Versionen wählen.')
         : ohne ? (en ? 'For the comparison both versions need the quote as a photo or PDF.' : 'Für den Vergleich braucht jede der beiden Versionen das Angebot als Foto oder PDF.')
         : `${en ? `V${von} and V${nach} have not been compared yet.` : `V${von} und V${nach} wurden noch nicht verglichen.`}
-           <div style="margin-top:10px"><button type="button" class="btn btn-primary" id="ang-kiv-jetzt" onclick="angVersionenKI(${a.id}, true, ${von}, ${nach})">✨ ${en ? 'Compare now' : 'Jetzt vergleichen'}</button></div>`}</div>`;
+           <div style="margin-top:10px"><button type="button" class="btn btn-primary" id="ang-kiv-jetzt" onclick="angVersionenKI(${a.id}, true, ${von}, ${nach})"><svg class="ico" aria-hidden="true"><use href="#i-vergleich"/></svg> ${en ? 'Compare now' : 'Jetzt vergleichen'}</button></div>`}</div>`;
     openModal('modal-ang-ki-vergleich');
     return;
   }
@@ -19509,7 +19726,7 @@ function renderAngebote() {
 
   const tbody = document.getElementById('angebot-table');
   if (state.angebote.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon">📋</div><p>Noch keine Angebote</p><button class="btn btn-primary" style="margin-top:12px" onclick="openNeuesAngebot()">+ Angebot</button></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-angebote"/></svg></div><p>Noch keine Angebote</p><button class="btn btn-primary" style="margin-top:12px" onclick="openNeuesAngebot()">+ Angebot</button></div></td></tr>`;
     // Vergleich auch hier neu zeichnen – sonst blieb das zuletzt geloeschte Angebot
     // (mit klickbarem ✏️/🗑) im Vergleich stehen.
     if (_angView === 'vergleich') renderAngVergleich();
@@ -19543,7 +19760,7 @@ function renderAngebote() {
     if (an) aInfo.innerHTML = `${liste.length} ${tt(liste.length === 1 ? 'Angebot' : 'Angebote')} · <strong data-private>${fmt(liste.reduce((s2, a) => s2 + (parseFloat(a.betrag) || 0), 0))}</strong> <button type="button" onclick="_angFilterLeeren()">✕ ${esc(tt('Filter aufheben'))}</button>`;
   }
   if (!liste.length) {
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon">🔍</div><p>${_lang === 'en' ? 'No matches – adjust search or filter.' : 'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></div><p>${_lang === 'en' ? 'No matches – adjust search or filter.' : 'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`;
     if (_angView === 'vergleich') renderAngVergleich();
     return;
   }
@@ -19676,7 +19893,7 @@ function renderZahlungsplan() {
 
   const el = document.getElementById('zp-timeline');
   if (state.zahlungen.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="icon">📅</div><p>Noch keine Zahlungen geplant</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-zahlung')">+ Zahlung</button></div>`;
+    el.innerHTML = `<div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-zahlungen"/></svg></div><p>Noch keine Zahlungen geplant</p><button class="btn btn-primary" style="margin-top:12px" onclick="openModal('modal-zahlung')">+ Zahlung</button></div>`;
     return;
   }
 
@@ -19837,7 +20054,7 @@ function renderMaengel() {
   const el = document.getElementById('maengel-list');
 
   if (items.length === 0) {
-    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon">⚠️</div><p>${maengelFilter==='alle'?'Keine Mängel – super!':'Keine Mängel in dieser Kategorie'}</p></div>`;
+    el.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-maengel"/></svg></div><p>${maengelFilter==='alle'?'Keine Mängel – super!':'Keine Mängel in dieser Kategorie'}</p></div>`;
     return;
   }
 
@@ -19950,7 +20167,7 @@ function renderGescannteRechnungen() {
 
   if (filtered.length === 0) {
     tbody.innerHTML = items.length
-      ? `<tr><td colspan="10"><div class="empty"><div class="icon">🔍</div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`
+      ? `<tr><td colspan="10"><div class="empty"><div class="icon"><svg class="ico" aria-hidden="true"><use href="#i-suche"/></svg></div><p>${_lang==='en'?'No matches – adjust search or filter.':'Keine Treffer – Suche oder Filter anpassen.'}</p></div></td></tr>`
       : `<tr><td colspan="10"><div class="empty"><div class="icon">${AI_SVG}</div><p>Noch keine gescannten Rechnungen.<br>Nutze den „Rechnung scannen" Button um loszulegen.</p></div></td></tr>`;
     return;
   }
@@ -20096,7 +20313,7 @@ function renderKostenaufteilung() {
         <div style="font-size:1.5rem;margin-bottom:8px">👥</div>
         <div style="font-weight:700;color:var(--text);margin-bottom:6px">Noch keine Zahlungspersonen</div>
         <div style="font-size:0.84rem;color:var(--text2);margin-bottom:14px">Füge zuerst Personen in den Einstellungen hinzu (z.B. „Kredit", „Eigenkapital", „Bank")</div>
-        <button class="btn btn-primary" onclick="showPage('settings')">⚙ Zu den Einstellungen</button>
+        <button class="btn btn-primary" onclick="showPage('settings')"><svg class="ico" aria-hidden="true"><use href="#i-einstellungen"/></svg> Zu den Einstellungen</button>
       </div>`;
     return;
   }
@@ -20323,7 +20540,7 @@ function _showRecoveryBanner() {
   banner.innerHTML = `
     <span>⚠️ <strong>Daten nicht geladen.</strong> Bitte klicke auf "Wiederherstellen" um deine Daten aus der Cloud zu laden.</span>
     <div style="display:flex;gap:8px;flex-shrink:0">
-      <button onclick="_forceCloudReload()" style="background:#fff;color:#ef4444;border:none;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer">🔄 Wiederherstellen</button>
+      <button onclick="_forceCloudReload()" style="background:#fff;color:#ef4444;border:none;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg> Wiederherstellen</button>
       <button onclick="this.closest('#recovery-banner').remove()" style="background:rgba(255,255,255,0.2);color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">✕</button>
     </div>`;
   document.body.prepend(banner);
@@ -20337,7 +20554,7 @@ function _showRestorePrompt() {
   banner.innerHTML = `
     <span>💾 <strong>Lokale Daten gefunden.</strong> Deine Cloud ist leer — sollen die lokalen Daten in die Cloud gespeichert werden?</span>
     <div style="display:flex;gap:8px;flex-shrink:0">
-      <button onclick="_confirmRestoreToCloud()" style="background:#fff;color:#f59e0b;border:none;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer">✅ Ja, speichern</button>
+      <button onclick="_confirmRestoreToCloud()" style="background:#fff;color:#f59e0b;border:none;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer"><svg class="ico" aria-hidden="true"><use href="#i-haken"/></svg> Ja, speichern</button>
       <button onclick="this.closest('#recovery-banner').remove()" style="background:rgba(255,255,255,0.2);color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">✕ Nein</button>
     </div>`;
   document.body.prepend(banner);
@@ -21016,7 +21233,7 @@ async function onTaskTimeChange() {
   } else if (Notification.permission === 'denied') {
     hint.innerHTML = '<span style="color:var(--danger)">⚠️ Blockiert – Einstellungen → Safari → Planory → Mitteilungen</span>';
   } else {
-    hint.innerHTML = '<button class="btn btn-ghost" style="font-size:0.75rem;padding:4px 10px" onclick="enableNotifFromModal()">🔔 Benachrichtigungen erlauben</button>';
+    hint.innerHTML = '<button class="btn btn-ghost" style="font-size:0.75rem;padding:4px 10px" onclick="enableNotifFromModal()"><svg class="ico" aria-hidden="true"><use href="#i-glocke"/></svg> Benachrichtigungen erlauben</button>';
   }
 }
 
@@ -22345,8 +22562,8 @@ function exportRechnungenPDF() {
 
     <div id="ki-zeitplan-actions" style="display:none;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
       <button class="btn btn-ghost" onclick="closeModal('modal-ki-zeitplan')">Abbrechen</button>
-      <button class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="generateKIMeilensteine(true)">🔄 Neu generieren</button>
-      <button class="btn btn-primary" onclick="importKIZeitplan()">✅ Importieren</button>
+      <button class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="generateKIMeilensteine(true)"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg> Neu generieren</button>
+      <button class="btn btn-primary" onclick="importKIZeitplan()"><svg class="ico" aria-hidden="true"><use href="#i-haken"/></svg> Importieren</button>
     </div>
   </div>
 </div>
@@ -22359,12 +22576,12 @@ function exportRechnungenPDF() {
     <p id="upgrade-modal-desc" style="font-size:0.86rem;color:var(--text3);margin-bottom:20px;line-height:1.6"></p>
 
     <div style="background:linear-gradient(135deg,#fff3e0,#ffe9c7);border-radius:12px;padding:16px 18px;margin-bottom:20px;text-align:left">
-      <div style="font-weight:700;font-size:0.85rem;color:#1e1b4b;margin-bottom:10px">⭐ Planory Pro beinhaltet:</div>
+      <div style="font-weight:700;font-size:0.85rem;color:#1e1b4b;margin-bottom:10px">Mit dem Planory-Abo:</div>
       <div style="font-size:0.82rem;color:#8a5200;line-height:1.8">
-        ✅ KI-Bauberater – automatische Projektanalyse<br>
-        ✅ Unbegrenzte Projekte<br>
-        ✅ Alle zukünftigen Pro-Funktionen<br>
-        ✅ Prioritäts-Support
+        ✓ Alles eintragen &amp; bearbeiten<br>
+        ✓ Rechnungen scannen, Angebote einlesen &amp; vergleichen<br>
+        ✓ Teilen → Planory (PDF aus Gmail &amp; Co.)<br>
+        ✓ Unbegrenzte Projekte
       </div>
     </div>
 
@@ -22372,7 +22589,7 @@ function exportRechnungenPDF() {
       <button id="btn-modal-stripe" onclick="closeModal('modal-upgrade');startStripeCheckout()"
         style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:10px;padding:13px;font-family:'Hanken Grotesk',sans-serif;font-size:0.92rem;font-weight:700;color:white;cursor:pointer;transition:opacity 0.15s"
         onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
-        ⭐ Jetzt Pro werden
+        <svg class="ico" aria-hidden="true"><use href="#i-stern"/></svg> Jetzt Pro werden
       </button>
       <button id="btn-modal-later" onclick="closeModal('modal-upgrade')"
         style="width:100%;background:none;border:1.5px solid var(--border);border-radius:10px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.85rem;font-weight:600;color:var(--text3);cursor:pointer">
