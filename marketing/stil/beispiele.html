@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planory Stil-Beispiele</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="icons.js"></script>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;background:#d9dce3}
+.reihe{display:grid;grid-template-columns:repeat(3,1fr)}
+.sp{padding:26px 22px 30px;--accent:#ff9f1c;--ink:#14202e;--bg:#f4f5f7;--surface:#fff;--line:#d5dae3;--muted:#6b7385;--soft:#fff3e0;background:var(--bg);color:var(--ink)}
+.sp.dunkel{--ink:#e9edf5;--bg:#11151f;--surface:#1a2030;--line:#34405c;--muted:#9aa3b5;--soft:#2d2410}
+.titel{font-weight:800;font-size:1.15rem} .unter{color:var(--muted);font-size:.8rem;margin:2px 0 16px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ico .f{fill:rgba(255,159,28,.28);stroke:var(--accent)}
+.icons{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;color:var(--ink)}
+.l{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.zeile{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:500;font-size:.92rem}
+input,select,button{font-family:inherit} input[type=checkbox],input[type=radio]{-webkit-appearance:none;appearance:none;margin:0;cursor:pointer;display:grid;place-content:center;flex-shrink:0}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.f1,.f2,.f3{width:100%;font-size:16px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+
+/* ── 1 BAUPLAN ── */
+.s1 .f1{height:44px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;font-weight:600;border-radius:0}
+.s1 .f1:focus,.s1 .fok{border-bottom-color:var(--accent);background:linear-gradient(to top,rgba(255,159,28,.14),transparent 60%)}
+.s1 .betrag{font-family:'JetBrains Mono',monospace;font-size:15px}
+.s1 select.f1{background-image:linear-gradient(var(--line),var(--line)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9f1c' stroke-width='2.4' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-size:1.5px 22px,16px 16px;background-position:right 34px center,right 8px center;background-repeat:no-repeat;padding-right:48px}
+.s1 input[type=checkbox]{width:22px;height:22px;border:2px solid var(--ink);outline:2px solid transparent;outline-offset:2px}
+.s1 input[type=checkbox]:checked{background:var(--ink);outline-color:var(--accent)}
+.s1 input[type=checkbox]:checked::after{content:'';width:10px;height:5px;border:2.5px solid var(--accent);border-top:0;border-right:0;transform:rotate(-45deg);margin-top:-3px}
+.s1 input[type=radio]{width:20px;height:20px;border:2px solid var(--ink);transform:rotate(45deg)}
+.s1 input[type=radio]:checked::after{content:'';width:8px;height:8px;background:var(--accent)}
+.s1 input[type=checkbox].sch{width:46px;height:24px;border:2px solid var(--ink);position:relative;display:block}
+.s1 input[type=checkbox].sch::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;background:var(--ink);border:0;transform:none;margin:0;transition:left .15s}
+.s1 input[type=checkbox].sch:checked{background:var(--accent)} .s1 input[type=checkbox].sch:checked::after{left:24px}
+.s1 .b{height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:800;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.s1 .b .ico{width:18px;height:18px}
+.s1 .b-haupt{background:var(--accent);color:#14202e;box-shadow:4px 4px 0 var(--ink)} .s1 .b-haupt .ico .f{fill:#14202e33;stroke:#14202e}
+.s1 .b-neben{background:var(--surface);color:var(--ink);box-shadow:4px 4px 0 var(--accent)}
+.s1 .b-weg{background:transparent;color:#dc2626;border-color:#dc2626}
+.s1 .l{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.04em}
+
+/* ── 2 WEICH & MODERN ── */
+.s2 .f2{height:48px;border:0;border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(20,32,46,.06),0 0 0 1px rgba(20,32,46,.04);padding:0 16px;font-weight:500}
+.s2.dunkel .f2{background-color:#222a3d;box-shadow:none}
+.s2 .f2:focus,.s2 .fok{box-shadow:0 0 0 2px var(--accent),0 6px 18px rgba(255,159,28,.18)}
+.s2 select.f2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9f1c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"),radial-gradient(circle,var(--soft) 13px,transparent 13.5px);background-size:15px 15px,28px 28px;background-position:right 16.5px center,right 10px center;background-repeat:no-repeat;padding-right:50px}
+.s2 input[type=checkbox],.s2 input[type=radio]{width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line)}
+.s2 input[type=checkbox]:checked,.s2 input[type=radio]:checked{background:var(--accent);box-shadow:0 3px 8px rgba(255,159,28,.4)}
+.s2 input[type=checkbox]:checked::after{content:'';width:10px;height:5px;border:2.4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg);margin-top:-3px}
+.s2 input[type=radio]:checked::after{content:'';width:9px;height:9px;border-radius:50%;background:#fff}
+.s2 input[type=checkbox].sch{width:50px;height:30px;border-radius:30px!important;background:var(--line)!important;box-shadow:none!important;position:relative;display:block}
+.s2 input[type=checkbox].sch::after{content:''!important;position:absolute;left:3px;top:3px;width:24px!important;height:24px!important;border:0!important;border-radius:50%;background:#fff;transform:none!important;margin:0!important;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:left .18s}
+.s2 input[type=checkbox].sch:checked{background:var(--accent)!important} .s2 input[type=checkbox].sch:checked::after{left:23px}
+.s2 .b{height:48px;padding:0 22px;border-radius:30px;border:0;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.s2 .b .ico{width:18px;height:18px}
+.s2 .b-haupt{background:linear-gradient(180deg,#ffb240,#ff9f1c);color:#14202e;box-shadow:0 6px 16px rgba(255,159,28,.35)} .s2 .b-haupt .ico .f{fill:#14202e22;stroke:#14202e}
+.s2 .b-neben{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(20,32,46,.08)}
+.s2.dunkel .b-neben{background:#222a3d}
+.s2 .b-weg{background:rgba(220,38,38,.1);color:#dc2626}
+
+/* ── 3 KRÄFTIG & KANTIG ── */
+.s3 .f3{height:46px;border:2.5px solid var(--ink);background:var(--surface);padding:0 12px;font-weight:700;border-radius:3px}
+.s3 .f3:focus,.s3 .fok{border-color:var(--accent);box-shadow:inset 0 -4px 0 var(--accent)}
+.s3 select.f3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314202e' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),linear-gradient(var(--accent),var(--accent));background-size:16px 16px,40px 100%;background-position:right 12px center,right 0 center;background-repeat:no-repeat;padding-right:52px}
+.s3 input[type=checkbox],.s3 input[type=radio]{width:24px;height:24px;border:2.5px solid var(--ink);border-radius:3px;background:var(--surface)}
+.s3 input[type=radio]{border-radius:50%}
+.s3 input[type=checkbox]:checked{background:var(--accent)}
+.s3 input[type=checkbox]:not(.sch):checked::after{content:'✕';font-weight:900;font-size:15px;color:#14202e;line-height:1}
+.s3 input[type=radio]:checked{background:var(--accent)} .s3 input[type=radio]:checked::after{content:'';width:8px;height:8px;border-radius:50%;background:#14202e}
+.s3 input[type=checkbox].sch{width:52px;height:28px;border:2.5px solid var(--ink);border-radius:3px!important;background:var(--surface);position:relative;display:block}
+.s3 input[type=checkbox].sch::after{content:''!important;position:absolute;left:3px;top:3px;width:17px;height:17px;background:var(--ink);transition:left .15s}
+.s3 input[type=checkbox].sch:checked{background:var(--accent)} .s3 input[type=checkbox].sch:checked::after{left:27px}
+.s3 .b{height:46px;padding:0 18px;border:2.5px solid var(--ink);border-radius:3px;font-weight:900;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.s3 .b .ico{width:19px;height:19px;stroke-width:2.2}
+.s3 .b-haupt{background:var(--accent);color:#14202e} .s3 .b-haupt .ico .f{fill:#14202e33;stroke:#14202e}
+.s3 .b-neben{background:var(--ink);color:var(--bg)}
+.s3 .b-weg{background:var(--surface);color:#dc2626;border-color:#dc2626}
+.s3 .l{color:var(--ink)}
+@media (max-width:900px){.reihe{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="reihe" id="hell"></div>
+<div class="reihe" id="dunkel"></div>
+<template id="t">
+ <div class="titel"></div><div class="unter"></div>
+ <div class="icons"></div>
+ <div class="l">Beschreibung</div><input class="F" value="Dachstuhl Abbund & Montage">
+ <div class="l">Betrag</div><input class="F betrag" value="€ 20.000,00">
+ <div class="l">Kategorie</div><select class="F"><option>Dach</option><option>Rohbau</option></select>
+ <div class="l">Firma (beim Tippen)</div><input class="F fok" value="Zimmerei Muster GmbH">
+ <div class="zeile"><input type="checkbox" checked> Eigenleistung</div>
+ <div class="zeile"><input type="checkbox"> Mit Skonto</div>
+ <div class="zeile"><input type="radio" checked> Bezahlt <input type="radio"> Offen</div>
+ <div class="zeile"><input type="checkbox" class="sch" checked> Erinnerungen an</div>
+ <div class="knoepfe"><button class="b b-haupt"><svg class="ico" data-i="plus"></svg>Ausgabe</button><button class="b b-neben"><svg class="ico" data-i="scan"></svg>Scannen</button><button class="b b-weg">Löschen</button></div>
+</template>
+<script>
+const I = window.PLANORY_ICONS, set = ['start','budget','rechnung','scan','angebote','zeitplan','aufgaben','fotos','plaene','maengel','tagebuch','einstellungen'];
+const S = [['s1','1 · Bauplan','Technisch, präzise, wie auf einem Plan'],['s2','2 · Weich & modern','Ruhig, gefüllt, runde Formen'],['s3','3 · Kräftig & kantig','Robust, dicke Rahmen, Signal-Orange']];
+['hell','dunkel'].forEach(m => S.forEach(([k,t,u],n) => {
+  const d = document.createElement('div'); d.className = 'sp ' + k + (m === 'dunkel' ? ' dunkel' : '');
+  d.appendChild(document.getElementById('t').content.cloneNode(true));
+  d.querySelector('.titel').textContent = t + (m === 'dunkel' ? ' – dunkel' : ''); d.querySelector('.unter').textContent = u;
+  d.querySelectorAll('.F').forEach(x => x.classList.add('f' + (n + 1)));
+  d.querySelectorAll('input[type=radio]').forEach(r => r.name = m + k);
+  d.querySelector('.icons').innerHTML = set.map(i => `<svg class="ico" viewBox="0 0 24 24">${I[i]}</svg>`).join('');
+  d.querySelectorAll('svg[data-i]').forEach(s => { s.setAttribute('viewBox','0 0 24 24'); s.innerHTML = I[s.dataset.i]; });
+  document.getElementById(m).appendChild(d);
+}));
+</script>
+</body></html>
