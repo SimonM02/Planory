@@ -257,6 +257,12 @@ abo-api 10/10).
         Zahlungspersonen-Listen (auf allen Geräten gleich)
       - Tests: Handy-Test (Vorausfüllen, Filter), Cloud-Test (nichts doppelt gespeichert)
 
+## OÖN-Werbung (Immobilienmagazin, Erscheinung 09.03.2027)
+- [ ] Texte in `marketing/oen-2027/TEXTE.md` durchlesen, [Platzhalter] ergänzen, eigenes Foto (300 dpi) aussuchen.
+- [ ] **Bis 23.02.2027:** Online-Teaser, Online-Artikel, Bild 16:9, Logo und Link an den OÖN-Ansprechpartner (siehe Mail).
+- [ ] **Bis 01.03.2027, 12 Uhr:** Print-Artikel + Bild an die OÖN. Danach Korrekturabzug prüfen und freigeben.
+- [ ] Ab 09.03.2027 im Cockpit beobachten, wie viele mit Herkunft „oen“ kommen.
+
 ## Später
 - [ ] **Idee (Simon, 22.11.2026) – „Heute vor einem Jahr“ im Bautagebuch:** Ein Jahr nach einem Eintrag
       erinnert die App daran, was damals war (Titel, Foto, Datum). Ein Tipp öffnet den Eintrag. In den
