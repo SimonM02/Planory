@@ -114,6 +114,7 @@ ${inhalt.trim()}
 </main>
 ${FUSS}
 <script src="/site/site.js" defer></script>
+<script src="/site/bewegung.js" defer></script>
 </body>
 </html>
 `;
@@ -152,6 +153,7 @@ ${text}
 </main>
 ${FUSS}
 <script src="/site/site.js" defer></script>
+<script src="/site/bewegung.js" defer></script>
 </body>
 </html>
 `);

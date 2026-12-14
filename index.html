@@ -16983,6 +16983,16 @@ async function showLanding() {
   _lpKlicks(lp);
   try { lpApplyLang(); } catch(e) {}
   try { _lpAppStore(); } catch(e) {}
+  _lpBewegung(lp);
+}
+// Bewegung & Feinschliff der Startseite (/site/bewegung.js) – nur laden, wenn sie gezeigt wird
+function _lpBewegung(lp) {
+  if (window.plBewegung) { window.plBewegung(lp); return; }
+  if (document.getElementById('pl-bewegung-js')) return;
+  const s = document.createElement('script');
+  s.id = 'pl-bewegung-js'; s.src = '/site/bewegung.js'; s.defer = true;
+  s.onload = () => { try { window.plBewegung && window.plBewegung(lp); } catch (e) {} };
+  document.head.appendChild(s);
 }
 function enterApp(tab) {
   const lp = document.getElementById('landing-overlay');
