@@ -13,6 +13,8 @@ Kurze Merkliste, damit wir nichts vergessen. Stand: 03.11.2026.
    (Texte + Titelbilder: `marketing/serie/PLAN.md`).
 5. **Instagram:** Profil auf Business/Creator (nötig für „Beitrag bewerben“), planory.at in die Bio,
    Instagram-Namen an Claude (für „@…“ in den Texten).
+   **Story-Highlights: Vorschaubilder (Cover) fehlen noch** – z. B. Budget, Rechnungen, Bautagebuch, Angebote,
+   Tipps. Claude kann sie im Planory-Stil erstellen (Orange/Dunkel, Linien-Symbol, 1080×1920 mit rundem Mittelteil).
 
 **🟠 Bald (1–2 Wochen):**
 5a. ✅ **Neu in der App – im Web live seit 15.11.2026:** Ladeanzeige bei allen Uploads, mehrere Fotos/PDFs bei
