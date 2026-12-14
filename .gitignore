@@ -8,3 +8,6 @@ ios/App/Pods/
 ios/App/build/
 ios/DerivedData/
 .DS_Store
+
+# Lokale Arbeitsdateien fuer das iPhone-Widget (veroeffentlicht als Claude-Artifact)
+widget-planory/
