@@ -48,10 +48,16 @@ const RATGEBER = [
   { name: 'angebote-vergleichen', kurz: 'Angebote vergleichen', datei: 'angebote-vergleichen/index.html', pfad: '/angebote-vergleichen/', ratgeber: true,
     titel: 'Handwerker-Angebote richtig vergleichen', titelEn: 'How to compare contractor quotes',
     beschreibung: 'Worauf du beim Vergleich von Handwerker-Angeboten achten solltest: Leistungsumfang, Einheitspreise, Nebenleistungen, Skonto und Nachverhandlung.' },
+  { name: 'hausbau-kosten-2027', kurz: 'Hausbau-Kosten 2027', datei: 'hausbau-kosten-2027/index.html', pfad: '/hausbau-kosten-2027/', ratgeber: true, stand: '2026-12-14',
+    titel: 'Hausbau-Kosten 2027 in Österreich: Preise pro m²', titelEn: 'House building costs 2027 in Austria: prices per m²',
+    beschreibung: 'Was kostet ein Haus 2027 in Österreich? Richtwerte pro m², Nebenkosten beim Grundstückskauf, Baukostenentwicklung und Tipps für ein realistisches Budget.' },
+  { name: 'baukosten-excel-vorlage', kurz: 'Excel-Vorlage Baukosten', datei: 'baukosten-excel-vorlage/index.html', pfad: '/baukosten-excel-vorlage/', ratgeber: true, stand: '2026-12-14',
+    titel: 'Baukosten Excel-Vorlage gratis – Hausbau-Budget', titelEn: 'Free building cost spreadsheet – house budget',
+    beschreibung: 'Gratis Excel-Vorlage für deine Baukosten: Budget je Kategorie, Ausgaben und Zahlungsplan mit fertigen Formeln. Für Excel, Numbers und Google Tabellen.' },
 ];
 SEITEN.push({ name: 'ratgeber', kurz: 'Ratgeber', datei: 'ratgeber/index.html', pfad: '/ratgeber/',
   titel: 'Ratgeber Hausbau: Baukosten, Checkliste & mehr', titelEn: 'House building guides: costs, checklist & more',
-  beschreibung: 'Ratgeber für Bauherr:innen: Hausbau-Checkliste, Baukosten und Budget, Handwerker-Angebote vergleichen und Bautagebuch führen – kurz und praxisnah.' }, ...RATGEBER);
+  beschreibung: 'Ratgeber für Bauherr:innen: Hausbau-Kosten 2027, gratis Excel-Vorlage, Hausbau-Checkliste, Angebote vergleichen und Bautagebuch – kurz und praxisnah.' }, ...RATGEBER);
 const RECHT = ['impressum.html', 'datenschutz.html', 'agb.html'];
 const STAND = '2026-11-23';
 // Fragen aus <details><summary>…</summary><p>…</p></details> → FAQPage; Ratgeber zusätzlich als Artikel
@@ -62,7 +68,7 @@ function zusatzDaten(s, inhalt) {
     .map(m => ({ '@type': 'Question', name: ohneTags(m[1]), acceptedAnswer: { '@type': 'Answer', text: ohneTags(m[2]) } }));
   if (fragen.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fragen });
   if (s.ratgeber) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: s.titel, description: s.beschreibung, inLanguage: 'de',
-    datePublished: STAND, dateModified: STAND, mainEntityOfPage: BASIS + s.pfad, image: BASIS + '/og-image.png',
+    datePublished: s.stand || STAND, dateModified: s.stand || STAND, mainEntityOfPage: BASIS + s.pfad, image: BASIS + '/og-image.png',
     author: { '@type': 'Organization', name: 'Planory', url: BASIS + '/' }, publisher: { '@type': 'Organization', name: 'Planory', logo: { '@type': 'ImageObject', url: BASIS + '/favicon-192.png' } } });
   return ld.map(o => `<script type="application/ld+json">\n${JSON.stringify(o)}\n</script>\n`).join('');
 }
@@ -90,6 +96,7 @@ ${beschreibung ? `<meta property="og:description" content="${esc(beschreibung)}"
 <meta property="og:locale" content="de_AT">
 <meta property="og:image" content="${BASIS}/og-image.png">
 <meta name="theme-color" content="#f3f0e8">
+<meta name="apple-itunes-app" content="app-id=6802383314">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">

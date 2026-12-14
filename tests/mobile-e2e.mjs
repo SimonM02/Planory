@@ -3012,7 +3012,8 @@ await scenario('Startseite: kein Querscroll (Handy + Computer), keine Emojis, Ap
     if (r.deutsch.length) f.push(`${breite}px: auf Englisch noch deutsch: ${r.deutsch.join(' | ')}`);
     if (!r.bilderEn) f.push(`${breite}px: Bilder/alt nicht auf Englisch`);
     if (!/^Bauen ist kompliziert/.test(r.h1)) f.push(`${breite}px: zurück auf Deutsch klappt nicht`);
-    const ok = appstore ? r.knopf.every(k => k.sicht && /^https:\/\/apps\.apple\.com\//.test(k.href)) : r.knopf.every(k => !k.sicht);
+    // App-Store-Link steht fest in der Seite (für Suchmaschinen sichtbar), der Server kann ihn nur noch ersetzen
+    const ok = r.knopf.every(k => k.sicht && /^https:\/\/apps\.apple\.com\//.test(k.href));
     if (!r.knopf.length || !ok) f.push(`${breite}px: App-Store-Knopf ${JSON.stringify(r.knopf)}`);
     if (r.fehler.length) f.push(`${breite}px: JS-Fehler ${r.fehler[0]}`);
   }

@@ -234,7 +234,15 @@ abo-api 10/10).
       (dataprivacyframework.gov) – sonst gelten die Standardvertragsklauseln aus dem DPA.
 - [ ] **Datenschutzerklärung zusammen mit den AGB** von WKO/Anwalt gegenlesen lassen.
 
-## 🔎 SEO – Simon (nach dem Live-Stellen am 23.11.2026)
+## 🔎 SEO – Simon (nach dem Live-Stellen am 23.11.2026; Prüfung 14.12.: planory.at ist noch praktisch nicht in Suchmaschinen)
+- [ ] **DRINGEND – Search Console:** Startseite + alle Ratgeber (auch `/hausbau-kosten-2027/`, `/baukosten-excel-vorlage/`)
+      per „URL prüfen → Indexierung beantragen“ einreichen und `sitemap.xml` neu einreichen.
+- [ ] **Bing Webmaster Tools** (bing.com/webmasters): mit Google anmelden → „Aus Google Search Console importieren“ (2 Min.).
+      Bing ist auch die Quelle für ChatGPT/Copilot-Suchen. Danach `node site-quelle/indexnow.mjs` (Claude macht das beim Live-Stellen).
+- [ ] **App Store Connect:** Untertitel/Schlüsselwörter prüfen (Hausbau, Baukosten, Bautagebuch, Rechnungen, Bauherr) – Vorschläge von Claude holen.
+- [ ] **Links von außen (ehrlich, als Bauherr):** energiesparhaus.at-Forum (Threads zu Baukosten-Tracking/Excel – dort passt die
+      gratis Excel-Vorlage), WKO-Firmen-A–Z mit Website, Instagram-Bio, OÖN-Online-Artikel (Link mit `utm_source=oen`).
+- [ ] Instagram-Namen an Claude → wird auf der Website verlinkt (Fuß + strukturierte Daten).
 - [ ] Search Console: **Sitemaps** → `sitemap.xml` neu einreichen.
 - [ ] Search Console: **URL prüfen → Indexierung beantragen** für `/ratgeber/`, `/hausbau-checkliste/`,
       `/baukosten/`, `/angebote-vergleichen/` und `/bautagebuch/`.
