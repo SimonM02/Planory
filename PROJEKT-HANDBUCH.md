@@ -149,6 +149,7 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   - Zurück-Taste über `_androidZurueck()`. Die Abo-Sperre wird dabei nie weggetippt.
   - Keine Vollzugriff-Fotoberechtigung (Google-Richtlinie), nur die System-Foto-Auswahl.
   - Upload-Schlüssel (`*.jks`) nie ins Repo.
+- **Gesamtexport (14.12.2026, Dev – noch nicht live):** Einstellungen → „Projekt exportieren“ → ZIP mit Übersicht.pdf, Bautagebuch.pdf (Fotos optional), Original-Dateien nach Ordnern (Rechnungen/Angebote je Kategorie, Fotos je Album, Pläne, Dokumente, Mängel), Tabellen als CSV (Excel, „;“, UTF-8 mit BOM), Daten/planory-daten.json (Dateien als „datei:Pfad“) und LIESMICH.txt. JSZip wird erst beim Export vom CDN geladen. Anlass: Kundenanfrage (Export nach Projektende). Funktioniert auch ohne Abo (nur lesen).
 - **Live im Web seit 10.12.2026 (iPhone mit v1.4):** Stil „Weich & modern“ (gefüllte Felder, eigene Auswahlfelder/Häkchen/Datum, Pillen-Knöpfe; Emoji bleiben – Simons Wahl), Filter bei Ausgaben und Angeboten, aktualisierte Erklärtexte/Begrüßung/Abo-Texte, Angebot „KI einlesen“ behält das PDF.
 - **Live im Web seit 04.12.2026 (iPhone mit v1.4):** Ist ein Menü oder Fenster offen, steht der Hintergrund still
   (`_fensterSperre`: Body `position:fixed` mit gemerkter Position, das ist iPhone-fest; gilt auch für `.sidebar.mobile-open`).

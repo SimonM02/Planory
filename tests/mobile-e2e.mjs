@@ -11,7 +11,7 @@
 // Braucht Playwright + Chromium, sonst wird der Test uebersprungen.
 // ═══════════════════════════════════════════════════════════════════════
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 let chromium = null;
@@ -29,6 +29,7 @@ try { JSPDF = readFileSync(path.join(here, '..', 'node_modules', 'jspdf', 'dist'
 // Tabellen-Zusatz und pdf.js (Kategorie-Mappe: Tabellen, PDF-Belege als Bild)
 const lokal = (...teile) => { try { return readFileSync(path.join(here, '..', 'node_modules', ...teile), 'utf8'); } catch { return null; } };
 const AUTOTABLE = lokal('jspdf-autotable', 'dist', 'jspdf.plugin.autotable.min.js');
+const JSZIP = lokal('jszip', 'dist', 'jszip.min.js');
 const PDFJS = lokal('pdfjs-dist', 'build', 'pdf.min.js'), PDFJS_WORKER = lokal('pdfjs-dist', 'build', 'pdf.worker.min.js');
 // Chart.js ebenso (Budget-Grafik)
 let CHART = null;
@@ -69,6 +70,7 @@ async function boot(geraet = {}) {
     if (u.includes('supabase-js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
     if (JSPDF && u.includes('jspdf.umd.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: JSPDF });
     if (AUTOTABLE && u.includes('jspdf.plugin.autotable')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: AUTOTABLE });
+    if (JSZIP && u.includes('jszip.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: JSZIP });
     if (PDFJS_WORKER && u.includes('pdf.worker.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: PDFJS_WORKER });
     if (PDFJS && u.includes('pdf.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: PDFJS });
     if (CHART && u.includes('chart.umd')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: CHART });
@@ -3594,6 +3596,7 @@ await scenario('iPhone-Widgets: Datensatz (Schnellzugriff, Termine & Aufgaben, o
     const r = await d.page.evaluate(async () => {
       const w = ms => new Promise(res => setTimeout(res, ms));
       const tag = n => _lokalTag(n), aus = {};
+      state.wartungen = [];   // Demo-Wartungen werden je nach Datum fällig
       // 1) im Web: nichts passiert, Speichern läuft normal
       aus.web = !isNativeApp() && (() => { try { save(); _widgetPlanen(); return true; } catch (e) { return false; } })();
       // nachgebaute App mit Widget-Plugin
@@ -3733,6 +3736,71 @@ await scenario('Kategorie-Mappe (PDF): Übersicht mit Summen, Bild- und PDF-Bele
   } finally { await d.ctx.close(); }
 });
 
+
+await scenario('Gesamtexport: ZIP mit Übersicht, Bautagebuch, Original-Dateien nach Ordnern, Excel-Tabellen und Daten', async () => {
+  if (!JSPDF || !AUTOTABLE || !JSZIP) return '';   // Bibliotheken fehlen lokal → überspringen
+  const d = await boot();
+  try {
+    const r = await d.page.evaluate(async (process_SHOT) => {
+      const bildNr = n => { const c = document.createElement('canvas'); c.width = 20 + n; c.height = 10; const g = c.getContext('2d'); g.fillStyle = '#c60'; g.fillRect(0, 0, n, 5); return c.toDataURL('image/png'); };
+      const pdfNr = n => 'data:application/pdf;base64,' + btoa('%PDF-1.4\n%' + n + '\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
+      const bild = bildNr(1), pdf = pdfNr(1);
+      state.settings.name = 'Haus Muster';
+      state.budgetKat = [{ id: 1, name: 'Küche', budget: 20000 }];
+      state.kosten = [
+        { id: 61, datum: '2026-09-03', kat: 'Küche', beschr: 'Anzahlung Küche', anbieter: 'Küchenstudio Muster', betrag: 6000, netto: 5000, mwst: 20, status: 'Bezahlt', scanData: pdf },
+        { id: 62, datum: '2026-09-04', kat: 'Küche', beschr: 'Arbeitsplatte; "Eiche"', anbieter: 'Tischlerei Holz', betrag: 1200.5, status: 'Ausstehend', scanUrl: bildNr(2) },
+        { id: 63, datum: '2026-09-05', kat: '', beschr: 'Ohne Kategorie', anbieter: 'X', betrag: 50, status: 'Bezahlt' },
+        { id: 64, datum: '2026-09-06', kat: 'Küche', beschr: 'Kaputter Beleg', anbieter: 'Y', betrag: 10, status: 'Bezahlt', scanUrl: 'https://kaputt.test/storage/v1/object/public/uploads/x.jpg' }];
+      state.gescannteRechnungen = [{ id: 71, kostenId: 61, scanData: pdf, datum: '2026-09-03', lieferant: 'Küchenstudio Muster', brutto: 6000 }];
+      state.angebote = [{ id: 81, datum: '2026-08-01', kat: 'Küche', beschr: 'Küche komplett', anbieter: 'Küchenstudio Muster', betrag: 15000, status: 'Angenommen', dateien: [{ name: 'angebot.pdf', type: 'application/pdf', data: pdfNr(3) }] }];
+      state.fotoAlben = [{ id: 1, title: 'Rohbau', datum: '2026-07-01' }];
+      state.fotos = [{ id: 95, albumId: 1, data: bildNr(4), title: 'Bodenplatte', datum: '2026-07-02' }];
+      state.tagebuch = [{ id: 1, datum: '2026-07-02', title: 'Bodenplatte betoniert', text: 'Alles gut', weather: '☀️', temp: 20, workers: [{ name: 'Simon', hours: 8 }], fotos: [{ data: bildNr(5) }] }];
+      state.dateien = [{ id: 5, name: 'Baubewilligung.pdf', type: 'application/pdf', kat: 'Behörde', data: pdfNr(6) }];
+      state.grundrisse = [{ id: 7, name: 'Erdgeschoss', bild: bildNr(7), pins: [] }];
+      state.zahlungen = [{ id: 91, beschr: 'Restzahlung', kat: 'Küche', faellig: '2026-12-01', betrag: 9000, status: 'Offen' }];
+      state.maengel = []; state.kontakte = [{ id: 1, name: 'Huber', gewerk: 'Küche', tel: '0664 1', mail: 'h@x.at' }];
+      openExport();
+      const info = document.getElementById('ex-info').textContent;
+      let aus = null; window._blobAusgeben = async (blob, name) => { aus = { blob, name }; return true; };
+      const meldungen = []; const altToast = showToast; window.showToast = (m, t) => { meldungen.push([m, t]); };
+      await exportErstellen(); window.showToast = altToast;
+      if (!aus) return { info, meldungen };
+      const zip = await JSZip.loadAsync(aus.blob);
+      const namen = Object.keys(zip.files).filter(n => !zip.files[n].dir).map(n => n.split('/').slice(1).join('/')).sort();
+      const lies = async n => { const k = Object.keys(zip.files).find(x => x.endsWith('/' + n)); return k ? zip.file(k).async('string') : ''; };
+      const csv = await lies('Tabellen/Ausgaben.csv'), json = JSON.parse(await lies('Daten/planory-daten.json') || '{}'), liesmich = await lies('LIESMICH.txt');
+      const pdfKopf = await lies('Rechnungen/Küche/2026-09-03 Küchenstudio Muster Anzahlung Küche 6000,00 EUR.pdf');
+      const roh = process_SHOT ? btoa(String.fromCharCode(...new Uint8Array(await aus.blob.arrayBuffer()))) : '';
+      return { roh, info, name: aus.name, namen, csv, json: JSON.stringify(json), liesmich, pdfKopf: pdfKopf.slice(0, 8), meldungen,
+               zu: !document.getElementById('modal-export').classList.contains('open') || document.getElementById('modal-export').classList.contains('closing') };
+    }, !!process.env.SHOT_EX);
+    if (process.env.SHOT_EX && r.roh) writeFileSync(process.env.SHOT_EX, Buffer.from(r.roh, 'base64'));
+    const f = [];
+    if (!/4 Ausgaben · 1 Tagebuch-Einträge · 8 Dateien/.test(r.info || '')) f.push('Vorschau: ' + r.info);
+    if (!r.namen) return 'kein ZIP: ' + JSON.stringify(r.meldungen);
+    if (!/^Planory_Haus_Muster_\d{4}-\d\d-\d\d\.zip$/.test(r.name)) f.push('Dateiname: ' + r.name);
+    const soll = ['Übersicht.pdf', 'Bautagebuch.pdf', 'LIESMICH.txt', 'Daten/planory-daten.json', 'Tabellen/Ausgaben.csv', 'Tabellen/Budget.csv', 'Tabellen/Angebote.csv',
+      'Tabellen/Zahlungstermine.csv', 'Tabellen/Bautagebuch.csv', 'Tabellen/Kontakte.csv',
+      'Rechnungen/Küche/2026-09-03 Küchenstudio Muster Anzahlung Küche 6000,00 EUR.pdf', 'Rechnungen/Küche/2026-09-04 Tischlerei Holz Arbeitsplatte; Eiche 1200,50 EUR.png',
+      'Angebote/Küche/2026-08-01 Küchenstudio Muster Küche komplett.pdf', 'Fotos/Rohbau/2026-07-02 Bodenplatte.png', 'Bautagebuch-Fotos/2026-07-02 Bodenplatte betoniert.png',
+      'Dokumente/Behörde/Baubewilligung.pdf', 'Pläne/Erdgeschoss.png'];
+    soll.forEach(n => { if (!r.namen.includes(n)) f.push('fehlt: ' + n); });
+    // derselbe Beleg (Ausgabe + gescannte Rechnung) nur einmal; kaputte Datei fehlt, steht aber in LIESMICH
+    if (r.namen.filter(n => n.startsWith('Rechnungen/')).length !== 2) f.push('Rechnungen: ' + r.namen.filter(n => n.startsWith('Rechnungen/')).join(' | '));
+    if (!/1 Datei\(en\) konnten nicht geladen werden[\s\S]*Kaputter Beleg/.test(r.liesmich)) f.push('LIESMICH ohne Hinweis auf kaputte Datei');
+    if (r.pdfKopf !== '%PDF-1.4') f.push('PDF-Beleg nicht im Original: ' + r.pdfKopf);
+    if (!r.csv.startsWith('﻿Datum;Kategorie;') || !r.csv.includes('"Arbeitsplatte; ""Eiche"""') || !r.csv.includes('1200,50') || !r.csv.includes('Rechnungen/Küche/2026-09-03 Küchenstudio Muster Anzahlung Küche 6000,00 EUR'))
+      f.push('CSV: ' + r.csv.slice(0, 300));
+    if (/data:application|data:image/.test(r.json) || !r.json.includes('datei:Pläne/Erdgeschoss.png') || !r.json.includes('datei:Dokumente/Behörde/Baubewilligung.pdf')) f.push('JSON enthält Rohdaten oder falsche Verweise');
+    const m = r.meldungen[r.meldungen.length - 1] || [];
+    if (!/Export erstellt \(1 Datei\(en\) nicht ladbar\)/.test(m[0] || '') || m[1] !== 'warning') f.push('Meldung: ' + JSON.stringify(m));
+    if (!r.zu) f.push('Fenster bleibt offen');
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
 
 await scenario('Android: Zurück-Taste (Foto → Rückfrage → Fenster → Menü → Startseite → Hintergrund), Push ohne Firebase aus, kein Stripe-Knopf', async () => {
   const d = await boot();
