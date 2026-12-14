@@ -233,6 +233,7 @@ abo-api 10/10).
 - [ ] Je Anbieter prüfen, ob er im **EU-US Data Privacy Framework** zertifiziert ist
       (dataprivacyframework.gov) – sonst gelten die Standardvertragsklauseln aus dem DPA.
 - [ ] **Datenschutzerklärung zusammen mit den AGB** von WKO/Anwalt gegenlesen lassen.
+- [ ] Beim selben Termin: **Ratgeber-Seiten inkl. gratis Excel-Vorlage** (`/hausbau-kosten-2027/`, `/baukosten-excel-vorlage/`) kurz mit ansehen lassen.
 
 ## 🔎 SEO – Simon (nach dem Live-Stellen am 23.11.2026; Prüfung 14.12.: planory.at ist noch praktisch nicht in Suchmaschinen)
 - [ ] **DRINGEND – Search Console:** Startseite + alle Ratgeber (auch `/hausbau-kosten-2027/`, `/baukosten-excel-vorlage/`)
