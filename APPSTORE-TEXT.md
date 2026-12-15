@@ -66,6 +66,7 @@ PRAKTISCH IM ALLTAG
 • Suche über alles – Firma, Stichwort oder Betrag.
 • „Rückgängig“ nach dem Löschen.
 • Teilen → Planory: PDF oder Foto z. B. aus Mail oder Dateien direkt an Planory schicken – als Rechnung, Angebot, Dokument, Plan oder Foto.
+• Projekt exportieren: alles als ZIP – Übersicht und Bautagebuch als PDF, alle Belege im Original, Listen als Excel-Tabellen. Auch ohne Abo.
 • Datenschutz-Modus: Beträge auf Knopfdruck verbergen.
 • Hell oder dunkel, Deutsch oder Englisch.
 • Sync über alle Geräte: iPhone, iPad und Browser (planory.at).
@@ -207,6 +208,7 @@ In this update:
 **Deutsch – „Neues in dieser Version":**
 ```
 • Neues Design: runde Felder, eigene Auswahlfelder und Knöpfe – in Hell und Dunkel
+• NEU: Projekt exportieren – das ganze Projekt als ZIP: Übersicht und Bautagebuch als PDF, alle Rechnungen, Angebote, Fotos und Pläne im Original, alle Listen als Excel-Tabellen
 • NEU: Teilen → Planory – PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken und wählen: Rechnung, Angebot, Dokument, Plan oder Foto
 • NEU: Filter bei Ausgaben (Art, nicht im Budget, Status, bezahlt von, Zeitraum, mit/ohne Beleg) und bei Angeboten (Status, Kategorie, Suche)
 • NEU: Suche über alles (🔍) und „Rückgängig“ nach dem Löschen
@@ -216,12 +218,14 @@ In this update:
 • Nach der E-Mail-Bestätigung bist du automatisch angemeldet
 • Beträge wie 18.359,56 € werden richtig übernommen; bei offenem Menü oder Fenster scrollt der Hintergrund nicht mehr mit
 • „Demnächst fällig“ auf der Startseite; Abmelden betrifft nur noch dieses Gerät
+• Schnellerer Start: Planory öffnet sofort, das Logo baut sich nur noch einmal auf
 • Viele kleine Verbesserungen und Fehlerbehebungen
 ```
 
 **English:**
 ```
 • New design: rounded fields, custom pickers and buttons – in light and dark
+• NEW: Export project – your whole project as a ZIP: overview and site diary as PDF, all invoices, quotes, photos and plans as originals, every list as an Excel table
 • NEW: Share → Planory – send a PDF or photo straight from Gmail, Files and more to Planory and choose: invoice, quote, document, plan or photo
 • NEW: Filters for expenses (type, not in budget, status, paid by, period, with/without receipt) and for quotes (status, category, search)
 • NEW: Search everything (🔍) and "Undo" after deleting
@@ -231,6 +235,7 @@ In this update:
 • You're signed in automatically after confirming your email
 • Amounts like 18,359.56 are taken over correctly; when a menu or window is open, the background no longer scrolls
 • "Coming up" on the home screen; signing out only affects this device
+• Faster start: Planory opens right away, the logo only builds once
 • Many small improvements and bug fixes
 ```
 
