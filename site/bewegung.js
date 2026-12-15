@@ -17,19 +17,25 @@
     var scrollY = function () { return scroller === window ? window.scrollY : scroller.scrollTop; };
 
     // 1) Erscheinen beim Scrollen – Elemente einer Gruppe nacheinander
-    // nur Abschnitts-Inhalte – Lesetext (Ratgeber, Rechtliches, Fragen, Fußzeile) ist sofort da
+    // Erscheinen beim Scrollen: Abschnitte, Listen, Karten und App-Bilder (Lesetext in Ratgebern/Rechtlichem bleibt ruhig)
     var ziele = [
-      ['.s-abschnitt .s-kopfzeile > *', 1], ['.s-feat-text > *', 1], ['.s-band-in > div > *', 1], ['.s-toc li', 1],
-      ['.s-schritte li', 1], ['.s-angebot .s-pos', 1], ['.s-schluss-in > *', 1], ['.s-feat .s-bild', 0], ['.s-fn-teil .s-bild', 0]
+      ['.s-seitenkopf > *', 1], ['.s-kopfzeile > *', 1], ['.s-feat-text > *', 1], ['.s-band-in > div > *', 1],
+      ['.s-toc li', 1], ['.s-punkte li', 1], ['.s-schritte li', 1], ['.s-angebot .s-pos', 1], ['.s-fragen details', 1],
+      ['.s-zitat', 0], ['.s-schluss-in > *', 1], ['.s-fn-teil > *', 1], ['.s-inkl li', 1], ['.s-steckbrief > div', 1],
+      ['.s-artikel > h2', 0], ['.s-artikel .s-fragen', 0]
     ];
     var alle = [];
     ziele.forEach(function (z) {
       wurzel.querySelectorAll(z[0]).forEach(function (el, i) {
-        if (el.hasAttribute('data-rein') || el.closest('.s-hero') || el.closest('.s-artikel') || el.closest('.s-recht')) return;
+        if (el.hasAttribute('data-rein') || el.closest('.s-hero')) return;
         el.setAttribute('data-rein', '');
-        if (z[1]) el.style.setProperty('--rv', Math.min(i, 6) * 60 + 'ms');
+        if (z[1]) el.style.setProperty('--rv', Math.min(i, 8) * 70 + 'ms');
         alle.push(el);
       });
+    });
+    wurzel.querySelectorAll('.s-feat .s-bild, .s-fn-teil .s-bild').forEach(function (el) {
+      if (el.hasAttribute('data-rein')) return;
+      el.setAttribute('data-rein', 'bild'); alle.push(el);
     });
     var io = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (e) {
