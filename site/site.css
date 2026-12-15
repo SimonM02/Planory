@@ -320,7 +320,10 @@ body.dark-mode .pl-site .s-fuss h2{color:#8f8a80!important}
   .pl-site .s-check ul li{break-inside:avoid}
 }
 
-/* ── Bewegung & Feinschliff (nur mit /site/bewegung.js aktiv: Klasse .s-bewegt) ── */
+/* ── Bewegung & Feinschliff (sparsam: nur wo es hilft; aktiv mit /site/bewegung.js → .s-bewegt) ── */
+/* Knöpfe in Ratgeber-/Rechtstexten: die Link-Farbe der Texte darf die Knopfschrift nicht überschreiben */
+.pl-site .s-recht a.s-btn{color:#fff;text-decoration:none}
+.pl-site .s-recht a.s-btn.s-hell,.pl-site .s-recht a.s-btn.s-rand{color:var(--ink)}
 /* Bauplan-Raster hinter dem Startbereich und den Seitenköpfen */
 .pl-site .s-hero,.pl-site .s-seitenkopf{position:relative;isolation:isolate}
 .pl-site .s-hero::before,.pl-site .s-seitenkopf::before{content:"";position:absolute;inset:0 -40px;z-index:-1;pointer-events:none;
@@ -328,79 +331,77 @@ body.dark-mode .pl-site .s-fuss h2{color:#8f8a80!important}
   background-size:48px 48px;opacity:.38;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 70% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 70% 65% at 70% 45%,#000 10%,transparent 72%)}
 .pl-site .s-seitenkopf::before{-webkit-mask-image:radial-gradient(ellipse 60% 90% at 85% 30%,#000 5%,transparent 70%);mask-image:radial-gradient(ellipse 60% 90% at 85% 30%,#000 5%,transparent 70%);opacity:.32}
 .pl-site .s-hero,.pl-site .s-seitenkopf,.pl-site .s-abschnitt,.pl-site .s-band{overflow-x:clip}
-/* Knöpfe & Links */
-.pl-site .s-btn{position:relative;overflow:hidden;transition:background .2s,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
-.pl-site .s-btn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
-  background:radial-gradient(140px circle at var(--lx,50%) var(--ly,50%),rgba(255,159,28,.35),transparent 70%)}
-.pl-site .s-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(22,25,31,.45)}
-.pl-site .s-btn:hover::after{opacity:1}
-.pl-site .s-btn:active{transform:translateY(0)}
-.pl-site .s-tl{border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:color .2s,background-size .35s cubic-bezier(.2,.7,.2,1)}
-.pl-site .s-tl:hover{background-size:0 1.5px;background-position:100% 100%}
-.pl-site .s-schirm{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.pl-site .s-bild .s-schirm:hover{box-shadow:0 44px 70px -30px rgba(22,25,31,.38),0 12px 24px -12px rgba(22,25,31,.16)}
+/* Knöpfe: heben sich leicht */
+.pl-site .s-btn{transition:background .2s,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.pl-site .s-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(22,25,31,.45)}
+.pl-site .s-btn:active{transform:none}
+/* Text-Links: Unterstrich wird beim Darüberfahren orange */
+.pl-site .s-tl{transition:color .2s,border-color .2s}
+.pl-site .s-tl:hover{color:var(--or);border-bottom-color:var(--orf)}
+.pl-site .s-band .s-tl:hover,.pl-site .s-schluss .s-tl:hover{color:var(--orf)}
+/* Hervorheben beim Darüberfahren (nur mit Maus): Einträge, die man anklicken oder lesen kann */
+@media (hover:hover){
+  .pl-site .s-toc a{transition:background .25s,padding .2s}
+  .pl-site .s-toc a:hover{background:linear-gradient(90deg,rgba(255,159,28,.1),transparent 70%);padding-left:10px}
+  .pl-site .s-toc a .s-pf{transition:transform .25s,color .2s}
+  .pl-site .s-toc a:hover .s-pf{transform:translateX(4px)}
+  .pl-site .s-toc a:hover .s-t{color:#fff}
+  .pl-site .s-punkte li{transition:background .2s,padding .2s;border-radius:4px}
+  .pl-site .s-punkte li:hover{background:rgba(255,159,28,.07);padding-left:8px}
+  .pl-site .s-verz a{border-radius:4px;transition:background .2s,padding .2s,color .2s}
+  .pl-site .s-verz a:hover{background:rgba(255,159,28,.09);padding-left:6px}
+  .pl-site .s-schritte li{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .pl-site .s-schritte li:hover{transform:translateY(-3px)}
+  .pl-site .s-schritte li:hover .s-n{color:var(--or)}
+  .pl-site .s-pos{transition:background .25s}
+  .pl-site .s-pos:hover{background:linear-gradient(90deg,rgba(255,159,28,.08),transparent 80%)}
+  .pl-site .s-fragen summary{transition:color .2s}
+  .pl-site .s-fragen summary:hover{color:var(--or)}
+  .pl-site .s-artikel h2 a{transition:color .2s,text-decoration-color .2s}
+  .pl-site .s-artikel h2 a:hover{color:var(--or);text-decoration-color:var(--orf)}
+  .pl-site .s-inkl li{transition:padding .2s,color .2s}
+  .pl-site .s-inkl li:hover{padding-left:6px;color:var(--ink)}
+  .pl-site .s-bild .s-schirm{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+  .pl-site .s-bild .s-schirm:hover{transform:translateY(-4px);box-shadow:0 44px 70px -30px rgba(22,25,31,.38),0 12px 24px -12px rgba(22,25,31,.16)}
+  .pl-site .s-fuss a{transition:color .2s}
+}
 /* Kopfzeile kompakt + Lesefortschritt */
 .pl-site .s-kopf{transition:box-shadow .3s,background .3s}
 .pl-site .s-nav{transition:height .3s cubic-bezier(.2,.7,.2,1)}
 .pl-site .s-kopf.s-kompakt{box-shadow:0 10px 30px -18px rgba(22,25,31,.35);background:rgba(243,240,232,.98)}
 .pl-site .s-kopf.s-kompakt .s-nav{height:64px}
 .pl-site .s-fortschritt{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orf);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-/* Startbereich: Auftritt beim Laden */
-@keyframes pl-rein{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Startbereich: einmaliger Auftritt beim Laden */
+@keyframes pl-rein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pl-strich{from{width:0}to{width:28px}}
-@keyframes pl-karte-a{from{opacity:0;transform:translate(-26px,40px) rotate(-4deg)}to{opacity:1;transform:none}}
-@keyframes pl-karte-b{from{opacity:0;transform:translate(30px,60px) rotate(5deg)}to{opacity:1;transform:none}}
-@keyframes pl-schweben{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes pl-karte-a{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pl-karte-b{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes pl-markierung{from{background-size:0 .16em}to{background-size:100% .16em}}
-.pl-site.s-bewegt .s-hero>div:first-child>*{animation:pl-rein .8s cubic-bezier(.2,.7,.2,1) both}
-.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(2){animation-delay:.08s}
-.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(3){animation-delay:.18s}
-.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(4){animation-delay:.28s}
-.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(5){animation-delay:.4s}
-.pl-site.s-bewegt .s-mono.s-strich::before{animation:pl-strich .9s .2s cubic-bezier(.2,.7,.2,1) both}
-.pl-site.s-bewegt :is(.s-hero,.s-seitenkopf) .s-h1 em{background:linear-gradient(rgba(255,159,28,.28),rgba(255,159,28,.28)) 0 88%/0 .16em no-repeat;animation:pl-markierung 1s .75s cubic-bezier(.2,.7,.2,1) forwards}
-.pl-site.s-bewegt .s-buehne .s-a{animation:pl-karte-a 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
-.pl-site.s-bewegt .s-buehne .s-b{animation:pl-karte-b 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
-.pl-site.s-bewegt .s-buehne .s-a img{animation:pl-schweben 7s 1.3s ease-in-out infinite}
-.pl-site.s-bewegt .s-buehne .s-b img{animation:pl-schweben 6s 1.6s ease-in-out infinite reverse}
-.pl-site.s-bewegt .s-buehne .s-a{translate:calc(var(--mx,0)*-10px) calc(var(--my,0)*-8px + var(--py,0px))}
-.pl-site.s-bewegt .s-buehne .s-b{translate:calc(var(--mx,0)*16px) calc(var(--my,0)*12px + var(--py,0px))}
-.pl-site.s-bewegt .s-buehne :is(.s-a,.s-b){transition:translate .5s cubic-bezier(.2,.7,.2,1)}
-/* Scroll-Auftritt */
-.pl-site.s-bewegt [data-rein]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--rv,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--rv,0ms)}
-.pl-site.s-bewegt [data-rein=bild]{transform:translateY(46px) scale(.97)}
+.pl-site.s-bewegt .s-hero>div:first-child>*{animation:pl-rein .7s cubic-bezier(.2,.7,.2,1) both}
+.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(2){animation-delay:.06s}
+.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(3){animation-delay:.14s}
+.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(4){animation-delay:.22s}
+.pl-site.s-bewegt .s-hero>div:first-child>:nth-child(5){animation-delay:.3s}
+.pl-site.s-bewegt .s-mono.s-strich::before{animation:pl-strich .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.pl-site.s-bewegt :is(.s-hero,.s-seitenkopf) .s-h1 em{background:linear-gradient(rgba(255,159,28,.28),rgba(255,159,28,.28)) 0 88%/0 .16em no-repeat;animation:pl-markierung .9s .6s cubic-bezier(.2,.7,.2,1) forwards}
+.pl-site.s-bewegt .s-buehne .s-a{animation:pl-karte-a .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.pl-site.s-bewegt .s-buehne .s-b{animation:pl-karte-b .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.pl-site.s-bewegt .s-buehne .s-a{translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-6px)}
+.pl-site.s-bewegt .s-buehne .s-b{translate:calc(var(--mx,0)*12px) calc(var(--my,0)*9px)}
+.pl-site.s-bewegt .s-buehne :is(.s-a,.s-b){transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+/* Einmal sanft erscheinen beim Scrollen (nur Abschnitts-Inhalte, kein Lesetext) */
+.pl-site.s-bewegt [data-rein]{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rv,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--rv,0ms)}
 .pl-site.s-bewegt [data-rein].ist-da{opacity:1;transform:none}
-.pl-site.s-bewegt .s-bild .s-schirm{translate:0 var(--py,0px)}
-/* App-Bilder „leben“: der Bildschirm scrollt langsam ein Stück nach unten und zurück */
-@keyframes pl-app{0%,18%{object-position:top center}50%,68%{object-position:center 38%}100%{object-position:top center}}
-.pl-site.s-bewegt .s-bild.ist-da .s-schirm img{animation:pl-app 14s 1s ease-in-out infinite}
-/* Inhaltsverzeichnis im dunklen Band: Linie wächst beim Hover */
-.pl-site .s-toc a{position:relative}
-.pl-site .s-toc a::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--orf);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.pl-site .s-toc a:hover::after{transform:scaleX(1)}
-.pl-site .s-toc a .s-pf{transition:transform .3s,color .2s}
-.pl-site .s-toc a:hover .s-pf{transform:translateX(4px)}
 /* Schritte: orange Linie zeichnet sich */
 .pl-site .s-schritte{position:relative}
-.pl-site.s-bewegt .s-schritte::before{content:"";position:absolute;left:0;top:-1.5px;height:1.5px;width:100%;background:var(--orf);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s .2s cubic-bezier(.2,.7,.2,1)}
+.pl-site.s-bewegt .s-schritte::before{content:"";position:absolute;left:0;top:-1.5px;height:1.5px;width:100%;background:var(--orf);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s .2s cubic-bezier(.2,.7,.2,1)}
 .pl-site.s-bewegt .s-schritte:has(li.ist-da)::before{transform:scaleX(1)}
-/* Preise: Zeile hebt sich beim Hover */
-.pl-site .s-pos{transition:background .25s,padding .25s}
-.pl-site .s-pos:hover{background:rgba(255,255,255,.45)}
-/* Schluss: warmes Licht */
+/* Schluss: warmes Licht (ruhig) */
 .pl-site .s-schluss{position:relative;overflow:hidden;isolation:isolate}
-.pl-site .s-schluss::before{content:"";position:absolute;width:720px;height:720px;right:-180px;top:-260px;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,159,28,.22),transparent 62%)}
-@keyframes pl-licht{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,40px) scale(1.12)}}
-.pl-site.s-bewegt .s-schluss::before{animation:pl-licht 12s ease-in-out infinite}
-/* Fragen: weiches Aufklappen */
-.pl-site .s-fragen summary{transition:color .2s}
-.pl-site .s-fragen summary:hover{color:var(--or)}
-.pl-site.s-bewegt .s-fragen details[open] p{animation:pl-rein .45s cubic-bezier(.2,.7,.2,1)}
+.pl-site .s-schluss::before{content:"";position:absolute;width:720px;height:720px;right:-180px;top:-260px;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,159,28,.2),transparent 62%)}
 @media (max-width:860px){
   .pl-site .s-hero::before{inset:0 -20px;background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse 90% 50% at 50% 75%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 90% 50% at 50% 75%,#000 10%,transparent 70%)}
-  .pl-site.s-bewegt [data-rein]{transform:translateY(18px)}
-  .pl-site.s-bewegt [data-rein=bild]{transform:translateY(28px) scale(.98)}
+  .pl-site.s-bewegt [data-rein]{transform:translateY(12px)}
   .pl-site .s-kopf.s-kompakt .s-nav{height:58px}
 }
 @media (prefers-reduced-motion:reduce){.pl-site *{animation:none!important}}

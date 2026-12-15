@@ -17,24 +17,19 @@
     var scrollY = function () { return scroller === window ? window.scrollY : scroller.scrollTop; };
 
     // 1) Erscheinen beim Scrollen – Elemente einer Gruppe nacheinander
+    // nur Abschnitts-Inhalte – Lesetext (Ratgeber, Rechtliches, Fragen, Fußzeile) ist sofort da
     var ziele = [
-      ['.s-seitenkopf > *', 0], ['.s-kopfzeile > *', 1], ['.s-feat-text > *', 1], ['.s-band-in > div > *', 1],
-      ['.s-toc li', 1], ['.s-punkte li', 1], ['.s-schritte li', 1], ['.s-pos', 1], ['.s-fragen details', 1],
-      ['.s-zitat', 0], ['.s-schluss-in > *', 1], ['.s-fn-teil > *', 1], ['.s-artikel > *', 0], ['.s-recht > *', 0],
-      ['.s-fuss-in > div', 1], ['.s-inkl li', 1], ['.s-steckbrief > div', 1]
+      ['.s-abschnitt .s-kopfzeile > *', 1], ['.s-feat-text > *', 1], ['.s-band-in > div > *', 1], ['.s-toc li', 1],
+      ['.s-schritte li', 1], ['.s-angebot .s-pos', 1], ['.s-schluss-in > *', 1], ['.s-feat .s-bild', 0], ['.s-fn-teil .s-bild', 0]
     ];
     var alle = [];
     ziele.forEach(function (z) {
       wurzel.querySelectorAll(z[0]).forEach(function (el, i) {
-        if (el.hasAttribute('data-rein') || el.closest('.s-hero')) return;
+        if (el.hasAttribute('data-rein') || el.closest('.s-hero') || el.closest('.s-artikel') || el.closest('.s-recht')) return;
         el.setAttribute('data-rein', '');
-        if (z[1]) el.style.setProperty('--rv', Math.min(i, 8) * 70 + 'ms');
+        if (z[1]) el.style.setProperty('--rv', Math.min(i, 6) * 60 + 'ms');
         alle.push(el);
       });
-    });
-    wurzel.querySelectorAll('.s-bild, .s-schirm:not(.s-buehne .s-schirm)').forEach(function (el) {
-      if (el.closest('.s-bild') && el.classList.contains('s-schirm')) return;
-      el.setAttribute('data-rein', 'bild'); alle.push(el);
     });
     var io = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (e) {
@@ -76,8 +71,6 @@
     var kopf = wurzel.querySelector('.s-kopf');
     var balken = null;
     if (kopf) { balken = document.createElement('div'); balken.className = 's-fortschritt'; balken.setAttribute('aria-hidden', 'true'); kopf.appendChild(balken); }
-    // 4) App-Bilder: sanfte Tiefe beim Scrollen
-    var tiefen = [].slice.call(wurzel.querySelectorAll('.s-bild .s-schirm, .s-buehne .s-a, .s-buehne .s-b'));
     var laeuft = false;
     function beimScrollen() {
       if (laeuft) return; laeuft = true;
@@ -89,14 +82,6 @@
           var h = scroller === window ? document.documentElement.scrollHeight - innerHeight : scroller.scrollHeight - scroller.clientHeight;
           balken.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
         }
-        var vh = innerHeight;
-        tiefen.forEach(function (el, i) {
-          var r = el.getBoundingClientRect();
-          if (r.bottom < -100 || r.top > vh + 100) return;
-          var p = (r.top + r.height / 2 - vh / 2) / vh;   // -1 … 1
-          var st = el.classList.contains('s-b') ? -38 : el.classList.contains('s-a') ? 18 : -22;
-          el.style.setProperty('--py', (p * st).toFixed(1) + 'px');
-        });
       });
     }
     scroller.addEventListener('scroll', beimScrollen, { passive: true });
@@ -115,14 +100,6 @@
       });
       hero.addEventListener('pointerleave', function () { buehne.style.setProperty('--mx', 0); buehne.style.setProperty('--my', 0); });
     }
-    // 6) Knöpfe: Lichtpunkt folgt der Maus
-    if (FEIN) wurzel.addEventListener('pointermove', function (e) {
-      var b = e.target.closest && e.target.closest('.s-btn');
-      if (!b) return;
-      var r = b.getBoundingClientRect();
-      b.style.setProperty('--lx', (e.clientX - r.left) + 'px');
-      b.style.setProperty('--ly', (e.clientY - r.top) + 'px');
-    }, { passive: true });
   }
 
   window.plBewegung = start;
