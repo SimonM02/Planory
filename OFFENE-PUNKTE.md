@@ -235,6 +235,11 @@ abo-api 10/10).
 - [ ] **Datenschutzerklärung zusammen mit den AGB** von WKO/Anwalt gegenlesen lassen.
 - [ ] Beim selben Termin: **Ratgeber-Seiten inkl. gratis Excel-Vorlage** (`/hausbau-kosten-2027/`, `/baukosten-excel-vorlage/`) kurz mit ansehen lassen.
 
+## 🔐 Anmelden mit Apple / Google
+- [ ] **Simon: Einrichtung bei Google, Apple und Supabase** nach `ANMELDUNG-APPLE-GOOGLE.md` (ca. 30–45 Min.). Danach erscheinen die Knöpfe auf planory.at automatisch.
+- [ ] Apple-Schlüssel (Secret Key) alle **6 Monate** erneuern – Datum hier eintragen, sobald eingerichtet.
+- [ ] **iPhone-App mit 1.5:** native Anmeldung (Plugin `@capacitor-community/apple-sign-in` + `supa.auth.signInWithIdToken`, Google nativ oder über `@capacitor/browser` mit `planory://`-Rückkehr). Apple verlangt Apple-Anmeldung, sobald Google angeboten wird.
+
 ## 🔎 SEO – Simon (nach dem Live-Stellen am 23.11.2026; Prüfung 14.12.: planory.at ist noch praktisch nicht in Suchmaschinen)
 - [ ] **DRINGEND – Search Console:** Startseite + alle Ratgeber (auch `/hausbau-kosten-2027/`, `/baukosten-excel-vorlage/`)
       per „URL prüfen → Indexierung beantragen“ einreichen und `sitemap.xml` neu einreichen.

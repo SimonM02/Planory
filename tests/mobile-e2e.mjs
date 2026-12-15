@@ -3803,6 +3803,56 @@ await scenario('Gesamtexport: ZIP mit Übersicht, Bautagebuch, Original-Dateien 
   } finally { await d.ctx.close(); }
 });
 
+await scenario('Anmelden mit Apple/Google: Knöpfe nur wenn eingeschaltet (nur Web), richtiger Anbieter, Fehler-Rückkehr, Herkunft', async () => {
+  const d = await boot();
+  try {
+    let antwort = { external: { apple: true, google: true } };
+    await d.page.route('**/auth/v1/settings', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(antwort) }));
+    const sicht = async () => d.page.evaluate(async () => {
+      _anbieterGeprueft = null; showAuthOverlay(); await new Promise(r => setTimeout(r, 200));
+      const v = id => { const el = document.getElementById(id); return !!el && el.offsetParent !== null; };
+      return { box: v('auth-anbieter'), apple: v('btn-anbieter-apple'), google: v('btn-anbieter-google') };
+    });
+    const f = [];
+    const an = await sicht();
+    if (!an.box || !an.apple || !an.google) f.push('eingeschaltet, aber Knöpfe fehlen: ' + JSON.stringify(an));
+    antwort = { external: { apple: false, google: true } };
+    const nurG = await sicht();
+    if (nurG.apple || !nurG.google) f.push('nur Google eingeschaltet: ' + JSON.stringify(nurG));
+    antwort = { external: { apple: false, google: false } };
+    const aus = await sicht();
+    if (aus.box) f.push('ausgeschaltet, Knöpfe trotzdem sichtbar');
+    antwort = { external: { apple: true, google: true } };
+    const r = await d.page.evaluate(async () => {
+      const aufrufe = []; supa.auth.signInWithOAuth = async o => { aufrufe.push(o); return { error: null }; };
+      await anmeldenMit('google'); await anmeldenMit('apple'); await anmeldenMit('facebook');
+      // native App: ausgeblendet
+      const echt = window.Capacitor; window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: {} };
+      _anbieterGeprueft = null; await _anbieterZeigen();
+      const nativ = document.getElementById('auth-anbieter').style.display;
+      window.Capacitor = echt;
+      // Fehler-Rückkehr
+      history.replaceState({}, '', location.pathname + '#error=access_denied&error_description=User+cancelled+the+authorization');
+      const fehler = _anbieterFehler();
+      const meldung = document.getElementById('auth-msg').textContent;
+      // Herkunft bei neuem Google-Konto
+      const upd = []; supa.auth.updateUser = async x => { upd.push(x); return {}; };
+      localStorage.setItem('planory_herkunft', JSON.stringify({ quelle: 'instagram' }));
+      await _anbieterHerkunft({ app_metadata: { provider: 'google' }, user_metadata: {}, created_at: new Date().toISOString() });
+      await _anbieterHerkunft({ app_metadata: { provider: 'email' }, user_metadata: {}, created_at: new Date().toISOString() });
+      await _anbieterHerkunft({ app_metadata: { provider: 'apple' }, user_metadata: {}, created_at: '2020-01-01T00:00:00Z' });
+      return { aufrufe, nativ, fehler, meldung, upd };
+    });
+    if (r.aufrufe.length !== 2 || r.aufrufe[0].provider !== 'google' || r.aufrufe[1].provider !== 'apple') f.push('Aufrufe: ' + JSON.stringify(r.aufrufe));
+    if (!r.aufrufe[0]?.options?.redirectTo?.endsWith('/') || r.aufrufe[0]?.options?.queryParams?.prompt !== 'select_account') f.push('Google-Optionen: ' + JSON.stringify(r.aufrufe[0]));
+    if (r.nativ !== 'none') f.push('in der App sichtbar');
+    if (!r.fehler || !/abgebrochen/.test(r.meldung)) f.push('Fehler-Rückkehr: ' + r.fehler + ' / ' + r.meldung);
+    if (r.upd.length !== 1 || r.upd[0].data.herkunft.quelle !== 'instagram' || r.upd[0].data.herkunft.anmeldung !== 'google') f.push('Herkunft: ' + JSON.stringify(r.upd));
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
 await scenario('Android: Zurück-Taste (Foto → Rückfrage → Fenster → Menü → Startseite → Hintergrund), Push ohne Firebase aus, kein Stripe-Knopf', async () => {
   const d = await boot();
   try {
