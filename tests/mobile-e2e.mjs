@@ -2875,16 +2875,24 @@ await scenario('Fälligkeiten: ein ruhiges Erinnerungs-Kärtchen („heute fäll
     const bg = karte ? getComputedStyle(karte).backgroundColor : '';
     const orange = [...document.body.children].slice(vorher).filter(e => /rgb\(217, 119, 6\)/.test(getComputedStyle(e).backgroundColor)).length;
     const breit = karte ? karte.getBoundingClientRect().right <= innerWidth + 1 && karte.getBoundingClientRect().left >= -1 : false;
-    karte?.querySelector('.er-zeile')?.click();
+    karte?.querySelector('.fl-karte')?.click();
+    await new Promise(res => setTimeout(res, 400));
     const seite = document.querySelector('.page.active')?.id;
+    const fenster = [...document.querySelectorAll('.modal-overlay.open')].map(m => m.id).join(',');
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    // Startseiten-Karte: anklickbare Karten
+    showPage('dashboard'); renderDashReminders();
+    const dash = document.querySelectorAll('#dash-reminders .fl-karte').length;
     checkAllDeadlines();   // derselbe Tag: nicht nochmal
     await new Promise(res => setTimeout(res, 200));
     const nochmal = !!document.getElementById('erinnerung-karte');
     state.meilensteine = alt.ms; state.zahlungen = alt.z; state.kosten = alt.k; showPage('dashboard');
-    return { text, bg, orange, breit, seite, nochmal };
+    return { text, bg, orange, breit, seite, nochmal, fenster, dash };
   });
   const f = [];
-  if (!/Demnächst fällig/.test(r.text) || !/Meilenstein „Dach dicht“ seit 2 Tagen überfällig/.test(r.text) || !/„Rohbau fertig“ heute fällig/.test(r.text) || !/„Fenster“ in 2 Tagen fällig/.test(r.text)) f.push('Text: ' + r.text);
+  if (!/Demnächst fällig/.test(r.text) || !/Dach dicht ?Meilenstein · [\d.]+ 2 Tage überfällig/.test(r.text) || !/Rohbau fertig ?Meilenstein · [\d.]+ heute/.test(r.text) || !/Fenster ?Meilenstein · [\d.]+ in 2 Tagen/.test(r.text)) f.push('Text: ' + r.text);
+  if (!r.fenster) f.push('Antippen öffnet den Meilenstein nicht');
+  if (r.dash < 1) f.push('Startseite: keine anklickbaren Karten');
   if (/\dd\b/.test(r.text)) f.push('noch „0d“-Schreibweise');
   if (r.orange) f.push(`${r.orange} orange Warn-Meldung(en)`);
   if (/217, 119, 6|220, 38, 38/.test(r.bg)) f.push('Kärtchen wirkt wie Warnung: ' + r.bg);

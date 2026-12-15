@@ -1507,6 +1507,25 @@ try {
   .er-wann.ueber { color: var(--danger); }
   .er-mehr { font-size: 0.75rem; color: var(--text3); padding: 6px 4px 2px; }
   @media (max-width: 600px) { .erinnerung { right: 16px; left: 16px; width: auto; } }
+  /* Fälligkeiten als kleine Karten (Startseite + Erinnerungs-Kärtchen): Antippen öffnet den Eintrag */
+  .fl-liste { display: flex; flex-direction: column; gap: 8px; }
+  .fl-karte { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font-family: inherit; color: var(--text);
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer;
+    transition: border-color .15s, background .15s, transform .15s; }
+  .fl-karte:hover { border-color: var(--accent); background: var(--surface); }
+  .fl-karte:active { transform: scale(.99); }
+  .fl-ic { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+  .fl-ic.t-meilenstein { background: rgba(123,92,250,.14); } .fl-ic.t-zahlung { background: rgba(61,111,248,.13); }
+  .fl-ic.t-wartung { background: rgba(13,148,136,.14); } .fl-ic.t-skonto { background: rgba(255,159,28,.18); }
+  .fl-text { flex: 1; min-width: 0; }
+  .fl-name { font-weight: 700; font-size: 0.88rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fl-sub { font-size: 0.74rem; color: var(--text3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fl-wann { flex-shrink: 0; font-size: 0.7rem; font-weight: 800; padding: 4px 9px; border-radius: 99px; white-space: nowrap; background: var(--surface3); color: var(--text2); }
+  .fl-wann.bald { background: var(--warning-light); color: var(--warning); }
+  .fl-wann.heute { background: var(--accent-light); color: var(--accent-deep); }
+  .fl-wann.ueber { background: var(--danger-light); color: var(--danger); }
+  .fl-pf { flex-shrink: 0; color: var(--text3); font-size: 1.1rem; line-height: 1; }
+  .erinnerung .fl-liste { margin-top: 8px; }
   /* Probeabo-Fenster (ganzseitig) */
   .probeabo { display: none; position: fixed; inset: 0; z-index: 10045; background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch; padding: calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); }
@@ -9704,6 +9723,42 @@ try { if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) docu
   try { window.Capacitor?.Plugins?.App?.addListener?.('backButton', () => { _androidZurueck(); }); } catch (e) {}
 })();
 
+// Fälligkeiten: gemeinsame Karten-Darstellung + direkter Sprung zum Eintrag
+const _FL_TYP = {
+  meilenstein: { seite: 'planung',      edit: 'editMilestone', icon: '🏁', de: 'Meilenstein', en: 'Milestone' },
+  zahlung:     { seite: 'zahlungsplan', edit: 'editZahlung',   icon: '💶', de: 'Zahlung',     en: 'Payment' },
+  wartung:     { seite: 'wartung',      edit: 'editWartung',   icon: '🔧', de: 'Wartung',     en: 'Maintenance' },
+  skonto:      { seite: 'kosten',       edit: 'editKosten',    icon: '💰', de: 'Skonto',      en: 'Cash discount' },
+};
+function _flOeffnen(typ, id) {
+  const T = _FL_TYP[typ]; if (!T) return;
+  document.getElementById('erinnerung-karte')?.remove();
+  showPage(T.seite);
+  const f = window[T.edit];
+  if (typeof f === 'function' && id != null) setTimeout(() => { try { f(id); } catch (e) {} }, 220);
+}
+function _flWannText(d) {
+  const en = (_lang === 'en');
+  if (isNaN(d)) return '';
+  if (d < 0) return en ? (d === -1 ? '1 day overdue' : `${-d} days overdue`) : (d === -1 ? '1 Tag überfällig' : `${-d} Tage überfällig`);
+  if (d === 0) return en ? 'today' : 'heute';
+  if (d === 1) return en ? 'tomorrow' : 'morgen';
+  return en ? `in ${d} days` : `in ${d} Tagen`;
+}
+function _flKarten(items) {
+  const en = (_lang === 'en');
+  const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<div class="fl-liste">${items.map(i => {
+    const T = _FL_TYP[i.typ] || {}, d = i.diff;
+    const kl = d < 0 ? 'ueber' : d <= 1 ? 'heute' : d <= 7 ? 'bald' : '';
+    const sub = [en ? T.en : T.de, i.datum ? fmtDate(i.datum) : '', i.extra].filter(Boolean).join(' · ');
+    return `<button type="button" class="fl-karte" onclick="_flOeffnen('${i.typ}', ${JSON.stringify(i.id ?? null).replace(/"/g, '&quot;')})">
+      <span class="fl-ic t-${i.typ}" aria-hidden="true">${T.icon || '•'}</span>
+      <span class="fl-text"><span class="fl-name" style="display:block">${e(i.name)}</span><span class="fl-sub" style="display:block">${e(sub)}</span></span>
+      <span class="fl-wann ${kl}">${_flWannText(d)}</span><span class="fl-pf" aria-hidden="true">›</span></button>`;
+  }).join('')}</div>`;
+}
+
 // "Demnächst fällig" – nächste Wartung, Zahlung, Meilenstein auf dem Dashboard
 function renderDashReminders() {
   const el = document.getElementById('dash-reminders');
@@ -9712,28 +9767,19 @@ function renderDashReminders() {
   const items = [];
   const w = (state.wartungen || []).filter(x => !x.erledigt).map(x => ({ x, d: _wartungNextDate(x) }))
     .filter(o => o.d && !isNaN(o.d)).sort((a,b) => a.d - b.d)[0];
-  if (w) items.push({ icon:'🔧', label:_en?'Next maintenance':'Nächste Wartung', name:w.x.name || (_en?'Maintenance':'Wartung'), date:w.d.toISOString().slice(0,10) });
+  if (w) items.push({ typ:'wartung', id:w.x.id, name:w.x.name || (_en?'Maintenance':'Wartung'), datum:w.d.toISOString().slice(0,10) });
   const z = (state.zahlungen || []).filter(x => x.status !== 'Bezahlt' && x.faellig)
     .sort((a,b) => new Date(a.faellig) - new Date(b.faellig))[0];
-  if (z) items.push({ icon:'📅', label:_en?'Next payment':'Nächste Zahlung', name:(z.beschr||z.empfaenger||(_en?'Payment':'Zahlung')) + (z.betrag ? ' · '+fmt(z.betrag) : ''), date:z.faellig });
+  if (z) items.push({ typ:'zahlung', id:z.id, name:z.beschr||z.empfaenger||(_en?'Payment':'Zahlung'), extra: z.betrag ? fmt(z.betrag) : '', datum:z.faellig });
   const ms = (state.meilensteine || []).filter(m => !m.done && String(m.status || '').toLowerCase() !== 'erledigt' && m.datum)
     .sort((a,b) => new Date(a.datum) - new Date(b.datum))[0];
-  if (ms) items.push({ icon:'🏁', label:_en?'Next milestone':'Nächster Meilenstein', name:ms.name || ms.title || ms.titel || (_en?'Milestone':'Meilenstein'), date:ms.datum });
+  if (ms) items.push({ typ:'meilenstein', id:ms.id, name:ms.name || ms.title || ms.titel || (_en?'Milestone':'Meilenstein'), datum:ms.datum });
+  items.forEach(i => { i.diff = _daysUntilDateStr(i.datum); });
+  items.sort((a, b) => a.diff - b.diff);
   if (!items.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px">
+  el.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 14px 12px">
     <div style="font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px">🔔 ${_en?'Due soon':'Demnächst fällig'}</div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      ${items.map(i => {
-        const d = _daysUntilDateStr(i.date), over = d < 0;
-        const col = over ? 'var(--danger)' : d <= 7 ? 'var(--warning)' : 'var(--text3)';
-        const when = over ? (_en?`${Math.abs(d)} days overdue`:`${Math.abs(d)} Tage überfällig`) : d === 0 ? (_en?'today':'heute') : d === 1 ? (_en?'tomorrow':'morgen') : (_en?`in ${d} days`:`in ${d} Tagen`);
-        return `<div style="display:flex;align-items:center;gap:8px;font-size:0.85rem">
-          <span style="font-size:1.05rem">${i.icon}</span>
-          <span style="flex:1;min-width:0"><b>${i.label}:</b> ${i.name}</span>
-          <span style="flex-shrink:0;font-size:0.76rem;font-weight:700;color:${col};text-align:right">${fmtDate(i.date)}<br>${when}</span>
-        </div>`;
-      }).join('')}
-    </div>
+    ${_flKarten(items)}
   </div>`;
 }
 
@@ -10888,15 +10934,15 @@ function checkAllDeadlines() {
   const items = [];   // { art, name, extra, diff, seite }
   (state.zahlungen||[]).filter(z => z.status !== 'Bezahlt' && z.faellig).forEach(z => {
     const diff = _daysUntilDateStr(z.faellig);
-    if (diff <= 3) items.push({ art: en ? 'Payment' : 'Zahlung', name: z.beschr || (en ? 'Payment' : 'Zahlung'), extra: fmt(z.betrag), diff, seite: 'zahlungsplan' });
+    if (diff <= 3) items.push({ typ: 'zahlung', id: z.id, datum: z.faellig, art: en ? 'Payment' : 'Zahlung', name: z.beschr || (en ? 'Payment' : 'Zahlung'), extra: fmt(z.betrag), diff, seite: 'zahlungsplan' });
   });
   (state.meilensteine||[]).filter(m => !m.done && m.datum).forEach(m => {
     const diff = _daysUntilDateStr(m.datum);
-    if (diff <= 3) items.push({ art: en ? 'Milestone' : 'Meilenstein', name: m.name, extra: '', diff, seite: 'planung' });
+    if (diff <= 3) items.push({ typ: 'meilenstein', id: m.id, datum: m.datum, art: en ? 'Milestone' : 'Meilenstein', name: m.name, extra: '', diff, seite: 'planung' });
   });
   (state.kosten||[]).filter(k => k.skontoProz > 0 && k.skontoBis && k.status === 'Ausstehend').forEach(k => {
     const diff = _daysUntilDateStr(k.skontoBis);
-    if (diff >= 0 && diff <= 3) items.push({ art: en ? 'Cash discount' : 'Skonto', name: k.beschr || k.anbieter || '',
+    if (diff >= 0 && diff <= 3) items.push({ typ: 'skonto', id: k.id, datum: k.skontoBis, art: en ? 'Cash discount' : 'Skonto', name: k.beschr || k.anbieter || '',
       extra: (en ? 'save ' : '') + fmt(k.betrag * k.skontoProz / 100) + (en ? '' : ' sparen'), diff, seite: 'kosten' });
   });
   const ok = items.filter(i => !isNaN(i.diff)).sort((a, b) => a.diff - b.diff);
@@ -10931,9 +10977,7 @@ function _erinnerungZeigen(items) {
       <button type="button" class="er-zu" aria-label="${en ? 'Close' : 'Schließen'}" onclick="this.closest('.erinnerung').remove()">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    ${zeigen.map(i => `<button type="button" class="er-zeile" onclick="this.closest('.erinnerung').remove();showPage('${i.seite}')">
-      <span class="er-name">${esc(i.art)} „${esc(i.name)}“${i.extra ? ` <span class="er-extra">· ${esc(i.extra)}</span>` : ''}</span>
-      <span class="er-wann${i.diff < 0 ? ' ueber' : ''}">${_faelligText(i.diff)}</span></button>`).join('')}
+    ${_flKarten(zeigen)}
     ${rest > 0 ? `<div class="er-mehr">${en ? `+ ${rest} more on the home screen` : `+ ${rest} weitere auf der Startseite`}</div>` : ''}`;
   document.body.appendChild(k);
   setTimeout(() => k.classList.add('weg'), 12000);
