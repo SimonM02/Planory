@@ -103,7 +103,7 @@ ${beschreibung ? `<meta property="og:description" content="${esc(beschreibung)}"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/site/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=20261215">
+<link rel="stylesheet" href="/site/site.css?v=20261215b">
 ${brotkrumen(kurz, url)}${zusatz}</head>`;
 }
 const seite = (meta, aktiv, inhalt) => `${kopfbereich(meta)}
@@ -114,7 +114,7 @@ ${inhalt.trim()}
 </main>
 ${FUSS}
 <script src="/site/site.js" defer></script>
-<script src="/site/bewegung.js?v=20261215" defer></script>
+<script src="/site/bewegung.js?v=20261215b" defer></script>
 </body>
 </html>
 `;
@@ -153,7 +153,7 @@ ${text}
 </main>
 ${FUSS}
 <script src="/site/site.js" defer></script>
-<script src="/site/bewegung.js?v=20261215" defer></script>
+<script src="/site/bewegung.js?v=20261215b" defer></script>
 </body>
 </html>
 `);

@@ -80,7 +80,7 @@ try {
   const angemeldet = !!localStorage.getItem('sb-savrxykygruzyngttekl-auth-token');
   if (web && start && !app && !angemeldet && !q.get('start') && !q.get('demo') && !q.get('source') && !/access_token|type=|error=/.test(h)) {
     window.__lpFrueh = true;
-    const l = document.createElement('link'); l.id = 'pl-site-css'; l.rel = 'stylesheet'; l.href = '/site/site.css?v=20261215'; document.head.appendChild(l);
+    const l = document.createElement('link'); l.id = 'pl-site-css'; l.rel = 'stylesheet'; l.href = '/site/site.css?v=20261215b'; document.head.appendChild(l);
   }
 } catch (e) {}
 </script>
@@ -16945,7 +16945,7 @@ function _lpCss() {
   return new Promise(res => {
     if (document.getElementById('pl-site-css')) return res();
     const l = document.createElement('link');
-    l.id = 'pl-site-css'; l.rel = 'stylesheet'; l.href = '/site/site.css?v=20261215';
+    l.id = 'pl-site-css'; l.rel = 'stylesheet'; l.href = '/site/site.css?v=20261215b';
     l.onload = l.onerror = () => res();
     document.head.appendChild(l);
     setTimeout(res, 2500);
@@ -17002,7 +17002,7 @@ function _lpBewegung(lp) {
   if (window.plBewegung) { window.plBewegung(lp); return; }
   if (document.getElementById('pl-bewegung-js')) return;
   const s = document.createElement('script');
-  s.id = 'pl-bewegung-js'; s.src = '/site/bewegung.js?v=20261215'; s.defer = true;
+  s.id = 'pl-bewegung-js'; s.src = '/site/bewegung.js?v=20261215b'; s.defer = true;
   s.onload = () => { try { window.plBewegung && window.plBewegung(lp); } catch (e) {} };
   document.head.appendChild(s);
 }
