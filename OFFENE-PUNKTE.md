@@ -80,7 +80,8 @@ Kurze Merkliste, damit wir nichts vergessen. Stand: 03.11.2026.
    (Musik ist eingebaut und für Werbung erlaubt).
 
 **🟡 Wenn Zeit ist:**
-10b. **E-Mail mit planory.at (Simon: „erst später“, 17.11.2026):** z. B. support@planory.at.
+10b. **E-Mail mit planory.at – entschieden 16.12.2026: Zoho Mail Lite (ca. 1 €/Monat), Domain liegt bei helloly.** Anleitung: `SUPPORT-MAIL-ZOHO.md`. Danach Claude: Website/Impressum/AGB/Datenschutz/App-Store auf support@planory.at, Supabase-SMTP über noreply@planory.at.
+    (Alt:) z. B. support@planory.at.
     Empfehlung **Google Workspace Business Starter** (ca. 6,80 €/Monat im Jahrestarif bzw. 8,10 € monatlich, 1 Postfach;
     support@, info@, rechnung@ als kostenlose Zusatzadressen; Bedienung wie Gmail). Alternativen: Zoho Mail (gratis bis
     5 Nutzer bzw. ca. 1 $/Monat) oder Postfächer beim Domain-Anbieter, falls im Paket.
