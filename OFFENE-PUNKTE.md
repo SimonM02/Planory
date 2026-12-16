@@ -4,6 +4,7 @@ Kurze Merkliste, damit wir nichts vergessen. Stand: 03.11.2026.
 
 ## 👉 Jetzt zu tun (Simon) – Stand 03.11.2026
 **🔴 Diese Woche:**
+0. **Support-Mail support@planory.at einrichten (Simon, gemerkt 16.12.2026):** Zoho Mail Lite (ca. 1 €/Monat), Anleitung Schritt für Schritt in `SUPPORT-MAIL-ZOHO.md` (Domain liegt bei helloly). Danach Claude Bescheid geben → stellt Website, Impressum, AGB, Datenschutz, App-Store-Texte und Supabase-Mails um.
 1. ✅ **iOS v1.3 ist live** im App Store.
 2. **Stripe → Kundenportal → Abos kündigen:** „Am Ende des Abrechnungszeitraums“ (sonst endet der
    Gratismonat beim Kündigen sofort). Optional: Erinnerungs-Mail 7 Tage vor Testende.
