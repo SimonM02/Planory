@@ -10,7 +10,7 @@ Beste Zeit: abends 19–21 Uhr oder Sonntagvormittag.
 | Fr 19.12. | Budget-Foto (Handy mit Budget vor Rohbau) | dein Bild vom 15.12. |
 | Di 23.12. | Rechnungen-Post (Dachstuhl, Rechnung + Handy) | `higgsfield/bilder/rechnungen-post-4x5.jpg` (Story: `-9x16`) |
 | So 28.12. | Video „Planory erklärt“ – Überblick | `serie/planory-erklaert-intro-hell_close-up.mp4` |
-| Fr 02.01. | Motion-Graphics „Budget“ (neu, Test von Claude) | folgt |
+| Fr 02.01. | Motion-Graphics „Budget“ (neu, Test von Claude) | `motion/budget.mp4` |
 | Di 06.01. | Video „Planory erklärt: Rechnung scannen“ | `serie/planory-erklaert-rechnung-scannen-hell_close-up.mp4` |
 | Fr 09.01. | Video „Planory erklärt: Budget“ | `serie/planory-erklaert-budget-hell_close-up.mp4` |
 | Di 13.01. | Angebote vergleichen (Bild aus der App) | `app-vorschau/angebote-ki-firmen.jpg` |
