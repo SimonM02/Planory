@@ -2,7 +2,45 @@
 
 Kurze Merkliste, damit wir nichts vergessen. Stand: 03.11.2026.
 
-## 👉 Jetzt zu tun (Simon) – Stand 03.11.2026
+## 🧭 Fahrplan für Simon (Stand 17.12.2026) – von oben nach unten abarbeiten
+Grundsatz: zuerst, was **neue Kund:innen bringt** (gefunden werden, leicht anmelden), dann Vertrauen/Recht, dann Ausbau.
+Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweiligen Konten.
+
+**Block 1 – vor Weihnachten (ca. 1,5 Std.)**
+1. [ ] **iPhone-Update 1.4 hochladen** (falls noch nicht): `git pull` → `NAECHSTER-BUILD-v1.4.md` inkl. Schritt 3b.
+       Beim Einreichen neuen **Untertitel + Keywords** aus `APPSTORE-TEXT.md` mit eintragen.
+       Vorher Supabase → Authentication → URL Configuration → Redirect URLs `https://planory.at/**`.
+2. [ ] **Google Search Console** (15 Min.): Sitemap `sitemap.xml` neu einreichen + „URL prüfen → Indexierung beantragen“ für:
+       `https://planory.at/`, `/funktionen/`, `/preise/`, `/ratgeber/`, `/hausbau-kosten-2027/`, `/baukosten-excel-vorlage/`,
+       `/baukosten/`, `/hausbau-checkliste/`, `/angebote-vergleichen/`, `/bautagebuch/`.
+3. [ ] **Bing Webmaster Tools** (5 Min.): bing.com/webmasters → mit Google anmelden → „Aus Search Console importieren“.
+4. [ ] **Stripe** (5 Min.): Kundenportal → Abos kündigen „Am Ende des Abrechnungszeitraums“ + Erinnerung 7 Tage vor Ende des Testzeitraums.
+5. [ ] **Supabase** (5 Min.): Authentication → Policies → „Leaked Password Protection“ einschalten.
+
+**Block 2 – zwischen den Feiertagen (ca. 1,5 Std.)**
+6. [ ] **Support-Mail** support@planory.at mit Zoho (`SUPPORT-MAIL-ZOHO.md`, 30 Min.) → Claude Bescheid geben
+       (stellt Website/Impressum/AGB/App-Store um + Bestätigungs-Mails mit Absender „Planory“).
+7. [ ] **Anmelden mit Apple/Google** einrichten (`ANMELDUNG-APPLE-GOOGLE.md`, 45 Min.) → testen → Claude stellt live.
+8. [ ] **Instagram**: planory.at in die Bio, Konto auf „Business“, Posting-Plan `marketing/INSTAGRAM-PLAN.md` (2× pro Woche).
+       Instagram-Namen an Claude (kommt auf die Website).
+9. [ ] **App Store Connect → Vereinbarungen**: prüfen, ob du im „App Store Small Business Program“ bist (15 % statt 30 % Provision).
+
+**Block 3 – Jänner**
+10. [ ] **WKO-Termin** (ein Termin für alles): Gewerbe/Kleinunternehmer/USt., AGB, Datenschutz, Widerrufs-Button fürs Web-Abo,
+        Stripe-Knopftext, Ratgeber + Excel-Vorlage. Vorher Auftragsverarbeitungsverträge (Anthropic, Supabase, Vercel, Stripe,
+        RevenueCat, Apple, GitHub) herunterladen und ablegen.
+11. [ ] **OÖN**: `marketing/oen-2027/TEXTE.md` durchlesen, eigenes Foto (300 dpi). Abgabe online bis **23.02.**, Print bis **01.03., 12 Uhr**.
+12. [ ] **Erste kleine Werbung**: einen guten Instagram-Beitrag mit 5 €/Tag für 1 Woche bewerben (Österreich, 25–45, Interessen Hausbau/Eigenheim).
+
+**Später (Claude meldet sich):** Update 1.5 (Apple/Google-Anmeldung in der App, Profile „Wer bin ich?“) · Belege/Fotos privat speichern ·
+Android · neue Ratgeber-Seite alle 1–2 Monate · Apple-Schlüssel für die Anmeldung alle 6 Monate erneuern.
+
+**Claude erledigt ohne dich:** Cockpit im Blick (neue Konten/Abos), Serie „Planory erklärt“ (Folgen 3+), Motion-Graphics-Tests,
+Texte für Posts, OÖN-Feinschliff, Feedback von Kund:innen umsetzen.
+
+---
+
+## 👉 Ältere Detail-Notizen (Stand 03.11.2026 – Erledigtes ist mit ✅ markiert)
 **🔴 Diese Woche:**
 0. **Support-Mail support@planory.at einrichten (Simon, gemerkt 16.12.2026):** Zoho Mail Lite (ca. 1 €/Monat), Anleitung Schritt für Schritt in `SUPPORT-MAIL-ZOHO.md` (Domain liegt bei helloly). Danach Claude Bescheid geben → stellt Website, Impressum, AGB, Datenschutz, App-Store-Texte und Supabase-Mails um.
 1. ✅ **iOS v1.3 ist live** im App Store.
@@ -27,7 +65,7 @@ Kurze Merkliste, damit wir nichts vergessen. Stand: 03.11.2026.
    (bisher nur mit nachgestellten KI-Antworten getestet).
    Seit 16.11.2026 außerdem: Versionen frei wählen (z. B. V1 mit V3) und zwei Angebote verschiedener Firmen mit KI
    vergleichen („✨ Angebote vergleichen“).
-5c. **Apple-Abos in Supabase sehen (2 kurze Schritte, Simon)** – Technik ist seit 15.11.2026 fertig und live,
+5c. ✅ **Erledigt – Apple-Abos kommen in Supabase an** (RevenueCat-Webhook läuft, Verlängerungen sichtbar). (Alt:) **Apple-Abos in Supabase sehen (2 kurze Schritte, Simon)** – Technik ist seit 15.11.2026 fertig und live,
    wartet nur auf den Code (denselben Code an beiden Stellen; er steht im Chat vom 15.11., sonst einfach einen
    neuen, langen ausdenken – nie ins Repo schreiben):
    1. **Vercel** → Projekt → Settings → Environment Variables → Name `RC_WEBHOOK_AUTH`, Wert = der Code →

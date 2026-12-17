@@ -15,18 +15,20 @@ Planory
 
 **Untertitel** (max. 30):
 ```
-Bauprojekt & Budget im Griff
+Hausbau-Budget & Bautagebuch
 ```
+(Neu 17.12.2026 – vorher „Bauprojekt & Budget im Griff“. „Hausbau“ und „Bautagebuch“ werden oft gesucht; Wörter aus Name/Untertitel zählen schon für die Suche und stehen deshalb nicht nochmal in den Keywords.)
 
 **Werbetext / Promotional Text** (max. 170) – jederzeit ohne neuen Build änderbar:
 ```
-Budget, Rechnungen, Termine und Bautagebuch deines Hausbaus an einem Ort. Neu: Teilen → Planory, Filter, Suche und frisches Design in Hell & Dunkel.
+Budget, Rechnungen, Termine und Bautagebuch deines Hausbaus an einem Ort. Neu: Projekt exportieren, Teilen → Planory, Filter und Suche.
 ```
 
 **Keywords** (max. 100, mit Komma, KEINE Leerzeichen nach dem Komma):
 ```
-Bau,Bauprojekt,Budget,Baukosten,Bautagebuch,Hausbau,Sanierung,Baustelle,Handwerker,Rechnung,Wartung
+Baukosten,Bauprojekt,Rechnung,Häuslbauer,Bauherr,Sanierung,Neubau,Baustelle,Handwerker,Angebot,Umbau
 ```
+(Genau 100 Zeichen. Keine Wiederholung von Planory, Bauassistent, Hausbau, Budget, Bautagebuch – die stehen schon in Name/Untertitel.)
 
 **Beschreibung** (max. 4000):
 ```
@@ -89,17 +91,17 @@ Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/st
 
 **Subtitle** (max. 30):
 ```
-Manage your build & budget
+House build: budget & diary
 ```
 
 **Promotional Text** (max. 170):
 ```
-Budget, invoices, dates and site diary for your home build in one place. New: Share → Planory, filters, search and a fresh design in light & dark.
+Budget, invoices, dates and site diary for your home build in one place. New: export your project, Share → Planory, filters and search.
 ```
 
 **Keywords** (max. 100):
 ```
-construction,building,budget,home build,renovation,cost tracking,site diary,contractor,invoice,AI
+construction,renovation,home,cost,invoice,contractor,quote,planner,tracker,receipt,building,site
 ```
 
 **Description** (max. 4000):
@@ -161,7 +163,7 @@ Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ## Hinweise
 - **App-Name/Untertitel** werden unter „App-Informationen" gepflegt (gelten für alle Sprachen bzw. je Sprache).
 - **Beschreibung/Keywords/Werbetext** pro Sprach-Lokalisierung eintragen. Für Englisch ggf. zuerst die Lokalisierung „English" hinzufügen.
-- **Werbetext** und **Keywords** kannst du jederzeit ohne neuen Build/keine neue Prüfung ändern – gut zum Optimieren.
+- **Werbetext** kannst du jederzeit ohne neue Version ändern. **Untertitel und Keywords** nur zusammen mit einer neuen Version (z. B. beim Einreichen von 1.4 gleich mit eintragen).
 - Screenshots bleiben Pflicht pro Gerätegröße (iPhone; iPad kommt mit dem iPad-Build).
 
 
