@@ -3,16 +3,17 @@
 // node reel/render.cjs stills 1.5,5,14.9 stills   (Einzelbilder zum Prüfen)
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
-// Optionen: REEL_PAGE=reel2/reel2.html REEL_DUR=17 REEL_ALPHA=1 (durchsichtige PNGs fürs Überlagern)
+// Optionen: REEL_PAGE=reel2/reel2.html REEL_DUR=17 REEL_ALPHA=1 (durchsichtige PNGs fürs Überlagern) REEL_GL=1 (WebGL/3D)
 const PAGE = process.env.REEL_PAGE || 'reel/reel.html', DURATION = +(process.env.REEL_DUR || 16.5), ALPHA = process.env.REEL_ALPHA === '1';
 (async () => {
   const [, , mode, a, b, c] = process.argv;
-  const browser = await chromium.launch();
+  // REEL_GL=1: WebGL (3D) per Software-Rendering, z. B. für motion/budget3d.html
+  const browser = await chromium.launch(process.env.REEL_GL === '1' ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : {});
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGEERR', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
   await page.goto('http://127.0.0.1:' + (process.env.REEL_PORT || 8765) + '/' + PAGE);
-  await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
+  await page.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
   if (mode === 'stills') {
     const out = b; fs.mkdirSync(out, { recursive: true });
     for (const t of a.split(',').map(Number)) {
