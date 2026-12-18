@@ -10,7 +10,7 @@ Beste Zeit: abends 19–21 Uhr oder Sonntagvormittag.
 | Fr 19.12. | Budget-Foto (Handy mit Budget vor Rohbau) | dein Bild vom 15.12. |
 | Di 23.12. | Rechnungen-Post (Dachstuhl, Rechnung + Handy) | `higgsfield/bilder/rechnungen-post-4x5.jpg` (Story: `-9x16`) |
 | So 28.12. | Video „Planory erklärt“ – Überblick | `serie/planory-erklaert-intro-hell_close-up.mp4` |
-| Fr 02.01. | Motion-Graphics „Budget“ (neu, Test von Claude) | `motion/budget.mp4` |
+| Fr 02.01. | Planory erklärt: Budget (animiert, Serien-Stil) | `serie/planory-erklaert-budget-animiert-hell_close-up.mp4` (Titelbild: `serie/planory-erklaert-budget-hell-titelbild.jpg`) |
 | Di 06.01. | Video „Planory erklärt: Rechnung scannen“ | `serie/planory-erklaert-rechnung-scannen-hell_close-up.mp4` |
 | Fr 09.01. | Video „Planory erklärt: Budget“ | `serie/planory-erklaert-budget-hell_close-up.mp4` |
 | Di 13.01. | Angebote vergleichen (Bild aus der App) | `app-vorschau/angebote-ki-firmen.jpg` |
@@ -54,15 +54,16 @@ Budget, Rechnungen, Termine und Bautagebuch – alles an einem Ort, am Handy und
 #hausbau2027 #hausbau #häuslbauer #eigenheim #bauherrin #bauherren #neubau #österreich #deutschland #schweiz
 ```
 
-### Fr 02.01. – Motion-Graphics „Budget“
+### Fr 02.01. – Planory erklärt: Budget (animiert)
 ```
-Dein Budget. Immer im Blick. 📊
-
-Geplant, ausgegeben, noch verfügbar – Planory rechnet mit, während du baust.
-
+Wie viel Budget ist noch übrig? 💶
+Planory erklärt: Budget
+① Alles auf einen Blick – Gesamtbudget, ausgegeben, verfügbar
+② Geplant vs. ausgegeben – für jede Kategorie
+③ Immer dabei – auf dem iPhone und im Web
 👉 Jetzt testen: planory.at
-
-#hausbau #häuslbauer #baubudget #baukosten #eigenheim #bauherrin #bauherren #österreich #deutschland #schweiz
+Als Nächstes: Rechnung scannen 📸
+#hausbau #häuslbauer #baubudget #eigenheim #hausbauen #bauherrin #bauherren #neubau #österreich #deutschland #schweiz
 ```
 
 ### Di 06.01. – Rechnung scannen (Video)

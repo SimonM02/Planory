@@ -98,5 +98,24 @@ const FOLGEN = {
     ],
     end: { t0: 24.0, tagline: ['Rechnungen ', 'im Griff.'], next: 'Als Nächstes: Zeitplan', cta: 'Jetzt Planory testen' },
   },
+  // Budget als animierte Fassung (Dez. 2026): gleiche Serien-Hülle, Schritt 1+2 als Grafik (Ring, Balken),
+  // Zahlen = Demo-Projekt wie im Handy-Bild budget.png (580.000 / 172.685 / 407.315; Kategorien laut Demo-Daten).
+  21: {
+    nr: 21, titel: 'Budget', dur: 20.8, coverDur: 2.4, icon: 'donut',
+    cover: { big: '', title: 'BUDGET', icon: 'donut' },
+    hook: ['Wie viel Budget', 'ist noch übrig?'],
+    steps: [
+      { t0: 2.6, t1: 7.4, title: ['Alles auf', 'einen Blick.'], sub: 'Gesamtbudget · ausgegeben · verfügbar', anim: 'ring', shots: [], fx: [],
+        daten: { anteil: 172685 / 580000, zeilen: [['GESAMTBUDGET', 580000, '#16191f'], ['AUSGEGEBEN', 172685, '#c96f00'], ['NOCH VERFÜGBAR', 407315, '#15803d']] } },
+      { t0: 7.4, t1: 12.2, title: ['Geplant vs.', 'ausgegeben.'], sub: 'Für jede Kategorie einzeln', anim: 'balken', shots: [], fx: [],
+        daten: { kats: [['Rohbau', 93685, 200000], ['Dach', 44000, 75000], ['Sanitär', 20000, 60000], ['Elektro', 15000, 50000]] } },
+      { t0: 12.2, t1: 17.2, title: ['Immer', 'dabei.'], sub: 'Auf dem iPhone und im Web',
+        shots: [{ t: 12.2, page: 'budget', scroll: [0, 250], st: [13.0, 16.8] }],
+        fx: [{ k: 'hl', t: 13.4, t1: 15.0, r: 'budget.ring' },
+             { k: 'lens', t: 14.3, t1: 17.0, r: 'budget.zahlen', y: 1170 }] },
+    ],
+    end: { t0: 17.2, tagline: ['Budget ', 'im Griff.'], next: 'Als Nächstes: Rechnung scannen', cta: 'Jetzt Planory testen',
+      u: 'Im App Store und im Web verfügbar', u2: 'planory.at' },
+  },
 };
 window.FOLGEN = FOLGEN;
