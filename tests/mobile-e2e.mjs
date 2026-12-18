@@ -3832,7 +3832,7 @@ async function zpLauf(antwort, dateiJs, vorbereitung = '') {
       await _zpEinlesen(f);
       const sicht = id => getComputedStyle(document.getElementById(id)).display !== 'none';
       return { vorschau: sicht('zp-vorschau'), fehler: sicht('zp-fehler'), fehlerText: document.getElementById('zp-fehler').innerText,
-        hinweise: [...document.querySelectorAll('#zp-vorschau .zp-hinweise li')].map(li => li.innerText), abs: document.querySelectorAll('#zp-vorschau .zp-abs').length,
+        hinweise: [...document.querySelectorAll('#zp-vorschau .zp-hinweise li')].map(li => li.innerText), abs: document.querySelectorAll('#zp-vorschau .zp-a').length,
         knopf: document.getElementById('zp-uebernehmen').textContent, beginn: !!document.getElementById('zp-beginn') };
     }, { dateiJs, vorbereitung });
     return { ...r, anfrage, aufrufe };
@@ -3893,7 +3893,7 @@ await scenario('Bauzeitplan einlesen: Plan nur mit Wochen ab Baubeginn → Baube
     if (!r.beginn) p.push('kein Feld „Baubeginn“');
     const s = await page.evaluate(async () => {
       _zpBeginn('2027-04-05'); _zpOpt('erinnern', false);
-      const vorschauDatum = document.querySelector('#zp-vorschau .zp-abs .zp-dat')?.value;
+      const vorschauDatum = document.querySelector('#zp-vorschau .zp-a .zp-dtxt')?.dataset.iso;
       await _zpUebernehmen();
       const g = n => state.gantt.find(x => x.name === n);
       return { vorschauDatum, erd: g('Erdarbeiten'), holz: g('Holzbau'), dach: g('Dach'), dachPunkt: state.meilensteine.filter(m => m.name === 'Dach').length, fenster: state.meilensteine.find(m => m.name === 'Fenster') };
@@ -3991,6 +3991,52 @@ await scenario('Bauzeitplan einlesen: Excel (Datum DD.MM.YYYY → JJJJ-MM-TT) un
   return p.join(' · ');
 });
 
+await scenario('Bauzeitplan einlesen: Vorschau übersichtlich – Zeitleiste mit Balken je Abschnitt, Abschnitte zugeklappt, Datum antippen zum Ändern', async () => {
+  const text = ['INFO|Bauzeitplan|Muster Bau|', 'A|Erdarbeiten|2027-03-01|2027-03-12|0', 'P|Erdarbeiten|Aushub|2027-03-01|2027-03-05|||0',
+    'A|Rohbau|2027-03-15|2027-05-28|1', 'P|Rohbau|Keller|2027-03-15|2027-04-02|||0', 'P|Rohbau|EG|2027-04-05|2027-04-30|||1', 'A|Dach|2027-06-01|2027-06-30|0'].join('\n');
+  const p = [];
+  try {
+    const r = await zpLauf({ text }, ZP_PDF, ZP_SICHERN + 'state.gantt = []; state.meilensteine = [];');
+    if (!r.vorschau) return 'keine Vorschau';
+    const s = await page.evaluate(async () => {
+      const v = document.getElementById('zp-vorschau');
+      const balken = [...v.querySelectorAll('.zp-zl-b')].map(b => ({ l: parseFloat(b.style.left), w: parseFloat(b.style.width), u: b.classList.contains('zp-zl-u') }));
+      const namen = [...v.querySelectorAll('.zp-zl-z:not(.zp-zl-achse) .zp-zl-n')].map(n => n.textContent);
+      const ticks = [...v.querySelectorAll('.zp-zl-t')].map(t => t.textContent);
+      const summe = v.querySelector('.zp-summe')?.innerText || '';
+      const zuAnfang = v.querySelectorAll('.zp-p').length;
+      v.querySelectorAll('.zp-zl-b')[1].click();
+      const nachKlick = v.querySelectorAll('.zp-a[data-ai="1"] .zp-p').length;
+      // Datum des Termins „Keller“ antippen und aendern
+      const knopf = v.querySelector('.zp-a[data-ai="1"] .zp-p .zp-dtxt');
+      const vorher = knopf?.textContent;
+      knopf.click();
+      const feld = v.querySelector('.zp-a[data-ai="1"] .zp-p input[type=date]');
+      const feldDa = !!feld;
+      if (feld) { feld.value = '2027-03-22'; feld.dispatchEvent(new Event('change')); }
+      const nachher = v.querySelector('.zp-a[data-ai="1"] .zp-p .zp-dtxt')?.textContent;
+      const opt = v.querySelector('details.zp-optionen');
+      const optZu = opt && !opt.open, optText = opt?.querySelector('summary')?.innerText || '';
+      await _zpUebernehmen();
+      return { balken, namen, ticks, summe, zuAnfang, nachKlick, vorher, feldDa, nachher, optZu, optText, keller: state.meilensteine.find(m => m.name === 'Keller')?.datum };
+    });
+    if (s.balken.length !== 3 || s.namen.join(',') !== 'Erdarbeiten,Rohbau,Dach') p.push('Zeitleiste: ' + JSON.stringify(s.namen));
+    else {
+      const [e, r2, d] = s.balken;
+      if (!(e.l === 0 && r2.l > e.l + e.w - 1 && d.l > r2.l + r2.w - 1 && d.l + d.w <= 100.01)) p.push('Balken falsch gelegen: ' + JSON.stringify(s.balken));
+      if (!r2.u || e.u) p.push('unsicherer Abschnitt nicht gestreift');
+    }
+    if (!s.ticks.some(t => /^Mär/.test(t)) || !s.ticks.some(t => /^Jun/.test(t))) p.push('Monate fehlen: ' + s.ticks.join(','));
+    if (!/3 Abschnitte · 3 Termine · 01\.03\.2027 – 30\.06\.2027/.test(s.summe)) p.push('Zusammenfassung: ' + s.summe);
+    if (s.zuAnfang !== 0) p.push('Abschnitte nicht zugeklappt');
+    if (s.nachKlick !== 2) p.push('Balken antippen klappt den Abschnitt nicht auf');
+    if (s.vorher !== '15.03.' || !s.feldDa || s.nachher !== '22.03.') p.push(`Datum ändern: ${s.vorher} → Feld ${s.feldDa} → ${s.nachher}`);
+    if (s.keller !== '2027-03-22') p.push('geändertes Datum nicht übernommen: ' + s.keller);
+    if (!s.optZu || !/Optionen/.test(s.optText)) p.push('Optionen nicht eingeklappt');
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
 await scenario('Bauzeitplan einlesen: Knopf „📄 Einlesen“ im Zeitplan und Vorschau passen aufs Handy (kein Seitwärts-Scrollen)', async () => {
   const text = 'A|Baustelleneinrichtung und Erdarbeiten mit langem Namen|2027-03-08|2027-03-19|0\nP|Baustelleneinrichtung und Erdarbeiten mit langem Namen|Fundamenterder und Streifenfundamente samt Bewehrung|2027-03-16|2027-03-19|Baumeister Muster Bau GmbH & Co KG|B|1';
   try {
@@ -4001,8 +4047,10 @@ await scenario('Bauzeitplan einlesen: Knopf „📄 Einlesen“ im Zeitplan und 
       const k = document.getElementById('btn-zp-import');
       if (!k) p.push('kein Knopf „Einlesen“ im Zeitplan');
       [...document.querySelectorAll('#plan-header-btns button')].forEach(b => { const r = b.getBoundingClientRect(); if (r.right > w + 1 || r.left < -1) p.push('Knopf ragt raus: ' + b.textContent.trim()); });
+      _zpToggle(0);
       const m = document.querySelector('#modal-zp-import .modal').getBoundingClientRect();
-      document.querySelectorAll('#zp-vorschau .zp-zeile, #zp-vorschau .zp-abskopf, #zp-vorschau .zp-dat').forEach(el => { const r = el.getBoundingClientRect(); if (r.right > m.right + 1) p.push('ragt aus dem Fenster: ' + el.className); });
+      if (!document.querySelector('#zp-vorschau .zp-p')) p.push('Aufklappen zeigt keine Termine');
+      document.querySelectorAll('#zp-vorschau .zp-a-kopf, #zp-vorschau .zp-p, #zp-vorschau .zp-zl-z, #zp-vorschau .zp-a-zeit').forEach(el => { const r = el.getBoundingClientRect(); if (r.right > m.right + 1) p.push('ragt aus dem Fenster: ' + el.className); });
       const v = document.getElementById('zp-vorschau'); if (v.scrollWidth > v.clientWidth + 1) p.push('Vorschau scrollt seitwärts');
       if (document.documentElement.scrollWidth > w + 1) p.push('Seite scrollt seitwärts');
       return [...new Set(p)].join(' · ');

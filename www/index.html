@@ -489,21 +489,11 @@ try {
   .zp-hinweise li + li { margin-top:4px; }
   .zp-beginn { margin:0 0 12px; padding:10px 12px; border:1.5px solid var(--accent); border-radius:10px; font-size:0.82rem; color:var(--text); line-height:1.45; }
   .zp-beginn label { display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:700; }
-  .zp-liste { display:flex; flex-direction:column; gap:10px; }
-  .zp-abs { border:1.5px solid var(--border); border-radius:12px; padding:8px; background:var(--surface); }
-  .zp-abskopf { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:4px 4px 6px; border-radius:8px; border:1.5px solid transparent; }
-  .zp-absname { font-weight:800 !important; flex:1 1 160px; }
-  .zp-ohne { color:var(--text3); padding:4px 0; }
+  .zp-ohne { color:var(--text3); font-weight:700; font-size:0.86rem; flex:1 1 auto; }
   .zp-tag { font-size:0.68rem; font-weight:700; color:var(--text3); background:var(--surface3); border-radius:6px; padding:2px 6px; }
-  .zp-span { display:flex; align-items:center; gap:6px; flex:1 1 100%; min-width:0; padding-left:26px; color:var(--text3); }
-  .zp-span .zp-dat { flex:1 1 0; min-width:0; max-width:150px; }
-  @media (max-width:420px) { .zp-span { padding-left:0; } .zp-zeile { grid-template-columns:auto minmax(0,1fr); } .zp-zeile .zp-dat { grid-column:2; justify-self:start; max-width:150px; } }
-  .zp-punkte { display:flex; flex-direction:column; gap:6px; margin-top:4px; }
-  .zp-zeile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 8px; align-items:center; padding:6px 8px; border-radius:9px; background:var(--surface2); border:1.5px solid var(--border); }
-  .zp-meta { grid-column:2 / -1; font-size:0.72rem; color:var(--text3); overflow-wrap:anywhere; }
+  .zp-meta { font-size:0.72rem; color:var(--text3); overflow-wrap:anywhere; }
   .zp-name { min-width:0; width:100%; background:none; border:none; font-size:0.86rem; font-weight:600; color:var(--text); font-family:inherit; outline:none; padding:4px 0; }
   .zp-dat { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:4px 6px; font-size:0.78rem; color:var(--text); font-family:inherit; max-width:140px; }
-  .zp-gelb { border-color:#f59e0b !important; background:var(--warning-light); }
   .zp-aus { opacity:0.45; }
   .zp-optionen { display:flex; flex-direction:column; gap:8px; margin-top:14px; padding:12px; background:var(--surface2); border-radius:10px; font-size:0.84rem; color:var(--text); }
   .zp-optionen label { display:flex; align-items:center; gap:8px; cursor:pointer; }
@@ -512,6 +502,49 @@ try {
   .zp-fehlerbox div { color:var(--text); margin-top:6px; }
   .zp-tipps { margin:12px 0 0; padding-left:20px; font-size:0.82rem; color:var(--text2); line-height:1.5; }
   .zp-fehlerknoepfe { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .zp-summe { font-size:0.84rem; color:var(--text2); margin:-4px 0 12px; }
+  .zp-summe b { color:var(--text); }
+  .zp-zl { margin:0 0 14px; padding:10px 12px 6px; background:var(--surface2); border-radius:12px; }
+  .zp-zl-z { display:grid; grid-template-columns:minmax(70px,32%) minmax(0,1fr); align-items:center; gap:10px; height:22px; }
+  .zp-zl-n { font-size:0.74rem; font-weight:600; color:var(--text2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .zp-zl-spur { position:relative; height:100%; border-left:1px solid var(--border); }
+  .zp-zl-b { position:absolute; top:5px; height:12px; border-radius:6px; background:var(--accent); border:none; padding:0; cursor:pointer; min-width:6px; }
+  .zp-zl-b.zp-zl-u { background:repeating-linear-gradient(135deg, var(--accent) 0 5px, #f59e0b 5px 10px); }
+  .zp-zl-z.zp-aus .zp-zl-b { background:var(--border); }
+  .zp-zl-achse { height:20px; }
+  .zp-zl-achse .zp-zl-spur { border-left-color:transparent; }
+  .zp-zl-t { position:absolute; top:3px; font-size:0.66rem; color:var(--text3); white-space:nowrap; padding-left:3px; border-left:1px solid var(--border); line-height:1.1; }
+  .zp-zl-heute { position:absolute; top:-200px; bottom:4px; width:0; border-left:1.5px dashed var(--accent); opacity:.7; pointer-events:none; }
+  .zp-zl { overflow:hidden; }
+  .zp-liste { display:flex; flex-direction:column; border-top:1px solid var(--border); }
+  .zp-a { border-bottom:1px solid var(--border); }
+  .zp-a.zp-blink { background:var(--accent-light, rgba(255,159,28,.12)); transition:background .6s; }
+  .zp-a-kopf { display:flex; align-items:center; gap:8px; padding:8px 2px; min-height:40px; }
+  .zp-a-platz { width:16px; flex:0 0 16px; }
+  .zp-a-name { font-weight:750 !important; flex:1 1 auto; min-width:0; }
+  .zp-a-zeit { display:flex; align-items:center; gap:2px; flex:0 0 auto; font-size:0.78rem; color:var(--text2); }
+  .zp-bis { color:var(--text3); }
+  .zp-auf { flex:0 0 auto; display:flex; align-items:center; gap:3px; min-width:42px; justify-content:flex-end; background:none; border:none; color:var(--text3); font-size:0.78rem; font-weight:700; cursor:pointer; padding:6px 2px; font-family:inherit; }
+  .zp-auf:disabled { cursor:default; opacity:.6; }
+  .zp-pfeil { color:var(--accent); font-size:0.9rem; width:10px; }
+  .zp-p-liste { padding:0 0 8px 24px; }
+  .zp-p { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 8px; align-items:center; padding:4px 2px; border-top:1px dashed var(--border); }
+  .zp-p .zp-meta { grid-column:2 / -1; margin-top:-2px; }
+  .zp-pdat { display:flex; align-items:center; gap:3px; font-size:0.78rem; }
+  .zp-name { text-overflow:ellipsis; border-bottom:1.5px solid transparent !important; border-radius:0; }
+  #zp-vorschau input.zp-name, body.dark-mode #zp-vorschau input.zp-name { background:transparent !important; border:none !important; border-bottom:1.5px solid transparent !important; border-radius:0 !important; box-shadow:none !important; padding:4px 0 !important; }
+  #zp-vorschau input.zp-name:focus, body.dark-mode #zp-vorschau input.zp-name:focus { border-bottom-color:var(--accent) !important; background:transparent !important; box-shadow:none !important; }
+  .zp-dtxt { background:none; border:none; padding:4px 3px; font-family:inherit; font-size:0.78rem; font-weight:600; color:var(--text2); cursor:pointer; border-radius:6px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .zp-dtxt:hover { background:var(--surface2); color:var(--text); }
+  .zp-dtxt.zp-leer { color:var(--warning); font-style:italic; }
+  .zp-u { color:#f59e0b; font-size:0.7rem; margin-right:1px; }
+  .zp-ersetzen { color:var(--danger); }
+  .zp-optionen summary { cursor:pointer; font-weight:700; color:var(--text2); list-style:none; }
+  .zp-optionen summary::-webkit-details-marker { display:none; }
+  .zp-optionen summary::after { content:' ▸'; color:var(--accent); }
+  .zp-optionen[open] summary::after { content:' ▾'; }
+  .zp-opt-in { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  @media (max-width:420px) { .zp-zl-z { grid-template-columns:minmax(60px,30%) minmax(0,1fr); gap:8px; } .zp-a-kopf { gap:6px; } .zp-p-liste { padding-left:18px; } }
   @media (max-width:600px) {
     .pl-sechead { padding:11px 12px 10px; }
     /* Handy: Kreis + Name oben, Datum/Glocke/Aktionen eingerueckt darunter */
@@ -2546,11 +2579,11 @@ try {
   /* ── Stil 2 „Weich & modern“ (eigenes Planory-Aussehen: gefüllte Felder, runde Formen, Pillen-Knöpfe) ── */
   :root { --feld-bg:#eef1f5; --feld-bg-fokus:#ffffff; --r-feld:12px; }
   body.dark-mode { --feld-bg:#222a3d; --feld-bg-fokus:#1a2030; }
-  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay,#mobile-topbar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),select:not(.pl-move),textarea):not(.pl-iname):not(.pl-secname):not(.pl-idate):not(.tk-katname):not(#tk-kat-name):not([style*="background:transparent"]):not(.tk-add input):not(.pl-addrow input) {
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay,#mobile-topbar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),select:not(.pl-move),textarea):not(.pl-iname):not(.pl-secname):not(.pl-idate):not(.zp-name):not(.tk-katname):not(#tk-kat-name):not([style*="background:transparent"]):not(.tk-add input):not(.pl-addrow input) {
     background-color: var(--feld-bg) !important; border: 1.5px solid transparent !important; border-radius: var(--r-feld) !important;
     box-shadow: none !important; transition: background-color .15s, box-shadow .15s, border-color .15s;
   }
-  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay,#mobile-topbar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select:not(.pl-move),textarea):not(.pl-iname):not(.pl-secname):not(.pl-idate):not(.tk-katname):not(#tk-kat-name):not([style*="background:transparent"]):not(.tk-add input):not(.pl-addrow input):focus {
+  :is(.main,.modal-overlay,.sidebar,#onboarding-overlay,#mobile-topbar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select:not(.pl-move),textarea):not(.pl-iname):not(.pl-secname):not(.pl-idate):not(.zp-name):not(.tk-katname):not(#tk-kat-name):not([style*="background:transparent"]):not(.tk-add input):not(.pl-addrow input):focus {
     background-color: var(--feld-bg-fokus) !important; border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(255,159,28,.18), 0 6px 16px rgba(255,159,28,.12) !important;
   }
   .form-row input:not([type=checkbox]):not([type=radio]), .form-row select { min-height: 44px; }
@@ -7934,7 +7967,7 @@ else _initI18n();
 // Am Computer (Maus/Trackpad) gleich ins erste Eingabefeld eines Fensters – sofort lostippen. Am Handy nicht,
 // sonst springt bei jedem Fenster die Tastatur auf. Hat schon etwas im Fenster den Fokus (z. B. _focusField), bleibt er.
 function _erstesFeldFokus(m) {
-  if (!m || m.id === 'modal-app-confirm') return;
+  if (!m || m.id === 'modal-app-confirm' || m.id === 'modal-zp-import') return;
   try { if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return; } catch (e) { return; }
   setTimeout(() => {
     if (!m.classList.contains('open') || m.classList.contains('closing')) return;
@@ -12256,6 +12289,61 @@ function _zpZaehler() {
   b.disabled = !(a + p);
   b.textContent = _zpT(`✅ ${a} ${a === 1 ? 'Abschnitt' : 'Abschnitte'} + ${p} ${p === 1 ? 'Termin' : 'Termine'} übernehmen`, `✅ Import ${a} ${a === 1 ? 'section' : 'sections'} + ${p} ${p === 1 ? 'date' : 'dates'}`);
 }
+// Kurzes Datum fuer die Vorschau: "28.03." (mit Jahr: "28.03.2027")
+function _zpKurz(iso, mitJahr) { if (!_plDatumOk(iso)) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${mitJahr ? y : ''}`; }
+const _zpTag = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
+function _zpToggle(ai) { const a = ai < 0 ? (_zp && _zp.ohneGr) : _zp?.abschnitte[ai]; if (!a) return; a.offen = !a.offen; _zpVorschau(); }
+function _zpZeigen(ai) {
+  const a = _zp?.abschnitte[ai]; if (!a) return;
+  a.offen = true; _zpVorschau();
+  const el = document.querySelector(`#zp-vorschau .zp-a[data-ai="${ai}"]`);
+  if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } el.classList.add('zp-blink'); setTimeout(() => el.classList.remove('zp-blink'), 1200); }
+}
+// Datum antippen -> nur fuer diese Zeile ein Datumsfeld zeigen; danach wieder Text
+function _zpBearbeiten(btn, ai, pi, feld) {
+  if (!_zp || !btn) return;
+  const inp = document.createElement('input');
+  inp.type = 'date'; inp.className = 'zp-dat'; inp.value = btn.dataset.iso || '';
+  inp.onchange = () => _zpSet(ai, pi, feld, inp.value);
+  inp.onblur = () => setTimeout(() => { if (document.body.contains(inp)) _zpVorschau(); }, 150);
+  btn.replaceWith(inp);
+  try { inp.focus(); } catch (e) {}
+  try { inp.showPicker && inp.showPicker(); } catch (e) {}
+}
+// Zeitleiste: ein Balken je Abschnitt ueber die ganze Bauzeit
+function _zpZeitleiste(z, res) {
+  const zeilen = z.abschnitte.map((a, ai) => {
+    let von = res(a.von), bis = res(a.bis);
+    if (!von) von = bis; if (!bis) bis = von;
+    return { a, ai, von, bis };
+  }).filter(x => x.von);
+  if (!zeilen.length) return '';
+  const alle = zeilen.flatMap(x => [x.von, x.bis]).concat([...z.abschnitte.flatMap(a => a.punkte), ...z.ohne].flatMap(p => [res(p.datum), res(p.ende)]).filter(Boolean)).sort();
+  const t0 = _zpTag(alle[0]), t1 = _zpTag(alle[alle.length - 1]), span = Math.max(1, t1 - t0 + 1);
+  const pos = iso => Math.max(0, Math.min(100, (_zpTag(iso) - t0) / span * 100));
+  const MON = _lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const y0 = +alle[0].slice(0, 4), m0 = +alle[0].slice(5, 7) - 1, y1 = +alle[alle.length - 1].slice(0, 4), m1 = +alle[alle.length - 1].slice(5, 7) - 1;
+  const monate = (y1 - y0) * 12 + (m1 - m0) + 1;
+  const schritt = monate > 36 ? 12 : monate > 13 ? 3 : monate > 7 ? 2 : 1;
+  const ticks = [];
+  for (let i = 0; i < monate + 1; i++) {
+    const m = m0 + i, y = y0 + Math.floor(m / 12), mm = ((m % 12) + 12) % 12;
+    if (schritt === 12 ? mm !== 0 : (schritt > 1 && mm % schritt !== 0 && i !== 0)) continue;
+    const iso = _zpIso(y, mm + 1, 1), p = (_zpTag(iso) - t0) / span * 100;
+    if (p < -0.5 || p > 98) continue;
+    ticks.push({ p: Math.max(0, p), t: schritt === 12 ? String(y) : MON[mm] + (mm === 0 || !ticks.length ? ' ' + String(y).slice(2) : '') });
+  }
+  const heute = today(), hp = heute >= alle[0] && heute <= alle[alle.length - 1] ? pos(heute) : null;
+  const ea = s => esc(String(s == null ? '' : s));
+  return `<div class="zp-zl" aria-hidden="true">
+    ${zeilen.map(({ a, ai, von, bis }) => {
+      const l = pos(von), w = Math.max(1.8, Math.min(100 - l, (_zpTag(bis) - _zpTag(von) + 1) / span * 100));
+      return `<div class="zp-zl-z ${a.an ? '' : 'zp-aus'}"><span class="zp-zl-n" title="${ea(a.name)}">${ea(a.name)}</span>
+        <span class="zp-zl-spur"><button type="button" tabindex="-1" class="zp-zl-b ${a.unsicher ? 'zp-zl-u' : ''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" title="${ea(a.name + ' · ' + _zpKurz(von, true) + ' – ' + _zpKurz(bis, true))}" onclick="_zpZeigen(${ai})"></button></span></div>`;
+    }).join('')}
+    <div class="zp-zl-z zp-zl-achse"><span class="zp-zl-n"></span><span class="zp-zl-spur">${ticks.map(t => `<span class="zp-zl-t" style="left:${t.p.toFixed(2)}%">${t.t}</span>`).join('')}${hp != null ? `<span class="zp-zl-heute" style="left:${hp.toFixed(2)}%" title="${_zpT('heute', 'today')}"></span>` : ''}</span></div>
+  </div>`;
+}
 function _zpVorschau() {
   const z = _zp, box = document.getElementById('zp-vorschau'); if (!z || !box) return;
   const res = d => _zpLoesen(d, z.beginn);
@@ -12265,51 +12353,67 @@ function _zpVorschau() {
   const alle = [...z.abschnitte.flatMap(a => a.punkte), ...z.ohne];
   const unsicher = z.abschnitte.filter(a => a.unsicher).length + alle.filter(p => p.unsicher).length;
   const ohneDatum = alle.filter(p => !res(p.datum)).length;
+  const daten = z.abschnitte.flatMap(a => [res(a.von), res(a.bis)]).concat(alle.flatMap(p => [res(p.datum), res(p.ende)])).filter(Boolean).sort();
+  const mitJahr = daten.length && daten[0].slice(0, 4) !== daten[daten.length - 1].slice(0, 4);
   const h = [...z.hinweise];
   if (z.abgeschnitten || z.zuViele) h.push(_zpT(`Der Plan ist sehr lang – erkannt wurden die ersten ${z.anzahl} Einträge. Bitte prüfen; den Rest kannst du danach (z. B. mit den weiteren Seiten) einlesen – doppelte Termine werden übersprungen.`, `The schedule is very long – the first ${z.anzahl} entries were recognised. Please check; import the rest afterwards (e.g. the remaining pages) – duplicate dates are skipped.`));
-  if (unsicher) h.push(_zpT(`${unsicher} ${unsicher === 1 ? 'Datum ist' : 'Daten sind'} unsicher (z. B. aus einem Balken abgelesen oder Jahr fehlte) – gelb markiert, bitte prüfen.`, `${unsicher} ${unsicher === 1 ? 'date is' : 'dates are'} uncertain (e.g. read from a bar or year missing) – marked yellow, please check.`));
+  if (unsicher) h.push(_zpT(`● = Datum unsicher (${unsicher}×, z. B. aus einem Balken abgelesen) – bitte prüfen.`, `● = uncertain date (${unsicher}×, e.g. read from a bar) – please check.`));
   if (ohneDatum) h.push(_zpT(`${ohneDatum} ${ohneDatum === 1 ? 'Termin hat' : 'Termine haben'} kein Datum – ${ohneDatum === 1 ? 'er wird' : 'sie werden'} ohne Datum übernommen.`, `${ohneDatum} ${ohneDatum === 1 ? 'entry has' : 'entries have'} no date – imported without a date.`));
   if (z.ohne.length) h.push(_zpT(`${z.ohne.length} ${z.ohne.length === 1 ? 'Termin gehört' : 'Termine gehören'} zu keinem Abschnitt – Planory ordnet sie nach Datum zu, sonst stehen sie unter „Ohne Abschnitt“.`, `${z.ohne.length} ${z.ohne.length === 1 ? 'entry belongs' : 'entries belong'} to no section – Planory assigns them by date, otherwise they go to "No section".`));
   const gleich = !ersetzen ? z.abschnitte.filter(a => a.an && alteNamen.has(a.key)).map(a => '„' + a.name + '“') : [];
   if (gleich.length) h.push(_zpT(`${gleich.join(', ')} gibt es schon – die Termine werden dort ergänzt, schon vorhandene übersprungen.`, `${gleich.join(', ')} already exist${gleich.length === 1 ? 's' : ''} – dates are added there, existing ones are skipped.`));
   const ea = s => esc(s == null ? '' : String(s));
-  const datumFeld = (wert, on) => `<input type="date" class="zp-dat" value="${ea(res(wert))}" onchange="${on}">`;
-  const meta = p => [p.ende ? _zpT('bis ', 'until ') + fmtDate(res(p.ende)) : '', p.firma, p.status === 'erledigt' ? _zpT('✓ erledigt', '✓ done') : p.status === 'arbeit' ? _zpT('in Arbeit', 'in progress') : ''].filter(x => x && x !== '–').map(ea).join(' · ');
-  const zeile = (p, ai, pi, aus) => `<div class="zp-zeile ${p.unsicher || !res(p.datum) ? 'zp-gelb' : ''} ${aus || !p.an ? 'zp-aus' : ''}">
+  // Datum als Text; Antippen oeffnet das Datumsfeld nur fuer diese Zeile
+  const dat = (wert, ai, pi, feld) => { const iso = res(wert); return `<button type="button" class="zp-dtxt ${iso ? '' : 'zp-leer'}" data-iso="${ea(iso)}" onclick="_zpBearbeiten(this,${ai},${pi},'${feld}')" title="${ea(_zpT('Datum ändern', 'Change date'))}">${iso ? _zpKurz(iso, mitJahr) : _zpT('Datum?', 'Date?')}</button>`; };
+  const punkt = (p, ai, pi, aus) => {
+    const meta = [p.ende ? _zpT('bis ', 'until ') + _zpKurz(res(p.ende), mitJahr) : '', p.firma, p.status === 'erledigt' ? _zpT('✓ erledigt', '✓ done') : p.status === 'arbeit' ? _zpT('in Arbeit', 'in progress') : ''].filter(Boolean).map(ea).join(' · ');
+    return `<div class="zp-p ${aus || !p.an ? 'zp-aus' : ''}">
       <input type="checkbox" ${p.an && !aus ? 'checked' : ''} ${aus ? 'disabled' : ''} onchange="_zpSet(${ai},${pi},'an',this.checked)" aria-label="${ea(_zpT('übernehmen', 'import'))}">
       <input class="zp-name" value="${ea(p.name)}" onchange="_zpSet(${ai},${pi},'name',this.value)" aria-label="${ea(_zpT('Name', 'Name'))}">
-      ${datumFeld(p.datum, `_zpSet(${ai},${pi},'datum',this.value)`)}
-      ${meta(p) ? `<div class="zp-meta">${meta(p)}</div>` : ''}
+      <span class="zp-pdat">${p.unsicher ? `<span class="zp-u" title="${ea(_zpT('Datum unsicher – bitte prüfen', 'Uncertain date – please check'))}">●</span>` : ''}${dat(p.datum, ai, pi, 'datum')}</span>
+      ${meta ? `<div class="zp-meta">${meta}</div>` : ''}
     </div>`;
-  const abschnitt = (a, ai) => `<div class="zp-abs ${a.an ? '' : 'zp-aus'}">
-      <div class="zp-abskopf ${a.unsicher ? 'zp-gelb' : ''}">
-        <input type="checkbox" ${a.an ? 'checked' : ''} onchange="_zpSet(${ai},null,'an',this.checked)" aria-label="${ea(_zpT('Abschnitt übernehmen', 'Import section'))}">
-        <input class="zp-name zp-absname" value="${ea(a.name)}" onchange="_zpSet(${ai},null,'name',this.value)" aria-label="${ea(_zpT('Name des Abschnitts', 'Section name'))}">
-        ${!ersetzen && alteNamen.has(a.key) ? `<span class="zp-tag">${_zpT('vorhanden', 'exists')}</span>` : ''}
-        <div class="zp-span">${datumFeld(a.von, `_zpSet(${ai},null,'von',this.value)`)}<span>–</span>${datumFeld(a.bis, `_zpSet(${ai},null,'bis',this.value)`)}</div>
+  };
+  const gruppe = (a, ai) => {
+    const n = a.punkte.length, offen = !!a.offen, ohne = ai < 0;
+    return `<div class="zp-a ${!ohne && !a.an ? 'zp-aus' : ''} ${offen ? 'zp-offen' : ''}" data-ai="${ai}">
+      <div class="zp-a-kopf">
+        ${ohne ? '<span class="zp-a-platz"></span>' : `<input type="checkbox" ${a.an ? 'checked' : ''} onchange="_zpSet(${ai},null,'an',this.checked)" aria-label="${ea(_zpT('Abschnitt übernehmen', 'Import section'))}">`}
+        ${ohne ? `<span class="zp-a-name zp-ohne">${_zpT('Ohne Abschnitt', 'No section')}</span>` : `<input class="zp-name zp-a-name" value="${ea(a.name)}" onchange="_zpSet(${ai},null,'name',this.value)" aria-label="${ea(_zpT('Name des Abschnitts', 'Section name'))}">`}
+        ${!ohne && !ersetzen && alteNamen.has(a.key) ? `<span class="zp-tag">${_zpT('vorhanden', 'exists')}</span>` : ''}
+        ${ohne ? '' : `<span class="zp-a-zeit">${a.unsicher ? `<span class="zp-u" title="${ea(_zpT('Datum unsicher – bitte prüfen', 'Uncertain date – please check'))}">●</span>` : ''}${dat(a.von, ai, 'null', 'von')}<span class="zp-bis">–</span>${dat(a.bis, ai, 'null', 'bis')}</span>`}
+        <button type="button" class="zp-auf" ${n ? '' : 'disabled'} onclick="_zpToggle(${ai})" aria-expanded="${offen}" title="${ea(n ? _zpT(offen ? 'Termine zuklappen' : 'Termine zeigen', offen ? 'Hide dates' : 'Show dates') : _zpT('keine Termine', 'no dates'))}">${n}<span class="zp-pfeil">${n ? (offen ? '▾' : '▸') : ''}</span></button>
       </div>
-      ${a.punkte.length ? `<div class="zp-punkte">${a.punkte.map((p, pi) => zeile(p, ai, pi, !a.an)).join('')}</div>` : ''}
+      ${offen && n ? `<div class="zp-p-liste">${a.punkte.map((p, pi) => punkt(p, ai, pi, !ohne && !a.an)).join('')}</div>` : ''}
     </div>`;
-  const kopf = [z.info.titel, z.info.firma].filter(Boolean).map(ea).join(' · ');
-  const opt = z.opt;
+  };
+  if (z.ohne.length && !z.ohneGr) z.ohneGr = { offen: true };
+  const opt = z.opt, kopf = [z.info.titel, z.info.firma].filter(Boolean).map(ea).join(' · ');
+  const { a: nA, p: nP } = _zpGewaehlt();
+  const optText = [hatAlt ? (ersetzen ? `<b class="zp-ersetzen">${_zpT('Ersetzen', 'Replace')}</b>` : _zpT('Ergänzen', 'Add')) : '', opt.erinnern ? _zpT('🔔 an', '🔔 on') : _zpT('🔕 aus', '🔕 off')].filter(Boolean).join(' · ');
   box.innerHTML = `
     <div class="zp-datei">📄 ${ea(z.datei && z.datei.name)}${kopf ? ` <span>· ${kopf}</span>` : ''}</div>
+    <div class="zp-summe"><b>${z.abschnitte.length}</b> ${_zpT(z.abschnitte.length === 1 ? 'Abschnitt' : 'Abschnitte', z.abschnitte.length === 1 ? 'section' : 'sections')} · <b>${alle.length}</b> ${_zpT(alle.length === 1 ? 'Termin' : 'Termine', alle.length === 1 ? 'date' : 'dates')}${daten.length ? ` · ${_zpKurz(daten[0], true)} – ${_zpKurz(daten[daten.length - 1], true)}` : ''}</div>
     ${z.relativ ? `<div class="zp-beginn"><div>${_zpT('Der Plan hat keine festen Daten, nur Wochen/Tage ab Baubeginn. Wähle den Baubeginn – die Termine werden daraus berechnet:', 'The schedule has no fixed dates, only weeks/days from the start of construction. Choose the start – the dates are calculated from it:')}</div>
       <label>${_zpT('Baubeginn', 'Start of construction')} <input type="date" id="zp-beginn" value="${ea(z.beginn)}" onchange="_zpBeginn(this.value)"></label></div>` : ''}
+    ${_zpZeitleiste(z, res)}
     ${h.length ? `<ul class="zp-hinweise">${h.map(x => `<li>${ea(x)}</li>`).join('')}</ul>` : ''}
     <div class="zp-liste">
-      ${z.abschnitte.map(abschnitt).join('')}
-      ${z.ohne.length ? `<div class="zp-abs"><div class="zp-abskopf"><span class="zp-absname zp-ohne">${_zpT('Ohne Abschnitt', 'No section')}</span></div><div class="zp-punkte">${z.ohne.map((p, pi) => zeile(p, -1, pi, false)).join('')}</div></div>` : ''}
+      ${z.abschnitte.map(gruppe).join('')}
+      ${z.ohne.length ? gruppe({ punkte: z.ohne, offen: z.ohneGr.offen, an: true }, -1) : ''}
     </div>
-    <div class="zp-optionen">
+    <details class="zp-optionen" ${opt.offen ? 'open' : ''} ontoggle="if(_zp)_zp.opt.offen=this.open">
+      <summary>⚙️ ${_zpT('Optionen', 'Options')}: ${optText}</summary>
+      <div class="zp-opt-in">
       ${hatAlt ? `<div class="zp-modus">
         <label><input type="radio" name="zp-modus" value="ergaenzen" ${!ersetzen ? 'checked' : ''} onchange="_zpOpt('modus','ergaenzen')"> ${_zpT('Zum bisherigen Zeitplan ergänzen', 'Add to the current schedule')}</label>
         <label><input type="radio" name="zp-modus" value="ersetzen" ${ersetzen ? 'checked' : ''} onchange="_zpOpt('modus','ersetzen')"> ${_zpT('Bisherigen Zeitplan ersetzen', 'Replace the current schedule')}</label>
       </div>` : ''}
-      <label><input type="checkbox" id="zp-opt-erinnern" ${opt.erinnern ? 'checked' : ''} onchange="_zpOpt('erinnern',this.checked)"> ${_zpT('🔔 An die Termine erinnern', '🔔 Remind me of the dates')}</label>
+      <label><input type="checkbox" id="zp-opt-erinnern" ${opt.erinnern ? 'checked' : ''} onchange="_zpOpt('erinnern',this.checked);_zpVorschau()"> ${_zpT('🔔 An die Termine erinnern', '🔔 Remind me of the dates')}</label>
       <label><input type="checkbox" id="zp-opt-vergangen" ${opt.vergangen ? 'checked' : ''} onchange="_zpOpt('vergangen',this.checked)"> ${_zpT('Termine vor heute als erledigt markieren', 'Mark dates before today as done')}</label>
       ${currentUser && !_demoMode ? `<label><input type="checkbox" id="zp-opt-ablegen" ${opt.ablegen ? 'checked' : ''} onchange="_zpOpt('ablegen',this.checked)"> ${_zpT('📁 Original-Datei unter Dokumente ablegen', '📁 Keep the original file in Documents')}</label>` : ''}
-    </div>`;
+      </div>
+    </details>`;
   _zpZaehler();
 }
 
