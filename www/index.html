@@ -497,7 +497,7 @@ try {
   .zp-tag { font-size:0.68rem; font-weight:700; color:var(--text3); background:var(--surface3); border-radius:6px; padding:2px 6px; }
   .zp-span { display:flex; align-items:center; gap:6px; flex:1 1 100%; min-width:0; padding-left:26px; color:var(--text3); }
   .zp-span .zp-dat { flex:1 1 0; min-width:0; max-width:150px; }
-  @media (max-width:420px) { .zp-span { padding-left:0; } .zp-zeile .zp-dat { max-width:122px; } }
+  @media (max-width:420px) { .zp-span { padding-left:0; } .zp-zeile { grid-template-columns:auto minmax(0,1fr); } .zp-zeile .zp-dat { grid-column:2; justify-self:start; max-width:150px; } }
   .zp-punkte { display:flex; flex-direction:column; gap:6px; margin-top:4px; }
   .zp-zeile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 8px; align-items:center; padding:6px 8px; border-radius:9px; background:var(--surface2); border:1.5px solid var(--border); }
   .zp-meta { grid-column:2 / -1; font-size:0.72rem; color:var(--text3); overflow-wrap:anywhere; }
