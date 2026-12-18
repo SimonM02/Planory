@@ -3886,7 +3886,7 @@ await scenario('Bauzeitplan einlesen: gegliederter Plan → Abschnitte, Termine,
 });
 
 await scenario('Bauzeitplan einlesen: Plan nur mit Wochen ab Baubeginn → Baubeginn wählen, Daten werden berechnet; Erinnerungen abschaltbar', async () => {
-  const text = 'INFO|Terminplan Zubau|Holzbau Steiner|\nA|Erdarbeiten|T+0|T+11|0\nA|Holzbau|T+21|T+32|0\nP|Holzbau|Fenster|T+49||||0';
+  const text = 'INFO|Terminplan Zubau|Holzbau Steiner|\nA|Erdarbeiten|T+0|T+11|0\nA|Holzbau|T+21|T+32|0\nP|Holzbau|Fenster|T+49||||0\nA|Dach|W6|W7|1\nP|Dach|Dach|W6|W7|||1';
   const p = [];
   try {
     const r = await zpLauf({ text }, ZP_PDF, ZP_SICHERN + 'state.gantt = []; state.meilensteine = [];');
@@ -3896,13 +3896,15 @@ await scenario('Bauzeitplan einlesen: Plan nur mit Wochen ab Baubeginn → Baube
       const vorschauDatum = document.querySelector('#zp-vorschau .zp-abs .zp-dat')?.value;
       await _zpUebernehmen();
       const g = n => state.gantt.find(x => x.name === n);
-      return { vorschauDatum, erd: g('Erdarbeiten'), holz: g('Holzbau'), fenster: state.meilensteine.find(m => m.name === 'Fenster') };
+      return { vorschauDatum, erd: g('Erdarbeiten'), holz: g('Holzbau'), dach: g('Dach'), dachPunkt: state.meilensteine.filter(m => m.name === 'Dach').length, fenster: state.meilensteine.find(m => m.name === 'Fenster') };
     });
     if (s.vorschauDatum !== '2027-04-05') p.push('Vorschau rechnet nicht mit dem Baubeginn');
     if (s.erd?.start !== '2027-04-05' || s.erd?.end !== '2027-04-16') p.push('Erdarbeiten: ' + JSON.stringify([s.erd?.start, s.erd?.end]));
     if (s.holz?.start !== '2027-04-26' || s.holz?.end !== '2027-05-07') p.push('Holzbau: ' + JSON.stringify([s.holz?.start, s.holz?.end]));
     if (s.fenster?.datum !== '2027-05-24' || String(s.fenster?.ganttId) !== String(s.holz?.id)) p.push('Fenster: ' + JSON.stringify(s.fenster));
     if (s.fenster?.remind !== false) p.push('Erinnerung trotz „aus“ an');
+    if (s.dach?.start !== '2027-05-10' || s.dach?.end !== '2027-05-21') p.push('Wochen W6–W7: ' + JSON.stringify([s.dach?.start, s.dach?.end]));
+    if (s.dachPunkt) p.push('Punkt mit gleichem Namen wie der Abschnitt wurde angelegt');
   } finally { await zpZurueck(); }
   return p.join(' · ');
 });

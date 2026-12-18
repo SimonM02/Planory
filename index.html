@@ -11960,13 +11960,18 @@ const _zpNorm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 const _zpName = s => String(s || '').replace(/^\s*(\d+(\.\d+)*\.?|[-–•*])\s+/, '').replace(/\s+/g, ' ').trim().slice(0, 120);
 function _zpIso(y, m, d) { return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
 function _zpPlusTage(iso, n) { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
-// Datum: echtes Datum oder relativ "T+14" (Tage ab Baubeginn) – sonst leer
-function _zpDat(v, erg) {
+// Datum: echtes Datum oder relativ ab Baubeginn – "W4" (Woche 4: Beginn Montag, als Ende Freitag),
+// "D5" (Tag 5) oder "T+14" (Tage). Planory rechnet selbst (die KI verrechnet sich sonst leicht).
+function _zpDat(v, erg, ende = false) {
   v = String(v || '').trim();
   if (_plDatumOk(v)) return v;
-  const r = v.match(/^T\s*\+?\s*(\d{1,4})$/i);
-  if (r) { if (erg) erg.relativ = true; return 'T+' + (+r[1]); }
-  return '';
+  let n = null, r;
+  if ((r = v.match(/^T\s*\+?\s*(\d{1,4})$/i))) n = +r[1];
+  else if ((r = v.match(/^(?:W|KW|Woche)\s*(\d{1,3})$/i)) && +r[1] >= 1) n = (+r[1] - 1) * 7 + (ende ? 4 : 0);
+  else if ((r = v.match(/^(?:D|Tag)\s*(\d{1,4})$/i)) && +r[1] >= 1) n = +r[1] - 1;
+  if (n == null) return '';
+  if (erg) erg.relativ = true;
+  return 'T+' + n;
 }
 function _zpLoesen(d, beginn) {
   if (!d) return '';
@@ -12117,14 +12122,14 @@ Planory kennt nur:
 Regeln:
 1. Übernimm nur, was im Dokument steht. Nichts erfinden, keine Termine schätzen. Lass Kopfzeilen, Legenden, Summenzeilen und die Zeile für das ganze Projekt (Gesamtbauzeit) weg.
 2. Hat der Plan Gruppen, Sammelvorgänge oder Gewerke mit Unterzeilen: Gruppe = ABSCHNITT, Unterzeilen = PUNKTE. Bei mehreren Gliederungsebenen: oberste sinnvolle Ebene = ABSCHNITT, alles darunter = PUNKTE.
-3. Hat der Plan keine Gruppen: Bei höchstens 12 Vorgängen wird jeder Vorgang mit Zeitraum ein ABSCHNITT (ohne PUNKTE); Meilensteine werden PUNKTE im passenden Abschnitt. Bei mehr als 12 Vorgängen fasse sie in 4–10 Bauphasen (ABSCHNITTE, z. B. Erdarbeiten, Rohbau, Dach, Haustechnik, Innenausbau, Außenanlagen) zusammen und übernimm jeden Vorgang als PUNKT.
+3. Hat der Plan keine Gruppen: Bei höchstens 12 Vorgängen wird jeder Vorgang mit Zeitraum ein ABSCHNITT (ohne PUNKTE, keinen PUNKT mit gleichem Namen); Meilensteine werden PUNKTE im passenden Abschnitt. Bei mehr als 12 Vorgängen fasse sie in 4–10 Bauphasen (ABSCHNITTE, z. B. Erdarbeiten, Rohbau, Dach, Haustechnik, Innenausbau, Außenanlagen) zusammen und übernimm jeden Vorgang als PUNKT.
 4. Meilensteine (Raute ◆, Dauer 0, Abnahme, Übergabe, Fertigstellung) sind PUNKTE.
 5. PUNKT-Datum = Beginn des Vorgangs; das Ende (falls anders als der Beginn) ins Feld „ende“.
 6. ABSCHNITT-Zeitraum: wie im Plan angegeben, sonst Beginn des frühesten bis Ende des spätesten Vorgangs darin.
-7. Daten als JJJJ-MM-TT. Schreibweise wie in Österreich/Deutschland: 03.04.2027 = 3. April 2027. Kalenderwochen („KW 12/2027“): Beginn = Montag, Ende = Freitag dieser Woche. Fehlt das Jahr, nimm es aus dem Dokument (Planstand, Kopfzeile, Zeitachse); bist du unsicher, setze „unsicher“ auf 1. Fehlt ein Datum ganz, lass das Feld leer. Lies Daten aus einem Balkendiagramm nur ab, wenn eine Zeitachse eindeutig ist, sonst „unsicher“ = 1.
-8. Hat der Plan keine echten Daten, sondern nur „Woche 1, 2, 3 …“ oder „Tag 1 …“ ab Baubeginn: schreibe statt eines Datums T+Tage ab Baubeginn (Woche 1 beginnt bei T+0, Woche 3 bei T+14, Tag 5 = T+4).
-9. Status nur, wenn er im Plan steht: E = erledigt/100 %, B = begonnen/teilweise; sonst leer.
-10. Ausführende Firma oder Gewerk (falls genannt) ins Feld „firma“.
+7. Daten als JJJJ-MM-TT. Schreibweise wie in Österreich/Deutschland: 03.04.2027 = 3. April 2027. Kalenderwochen („KW 12/2027“): Beginn = Montag, Ende = Freitag dieser Woche. Fehlt das Jahr, nimm es aus dem Dokument (Planstand, Kopfzeile, Zeitachse); bist du unsicher, setze „unsicher“ auf 1. Fehlt ein Datum ganz, lass das Feld leer. Stehen in einer Zeile keine Daten, sondern nur ein Balken: prüfe Spalte für Spalte der Zeitachse, in welchen Wochen/Tagen der Balken genau liegt, und setze „unsicher“ auf 1.
+8. Hat der Plan keine echten Daten, sondern nur „Woche 1, 2, 3 …“ oder „Tag 1 …“ ab Baubeginn: schreibe statt eines Datums nur die Woche als W<Nummer> bzw. den Tag als D<Nummer> – Planory rechnet die Daten selbst aus. Beispiele: Balken in Woche 4 bis 5 → von W4, bis W5; nur in Woche 3 → von W3, bis W3; Tag 5 → D5.
+9. Status-Feld: E nur bei 100 % oder „erledigt/fertig“; B nur bei 1–99 % oder „in Arbeit/begonnen“. Bei 0 %, ohne Angabe oder unklar: Feld leer lassen.
+10. Ausführende Firma oder Gewerk ins Feld „firma“ – nur wenn in dieser Zeile genannt, sonst leer.
 11. Namen kurz und wie im Plan, ohne Nummerierung („1.2.3“), kein | im Text.
 
 Antworte NUR in diesem Zeilenformat – eine Zeile pro Eintrag, Felder mit | getrennt, ohne Markdown, ohne weiteren Text:
@@ -12159,15 +12164,18 @@ function _zpParse(raw, abgeschnitten) {
     if (anzahl >= ZP_MAX) { erg.zuViele = true; continue; }
     if (typ === 'A') {
       const name = _zpName(f[1]); if (!name) continue;
-      let von = _zpDat(f[2], erg), bis = _zpDat(f[3], erg);
+      let von = _zpDat(f[2], erg), bis = _zpDat(f[3], erg, true);
       if (_plDatumOk(von) && _plDatumOk(bis) && von > bis) [von, bis] = [bis, von];
       abschnitt(name, von, bis, f[4] === '1');
     } else {
       const name = _zpName(f[2]); if (!name) continue;
-      let datum = _zpDat(f[3], erg), ende = _zpDat(f[4], erg);
+      let datum = _zpDat(f[3], erg), ende = _zpDat(f[4], erg, true);
       if (_plDatumOk(datum) && _plDatumOk(ende) && datum > ende) [datum, ende] = [ende, datum];
       const p = { name, datum, ende: ende === datum ? '' : ende, firma: (f[5] || '').slice(0, 80), status: { E: 'erledigt', B: 'arbeit' }[(f[6] || '').toUpperCase()] || '', unsicher: f[7] === '1', an: true };
       const an = _zpName(f[1]);
+      if (an && _zpNorm(an) === _zpNorm(name) && nachName.has(_zpNorm(an))) {   // Punkt = Abschnitt selbst -> nur Zeitraum ergaenzen
+        const a = nachName.get(_zpNorm(an)); if (!a.von) a.von = datum; if (!a.bis) a.bis = ende || datum; continue;
+      }
       const ziel = an ? abschnitt(an, '', '', false).punkte : erg.ohne;
       if (ziel.some(x => _zpNorm(x.name) === _zpNorm(p.name) && x.datum === p.datum)) continue;   // doppelt
       ziel.push(p); anzahl++;
@@ -12199,7 +12207,7 @@ async function _zpEinlesen(f) {
     content.push({ type: 'text', text: _zpPrompt() });
     let resp;
     try {
-      resp = await fetch(API_BASE + '/api/ki', { method: 'POST', headers: await _kiHeaders(), body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 4096, messages: [{ role: 'user', content }] }) });
+      resp = await fetch(API_BASE + '/api/ki', { method: 'POST', headers: await _kiHeaders(), body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 4096, temperature: 0, messages: [{ role: 'user', content }] }) });
     } catch (e) { throw new Error(_zpT('Keine Verbindung – bitte Internet prüfen und nochmal versuchen.', 'No connection – please check your internet and try again.')); }
     if (lauf !== _zpLauf) return;
     const roh = await resp.text();
@@ -12259,7 +12267,7 @@ function _zpVorschau() {
   const ohneDatum = alle.filter(p => !res(p.datum)).length;
   const h = [...z.hinweise];
   if (z.abgeschnitten || z.zuViele) h.push(_zpT(`Der Plan ist sehr lang – erkannt wurden die ersten ${z.anzahl} Einträge. Bitte prüfen; den Rest kannst du danach (z. B. mit den weiteren Seiten) einlesen – doppelte Termine werden übersprungen.`, `The schedule is very long – the first ${z.anzahl} entries were recognised. Please check; import the rest afterwards (e.g. the remaining pages) – duplicate dates are skipped.`));
-  if (unsicher) h.push(_zpT(`${unsicher} ${unsicher === 1 ? 'Datum ist' : 'Daten sind'} unsicher (z. B. Jahr fehlte) – gelb markiert, bitte prüfen.`, `${unsicher} ${unsicher === 1 ? 'date is' : 'dates are'} uncertain (e.g. year missing) – marked yellow, please check.`));
+  if (unsicher) h.push(_zpT(`${unsicher} ${unsicher === 1 ? 'Datum ist' : 'Daten sind'} unsicher (z. B. aus einem Balken abgelesen oder Jahr fehlte) – gelb markiert, bitte prüfen.`, `${unsicher} ${unsicher === 1 ? 'date is' : 'dates are'} uncertain (e.g. read from a bar or year missing) – marked yellow, please check.`));
   if (ohneDatum) h.push(_zpT(`${ohneDatum} ${ohneDatum === 1 ? 'Termin hat' : 'Termine haben'} kein Datum – ${ohneDatum === 1 ? 'er wird' : 'sie werden'} ohne Datum übernommen.`, `${ohneDatum} ${ohneDatum === 1 ? 'entry has' : 'entries have'} no date – imported without a date.`));
   if (z.ohne.length) h.push(_zpT(`${z.ohne.length} ${z.ohne.length === 1 ? 'Termin gehört' : 'Termine gehören'} zu keinem Abschnitt – Planory ordnet sie nach Datum zu, sonst stehen sie unter „Ohne Abschnitt“.`, `${z.ohne.length} ${z.ohne.length === 1 ? 'entry belongs' : 'entries belong'} to no section – Planory assigns them by date, otherwise they go to "No section".`));
   const gleich = !ersetzen ? z.abschnitte.filter(a => a.an && alteNamen.has(a.key)).map(a => '„' + a.name + '“') : [];

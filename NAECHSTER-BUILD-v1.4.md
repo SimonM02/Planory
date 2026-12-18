@@ -78,6 +78,7 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
 - [ ] **Suche:** 🔍 oben rechts, Firma oder Betrag eingeben, Treffer antippen.
 - [ ] **Ladebildschirm:** Logo baut sich einmal auf, darunter ein schmaler Ladebalken. Danach „Demnächst fällig“-Kärtchen auf der Startseite.
 - [ ] **Projekt exportieren:** Einstellungen → „📦 Projekt exportieren“ → Exportieren. Das Teilen-Menü erscheint → „In Dateien sichern“. In der Dateien-App die ZIP antippen: Übersicht.pdf, Rechnungen, Fotos und Tabellen sind drin.
+- [ ] **Bauzeitplan einlesen:** Zeitplan → „📄 Einlesen“ → eine PDF eines Bauzeitplans wählen. Die Vorschau zeigt Abschnitte und Termine → „übernehmen“. Danach im Zeitplan prüfen und unten einmal „Rückgängig“ testen.
 - [ ] Mit Widgets: Widget hinzufügen und „Rechnung scannen“ antippen. Planory öffnet den Scan.
 
 ## Schritt 6 – App Store Connect: Version einreichen
@@ -85,6 +86,7 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
 2. **„Neue Funktionen“** (Deutsch):
    ```
    • Neues Design: runde Felder, eigene Auswahlfelder und Knöpfe – in Hell und Dunkel
+   • NEU: Bauzeitplan einlesen – den Zeitplan der Baufirma (PDF, Foto, Excel) hochladen, Planory übernimmt Abschnitte und Termine nach deiner Prüfung
    • NEU: Projekt exportieren – das ganze Projekt als ZIP: Übersicht und Bautagebuch als PDF, alle Rechnungen, Angebote, Fotos und Pläne im Original, alle Listen als Excel-Tabellen
 • NEU: Teilen → Planory – PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken und wählen: Rechnung, Angebot, Dokument, Plan oder Foto
    • NEU: Filter bei Ausgaben (Art, nicht im Budget, Status, bezahlt von, Zeitraum, mit/ohne Beleg) und bei Angeboten (Status, Kategorie, Suche)
@@ -103,6 +105,7 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
    Englisch:
    ```
    • New design: rounded fields, custom pickers and buttons – in light and dark
+   • NEW: Import construction schedule – upload your contractor's schedule (PDF, photo, Excel); Planory takes over sections and dates after you check them
    • NEW: Export project – your whole project as a ZIP: overview and site diary as PDF, all invoices, quotes, photos and plans as originals, every list as an Excel table
 • NEW: Share → Planory – send a PDF or photo straight from Gmail, Files and more to Planory and choose: invoice, quote, document, plan or photo
    • NEW: Filters for expenses (type, not in budget, status, paid by, period, with/without receipt) and for quotes (status, category, search)
