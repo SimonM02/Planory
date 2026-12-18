@@ -22,7 +22,6 @@ M.whoosh(COVER - 0.3, 0.5, { f0: 300, f1: 1000, f2: 400, peak: 0.5, q: 0.7, gain
 // Intro: Marke / Handy / Kacheln / Start
 if (EP.brand) sanft(EP.brand.t0, 0.08);
 sanft(PH_IN, 0.1);
-EP.steps.forEach((s, i) => { if (i && (s.anim || EP.steps[i - 1].anim)) sanft(s.t0, 0.08); });   // animierte Schritte: Wusch beim Wechsel
 if (EP.grid) sanft(EP.grid.t0 - 0.1, 0.08);
 if (EP.start) sanft(EP.start.t0 - 0.05, 0.09);
 

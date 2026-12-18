@@ -77,23 +77,6 @@ em{font-style:normal;color:#ff9f1c}
 #grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.14;pointer-events:none}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 46%,transparent 52%,rgba(0,0,0,.5) 100%);pointer-events:none}
 .scene{position:absolute;inset:0;visibility:hidden}
-/* Animierte Schritte (anim: 'ring' | 'balken') – statt Handy eine eigene Grafik, Zahlen wie im Handy-Bild */
-.an{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
-.an .rz{position:absolute;left:0;right:0;text-align:center}
-.an .rz b{display:block;font:800 128px/1 'PL Archivo','Inter Display';letter-spacing:-.03em;color:#16191f}
-.an .rz span{display:block;font:700 26px 'PL Archivo','Inter';letter-spacing:.14em;color:#767a84;margin-top:12px}
-.an .st{position:absolute;left:160px;width:760px;display:flex;justify-content:space-between;align-items:baseline;padding:0 0 18px;border-bottom:2px solid #d8d1c1}
-.an .st span{font:700 26px 'PL Archivo','Inter';letter-spacing:.12em;color:#767a84}
-.an .st b{font:800 64px 'PL Archivo','Inter Display';letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.an .bk{position:absolute;left:110px;width:860px}
-.an .bk .kopf{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
-.an .bk .kopf b{font:800 48px 'PL Archivo','Inter Display';letter-spacing:-.01em;color:#16191f}
-.an .bk .kopf span{font:600 32px 'PL Archivo','Inter';color:#565c68;font-variant-numeric:tabular-nums}
-.an .bk .spur{position:relative;height:34px;border-radius:17px;background:#e6e0d3;overflow:hidden}
-.an .bk .spur i{position:absolute;left:0;top:0;bottom:0;border-radius:17px;background:#ff9f1c}
-.an .bk .pz{position:absolute;right:0;top:118px;font:700 26px 'PL Archivo','Inter';color:#c96f00}
-.an .leg{position:absolute;left:110px;font:600 28px 'PL Archivo','Inter';color:#565c68;display:flex;gap:34px}
-.an .leg i{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:-4px;margin-right:10px}
 /* ── Helle Fassung (?hell=1): Papierton, Tinte, Orange nur als Akzent, Schrift Archivo – wie die Website.
       Braucht den Server im Projekt-Ordner (Schrift liegt in /site/fonts): REEL_PAGE="marketing/serie/serie.html?ep=0&hell=1" ── */
 @font-face{font-family:'PL Archivo';src:url(../../site/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
@@ -164,7 +147,6 @@ html.hell #eW{margin-top:-20px}
     <div id="rcWrap"></div>
     <div id="lens"><img id="lensImg" alt=""></div>
     <div class="chip" id="chip"></div>
-    <div id="anims"></div>
   </div>
 
   <div class="scene" id="sG">
@@ -187,7 +169,6 @@ html.hell #eW{margin-top:-20px}
     <div id="nextPill"><span style="color:#ff9f1c">▶</span><span id="nextTxt"></span></div>
     <div class="cta" id="cta"><span id="ctaTxt">Jetzt starten →</span></div>
     <div class="line c" id="eU" style="top:1440px;font-size:38px;font-family:Inter;font-weight:700;letter-spacing:.01em;word-spacing:0"><span>planory.at <span style="color:#ff9f1c">·</span> iPhone &amp; Web</span></div>
-    <div class="line c" id="eU2" style="top:1500px;font-size:46px;font-family:Inter;font-weight:800;letter-spacing:-.01em;word-spacing:0;visibility:hidden"><span><em></em></span></div>
   </div>
 
   <div id="badge"><div id="badgeIcon"></div><div><div class="t1">PLANORY ERKLÄRT</div><div class="t2" id="badgeT"></div></div></div>
@@ -217,7 +198,6 @@ const ICONS = {
   house: `<path pathLength="1" d="M14 50 L50 18 L86 50"/><path pathLength="1" d="M24 42 V84 H76 V42"/><path pathLength="1" d="M44 84 V62 H56 V84"/>`,
 };
 const HOOK_END = EP.hookEnd || EP.steps[0].t0, PH_IN = EP.steps[0].t0, END = EP.end.t0;
-const PHONE_IN = (EP.steps.find(x => !x.anim) || EP.steps[0]).t0;   // Handy kommt erst, wenn ein Schritt es zeigt
 const STEPS_END = EP.grid ? EP.grid.t0 : END;
 // Handy-Maße (flach, damit Lupen/Rahmen exakt sitzen)
 const SW = 520, B = Math.round(SW * .032), PW = SW + 2 * B, PX = Math.round((1080 - PW) / 2), PY0 = 690;
@@ -352,18 +332,6 @@ function setup() {
   if (t2) { $('eT2').querySelector('em').textContent = t2; fitLine($('eT2'), 960, 56); $('eT').style.top = '1040px'; $('eT2').style.top = '1108px';
     $('nextPill').style.top = '1210px'; $('cta').style.top = '1322px'; $('eU').style.top = '1466px'; }
   $('nextTxt').textContent = EP.end.next; if (EP.end.cta) $('ctaTxt').textContent = EP.end.cta;
-  if (EP.end.u) $('eU').firstElementChild.innerHTML = EP.end.u;
-  if (EP.end.u2) { $('eU2').querySelector('em').textContent = EP.end.u2; $('eU2').style.visibility = ''; }
-  EP.steps.forEach((s, si) => { if (!s.anim) return; const a = s.daten, id = 'an' + si;
-    if (s.anim === 'ring') $('anims').insertAdjacentHTML('beforeend', `<div class="an" id="${id}">
-      <svg viewBox="0 0 460 460" style="position:absolute;left:310px;top:660px;width:460px;height:460px"><circle cx="230" cy="230" r="190" fill="none" stroke="#e6e0d3" stroke-width="46"/>
-        <circle class="bogen" cx="230" cy="230" r="190" fill="none" stroke="#ff9f1c" stroke-width="46" stroke-linecap="round" transform="rotate(-90 230 230)"/></svg>
-      <div class="rz" style="top:812px"><b class="pz">0 %</b><span>VERBRAUCHT</span></div>
-      ${a.zeilen.map(([l, w, c], i) => `<div class="st" style="top:${1190 + i * 128}px"><span>${l}</span><b style="color:${c}" data-w="${w}">€ 0</b></div>`).join('')}</div>`);
-    if (s.anim === 'balken') $('anims').insertAdjacentHTML('beforeend', `<div class="an" id="${id}">
-      <div class="leg" style="top:680px"><span><i style="background:#e6e0d3"></i>geplant</span><span><i style="background:#ff9f1c"></i>ausgegeben</span></div>
-      ${a.kats.map(([n, aus, plan], i) => `<div class="bk" style="top:${780 + i * 190}px"><div class="kopf"><b>${n}</b><span data-a="${aus}" data-p="${plan}">€ 0 / ${eur(plan)}</span></div><div class="spur"><i></i></div><div class="pz"></div></div>`).join('')}</div>`);
-  });
   const Rn = rnd(7); $('dustL').innerHTML = Array.from({ length: 30 }, () => { const s = 2 + Rn() * 4; return `<i class="dust" style="width:${s}px;height:${s}px;${Rn() < .35 ? 'background:#ffb24d;' : ''}" data-x="${Rn() * 1080}" data-y="${Rn() * 1920}" data-v="${20 + Rn() * 50}" data-o="${.12 + Rn() * .3}" data-ph="${Rn() * 6.28}"></i>`; }).join('');
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256), r2 = rnd(3);
   for (let i = 0; i < im.data.length; i += 4) { const v = Math.floor(r2() * 255); im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
@@ -432,25 +400,6 @@ function brand(t) { const b = EP.brand; const on = !!b && t >= b.t0 && t < b.t1 
   const lg = $('bLogo'), q = spring(l, 1.4, 6.5); lg.style.transform = `scale(${.4 + .6 * q})`; buildLogo(lg, l * 1.4);
   $('bWs').querySelectorAll('span').forEach((s, k) => { const z = E.outExpo(p(l, .55 + k * .04, 1.15 + k * .04)); s.style.transform = `translateY(${(1 - z) * 115}%) rotate(${(1 - z) * 8}deg)`; });
   reveal($('bT'), t, b.t0 + 1.0); }
-const eur = v => '€ ' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-// Animierte Schritte: Ring füllt sich + Zahlen zählen hoch / Balken je Kategorie wachsen
-function animRender(t) {
-  EP.steps.forEach((s, si) => { if (!s.anim) return; const el = $('an' + si), on = t >= s.t0 - .02 && t < s.t1 + .02; vis(el, on); if (!on) return;
-    const l = t - s.t0, aus = p(t, s.t1 - .3, s.t1); el.style.opacity = (1 - aus) * p(l, 0, .15);
-    if (s.anim === 'ring') { const a = s.daten, f = E.inOutCubic(p(l, .45, 2.3)), U = 2 * Math.PI * 190;
-      el.querySelector('.bogen').setAttribute('stroke-dasharray', `${U * a.anteil * f} ${U}`);
-      const rq = spring(l - .2, 1.4, 6); el.querySelector('svg').style.transform = `scale(${.75 + .25 * rq})`; el.querySelector('svg').style.opacity = p(l, .2, .35);
-      el.querySelector('.pz').textContent = Math.round(a.anteil * 100 * f) + ' %'; el.querySelector('.rz').style.opacity = p(l, .35, .6);
-      el.querySelectorAll('.st').forEach((r, i) => { const t0 = .9 + i * .25, q = E.outCubic(p(l, t0, t0 + .6)); r.style.opacity = q; r.style.transform = `translateY(${(1 - q) * 40}px)`;
-        const b = r.querySelector('b'); b.textContent = eur(+b.dataset.w * E.inOutCubic(p(l, t0 + .1, t0 + 1.7))); }); }
-    if (s.anim === 'balken') { el.querySelector('.leg').style.opacity = p(l, .3, .6);
-      el.querySelectorAll('.bk').forEach((r, i) => { const t0 = .45 + i * .2, q = E.outCubic(p(l, t0, t0 + .6)), g = E.inOutCubic(p(l, t0 + .25, t0 + 1.5));
-        r.style.opacity = q; r.style.transform = `translateY(${(1 - q) * 40}px)`;
-        const sp = r.querySelector('.kopf span'), A = +sp.dataset.a, P = +sp.dataset.p;
-        sp.textContent = eur(A * g) + ' / ' + eur(P).slice(2); r.querySelector('.spur i').style.width = (100 * A / P * g) + '%';
-        r.querySelector('.pz').textContent = Math.round(100 * A / P * g) + ' %'; }); }
-  });
-}
 function steps(t) { const on = t >= PH_IN - .05 && t < STEPS_END + .3; vis($('sS'), on); if (!on) return;
   const s = stepAt(t) || EP.steps[0], si = EP.steps.indexOf(s);
   const o = E.inCubic(p(t, STEPS_END - .05, STEPS_END + .3)); $('sS').style.opacity = 1 - o;
@@ -461,10 +410,8 @@ function steps(t) { const on = t >= PH_IN - .05 && t < STEPS_END + .3; vis($('sS
   const sq = p(t, s.t0 + .3, s.t0 + .6), so = p(t, s.t1 - .25, s.t1 - .05); $('ssub').style.opacity = sq * (1 - so); $('ssub').style.transform = `translateY(${(1 - E.outCubic(sq)) * 18}px)`;
   const nq = spring(t - s.t0, 1.6, 7); $('num').style.transform = `scale(${.4 + .6 * nq}) rotate(${(1 - nq) * -90}deg)`; $('num').style.opacity = 1 - so;
   $('dots').querySelectorAll('i').forEach((d, k) => { d.style.background = k < si ? 'rgba(255,159,28,.55)' : k === si ? '#ff9f1c' : 'var(--dot-aus)'; d.style.height = (k === si ? 36 : 22) + 'px'; });
-  const pin = E.outExpo(p(t, PHONE_IN, PHONE_IN + .7));
-  vis($('phWrap'), !s.anim && t >= PHONE_IN - .05);
+  const pin = E.outExpo(p(t, PH_IN, PH_IN + .7));
   placePhone('ph', { x: PX, y: PY0 + (1 - pin) * 1300 + Math.sin(t * 1.5) * 4 });
-  animRender(t);
   phoneScreen(t);
   $('phg').style.transform = `translateX(${lerp(-40, 30, p(t, PH_IN, STEPS_END))}%)`;
   fxRender(t);
@@ -485,7 +432,7 @@ function ende(t) { const on = t >= END; vis($('sE'), on); if (!on) return; const
   // Ruhig & klar: weich einblenden, nacheinander sanft nach oben – keine Strahlen, kein Glanz, kein Federn
   $('sE').style.opacity = E.inOutCubic(p(l, 0, .5));
   const up = (el, t0, vor = '') => { const q = E.outCubic(p(l, t0, t0 + .7)); el.style.opacity = q; el.style.transform = `${vor} translateY(${(1 - q) * 26}px)`; };
-  up($('eLogo'), .2); up($('eW'), .35); up($('eT'), .5); up($('eT2'), .58); up($('nextPill'), .65, 'translateX(-50%)'); up($('cta'), .8, 'translateX(-50%)'); up($('eU'), .95); up($('eU2'), 1.05); }
+  up($('eLogo'), .2); up($('eW'), .35); up($('eT'), .5); up($('eT2'), .58); up($('nextPill'), .65, 'translateX(-50%)'); up($('cta'), .8, 'translateX(-50%)'); up($('eU'), .95); }
 function badge(t) { const q = spring(t - .1, 1.5, 7), o = p(t, END, END + .3); $('badge').style.opacity = p(t, .1, .2) * (1 - o); $('badge').style.transform = `translateY(${(1 - q) * -30}px)`; }
 function bgAnim(T) {
   $('grid').style.transform = `translate(${-(T * 24) % 180}px,${-(T * 40) % 180}px)`;

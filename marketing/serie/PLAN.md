@@ -24,12 +24,6 @@ Mischung: Musik −17 LUFS, Effekte −26 LUFS, +2,5 dB, Limiter 0,72, 2 s Ausbl
 Musik `musik/close-up.mp3` – liegt nicht im Repo, bei Bedarf neu von Mixkit, ID 1167). Gendern („Bauherr:innen“),
 Beitragstext mit „👉 Jetzt testen: planory.at“ und #bauherrin.
 
-**Budget animiert (18.12.2026):** `serie.html?ep=21&hell=1` – gleiche Serien-Hülle (Titelbild, Kopf, Nummern, Ende, „Close Up“),
-Schritt ① Ring + hochzählende Zahlen und ② Balken je Kategorie als Grafik (`anim: 'ring' | 'balken'` in `folgen.js`, Zahlen = Demo-Projekt
-wie im Handy-Bild), ③ Handy mit echtem Budget-Bildschirm. Ende zusätzlich „Im App Store und im Web verfügbar · planory.at“ (`end.u`, `end.u2`).
-Datei: `planory-erklaert-budget-animiert-hell_close-up.mp4` (23,2 s, −15 LUFS). Titelbild wie bei Budget (`planory-erklaert-budget-hell-titelbild.jpg`).
-Kodierung wie die übrigen Folgen: `-crf 20 -maxrate 9M -bufsize 18M` (sonst wird die Datei durch das Filmkorn > 100 MB).
-
 ## Plan
 
 | Reihenfolge | Datum | Funktion | Status |

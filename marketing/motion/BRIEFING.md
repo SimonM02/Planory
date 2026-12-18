@@ -21,3 +21,13 @@
 
 **Rendern:** Server im Projekt-Hauptordner (`python3 -m http.server 8765`), dann
 `REEL_PAGE=marketing/motion/budget.html REEL_DUR=15.5 node marketing/reel/render.cjs stills 1.2,3.0,5.8,9.6,12.0,14.8 <ordner>` (Storyboard) bzw. `… full <ordner>` (alle Bilder) und mit ffmpeg zu MP4.
+
+## Fassung mit Serien-Infos (18.12.2026, aktuell)
+Simon: Design und Animation dieser Fassung behalten, Serien-Infos einbauen. Jetzt 19 s:
+- Titelbild 0–2,4 s „PLANORY ERKLÄRT – BUDGET“ (auch Vorschaubild `budget-titelbild.jpg`).
+- Kopf oben rechts: Logo + „Planory erklärt · Budget“.
+- Nummern ① Alles auf einen Blick, ② Geplant vs. ausgegeben, ③ Auf dem iPhone und im Web.
+- Schluss: „Dein Budget. Immer im Blick.“, „▶ Als Nächstes: Rechnung scannen“, Knopf „Jetzt Planory testen“, „Im App Store und im Web verfügbar“, planory.at.
+- Ton: `sound.cjs` (Effekte) + Serien-Musik `../serie/musik/close-up.mp3` (Mixkit ID 1167, nicht im Repo). Mischung: Musik −17 LUFS, Effekte −26 LUFS, −0,6 dB, Limiter 0,72, 2 s Ausblenden → ca. −15 LUFS.
+- Rendern: `REEL_PAGE=marketing/motion/budget.html REEL_DUR=19 node marketing/reel/render.cjs full <ordner> 2`, dann ffmpeg `tmix=frames=2`, `-crf 20 -maxrate 9M -bufsize 18M`.
+

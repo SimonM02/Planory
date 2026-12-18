@@ -10,7 +10,7 @@ Beste Zeit: abends 19–21 Uhr oder Sonntagvormittag.
 | Fr 19.12. | Budget-Foto (Handy mit Budget vor Rohbau) | dein Bild vom 15.12. |
 | Di 23.12. | Rechnungen-Post (Dachstuhl, Rechnung + Handy) | `higgsfield/bilder/rechnungen-post-4x5.jpg` (Story: `-9x16`) |
 | So 28.12. | Video „Planory erklärt“ – Überblick | `serie/planory-erklaert-intro-hell_close-up.mp4` |
-| Fr 02.01. | Planory erklärt: Budget (animiert, Serien-Stil) | `serie/planory-erklaert-budget-animiert-hell_close-up.mp4` (Titelbild: `serie/planory-erklaert-budget-hell-titelbild.jpg`) |
+| Fr 02.01. | Planory erklärt: Budget (Motion-Graphic, mit Musik) | `motion/budget.mp4` (Titelbild: `motion/budget-titelbild.jpg`) |
 | Di 06.01. | Video „Planory erklärt: Rechnung scannen“ | `serie/planory-erklaert-rechnung-scannen-hell_close-up.mp4` |
 | Fr 09.01. | Video „Planory erklärt: Budget“ | `serie/planory-erklaert-budget-hell_close-up.mp4` |
 | Di 13.01. | Angebote vergleichen (Bild aus der App) | `app-vorschau/angebote-ki-firmen.jpg` |
@@ -54,7 +54,7 @@ Budget, Rechnungen, Termine und Bautagebuch – alles an einem Ort, am Handy und
 #hausbau2027 #hausbau #häuslbauer #eigenheim #bauherrin #bauherren #neubau #österreich #deutschland #schweiz
 ```
 
-### Fr 02.01. – Planory erklärt: Budget (animiert)
+### Fr 02.01. – Planory erklärt: Budget (Motion-Graphic)
 ```
 Wie viel Budget ist noch übrig? 💶
 Planory erklärt: Budget
