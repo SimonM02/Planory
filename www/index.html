@@ -475,6 +475,43 @@ try {
   .pl-empty-ic { font-size:2.6rem; margin-bottom:10px; }
   .pl-empty-t { font-weight:800; font-size:1.05rem; color:var(--text); margin-bottom:6px; }
   .pl-empty-s { font-size:0.85rem; color:var(--text2); line-height:1.55; max-width:360px; margin:0 auto; }
+  /* Zeitplan aus Datei einlesen */
+  .zp-intro { font-size:0.86rem; color:var(--text2); line-height:1.5; margin:0 0 14px; }
+  .zp-drop { display:flex; flex-direction:column; align-items:center; gap:4px; padding:26px 16px; border:2px dashed var(--border); border-radius:14px; cursor:pointer; text-align:center; color:var(--text); background:var(--surface2); }
+  .zp-drop:hover { border-color:var(--accent); }
+  .zp-drop-ic { font-size:2rem; }
+  .zp-drop span:last-child { font-size:0.78rem; color:var(--text3); }
+  .zp-klein { font-size:0.76rem; color:var(--text3); line-height:1.45; margin-top:10px; }
+  .zp-aktionen { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; padding-top:14px; margin-top:12px; border-top:1px solid var(--border); }
+  .zp-datei { font-size:0.8rem; font-weight:700; color:var(--text2); margin-bottom:10px; overflow-wrap:anywhere; }
+  .zp-datei span { font-weight:500; color:var(--text3); }
+  .zp-hinweise { margin:0 0 12px; padding:10px 12px 10px 28px; background:var(--warning-light); border:1px solid #fcd34d; border-radius:10px; font-size:0.8rem; color:var(--text); line-height:1.45; }
+  .zp-hinweise li + li { margin-top:4px; }
+  .zp-beginn { margin:0 0 12px; padding:10px 12px; border:1.5px solid var(--accent); border-radius:10px; font-size:0.82rem; color:var(--text); line-height:1.45; }
+  .zp-beginn label { display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:700; }
+  .zp-liste { display:flex; flex-direction:column; gap:10px; }
+  .zp-abs { border:1.5px solid var(--border); border-radius:12px; padding:8px; background:var(--surface); }
+  .zp-abskopf { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:4px 4px 6px; border-radius:8px; border:1.5px solid transparent; }
+  .zp-absname { font-weight:800 !important; flex:1 1 160px; }
+  .zp-ohne { color:var(--text3); padding:4px 0; }
+  .zp-tag { font-size:0.68rem; font-weight:700; color:var(--text3); background:var(--surface3); border-radius:6px; padding:2px 6px; }
+  .zp-span { display:flex; align-items:center; gap:6px; flex:1 1 100%; min-width:0; padding-left:26px; color:var(--text3); }
+  .zp-span .zp-dat { flex:1 1 0; min-width:0; max-width:150px; }
+  @media (max-width:420px) { .zp-span { padding-left:0; } .zp-zeile { grid-template-columns:auto minmax(0,1fr); } .zp-zeile .zp-dat { grid-column:2; justify-self:start; max-width:150px; } }
+  .zp-punkte { display:flex; flex-direction:column; gap:6px; margin-top:4px; }
+  .zp-zeile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 8px; align-items:center; padding:6px 8px; border-radius:9px; background:var(--surface2); border:1.5px solid var(--border); }
+  .zp-meta { grid-column:2 / -1; font-size:0.72rem; color:var(--text3); overflow-wrap:anywhere; }
+  .zp-name { min-width:0; width:100%; background:none; border:none; font-size:0.86rem; font-weight:600; color:var(--text); font-family:inherit; outline:none; padding:4px 0; }
+  .zp-dat { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:4px 6px; font-size:0.78rem; color:var(--text); font-family:inherit; max-width:140px; }
+  .zp-gelb { border-color:#f59e0b !important; background:var(--warning-light); }
+  .zp-aus { opacity:0.45; }
+  .zp-optionen { display:flex; flex-direction:column; gap:8px; margin-top:14px; padding:12px; background:var(--surface2); border-radius:10px; font-size:0.84rem; color:var(--text); }
+  .zp-optionen label { display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .zp-modus { display:flex; flex-direction:column; gap:6px; padding-bottom:8px; margin-bottom:2px; border-bottom:1px solid var(--border); }
+  .zp-fehlerbox { padding:14px; background:var(--danger-light); border-radius:10px; color:var(--danger); font-size:0.86rem; line-height:1.5; }
+  .zp-fehlerbox div { color:var(--text); margin-top:6px; }
+  .zp-tipps { margin:12px 0 0; padding-left:20px; font-size:0.82rem; color:var(--text2); line-height:1.5; }
+  .zp-fehlerknoepfe { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
   @media (max-width:600px) {
     .pl-sechead { padding:11px 12px 10px; }
     /* Handy: Kreis + Name oben, Datum/Glocke/Aktionen eingerueckt darunter */
@@ -5441,11 +5478,16 @@ function _rueckgaengigAusfuehren(rg) {
       else neu.push(jetzt_);
       nachId.delete(id);
     }
-    for (const rest of nachId.values()) neu.push(rest);   // inzwischen neu angelegte Einträge bleiben
+    const weg = rg.entfernen && rg.entfernen[typ];   // z. B. beim Zeitplan-Import neu angelegt -> wieder entfernen
+    for (const rest of nachId.values()) {
+      if (weg && weg.has(String(rest && rest.id))) { _trackDeletion(rest.id, typ); n++; continue; }
+      neu.push(rest);   // inzwischen neu angelegte Einträge bleiben
+    }
     state[typ] = neu;
   }
   const del = state._deletedIds || {};
-  for (const id of Object.keys(del)) if (!rg.del.has(id)) delete del[id];
+  const entfernt = new Set(Object.values(rg.entfernen || {}).flatMap(x => [...x]));
+  for (const id of Object.keys(del)) if (!rg.del.has(id) && !entfernt.has(id)) delete del[id];
   save();
   try { const seite = document.querySelector('.page.active')?.id?.replace(/^page-/, ''); if (seite) showPage(seite); } catch (e) {}
   try { renderDashboard(); } catch (e) {}
@@ -5648,7 +5690,7 @@ const PAGE_HINTS = {
   dokumentation:  'Halte fest, wo Leitungen und Rohre verlaufen und was versteckt verbaut ist – mit Raum, Fotos und Warnhinweis. Hilfreich, bevor später gebohrt oder umgebaut wird.',
   wartung:        'Wartungskalender für regelmäßige Prüfungen (Heizung, Aufzug, etc.) mit Intervallen und Erinnerungen.',
   settings: 'Projektdaten und Adresse, Sprache, Mitteilungen, Zahlungspersonen, hell/dunkel, Todoist und welche Bereiche angezeigt werden. Unter „Mein Plan“ verwaltest du dein Abo. Zwischen mehreren Projekten wechselst du über das Logo oben links.',
-  planung:        'Dein Zeitplan: Bauphasen mit Zeitraum und darin die einzelnen Termine. Status antippen (Offen → In Arbeit → Erledigt), mit 🔔 an einen Termin erinnern lassen. „KI-Zeitplan“ schlägt dir Phasen und Termine für dein Projekt vor.',
+  planung:        'Dein Zeitplan: Bauphasen mit Zeitraum und darin die einzelnen Termine. Status antippen (Offen → In Arbeit → Erledigt), mit 🔔 an einen Termin erinnern lassen. „KI-Zeitplan“ schlägt dir Phasen und Termine für dein Projekt vor, „📄 Einlesen“ übernimmt den Bauzeitplan deiner Baufirma (PDF, Foto, Excel).',
   helfer:         'Plane Helfer-Tage: wann du wie viele Helfer brauchst und wer kommt. Offene Plätze und Stunden siehst du auf einen Blick; eingeteilte Helfer landen automatisch im Bautagebuch.',
   fotos:          'Lade mehrere Fotos auf einmal hoch – sie werden als Album mit Datum und Kategorie abgelegt. Ansicht nach Alben oder alle Fotos, mit Suche.',
   grundrisse: 'Lade deine Pläne als Bild oder PDF hoch (am iPhone auch direkt über Teilen → Planory) und tippe auf eine Stelle, um sie zu markieren – z. B. wo eine Leitung, ein Rohr oder ein Anschluss liegt, mit Notiz und Fotos.',
@@ -5674,7 +5716,7 @@ const PAGE_HINTS_EN = {
   dokumentation:  'Record where cables and pipes run and what is hidden in the walls – with room, photos and a warning note. Useful before drilling or renovating later.',
   wartung:        'Maintenance calendar for regular checks (heating, lift, etc.) with intervals and reminders.',
   settings: 'Project details and address, language, notifications, payment people, light/dark, Todoist and which areas are shown. Manage your subscription under "My plan". Switch between projects via the logo at the top left.',
-  planung:        'Your schedule: building phases with a time span and the individual dates inside. Tap the status (Open → In progress → Done) and use 🔔 to get reminded of a date. "AI schedule" suggests phases and dates for your project.',
+  planung:        'Your schedule: building phases with a time span and the individual dates inside. Tap the status (Open → In progress → Done) and use 🔔 to get reminded of a date. "AI schedule" suggests phases and dates for your project, "📄 Import" takes over your contractor’s schedule (PDF, photo, Excel).',
   helfer:         'Plan helper days: when you need how many helpers and who is coming. Open spots and hours at a glance; assigned helpers are added to the site diary automatically.',
   fotos:          'Upload several photos at once – they are stored as an album with date and category. View by albums or all photos, with search.',
   grundrisse: 'Upload your plans as an image or PDF (on iPhone also via Share → Planory) and tap a spot to mark it – e.g. where a cable, pipe or connection is, with a note and photos.',
@@ -5719,6 +5761,7 @@ function showPlanTab(tab, btn) {
   const btns = document.getElementById('plan-header-btns');
   if (btns) btns.innerHTML =
     `<button class="btn btn-ghost" onclick="generateKIMeilensteine()" style="border-color:#7c3aed;color:#7c3aed"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> KI-Zeitplan</button>`
+    + `<button class="btn btn-ghost" id="btn-zp-import" onclick="openZeitplanImport()" title="${_lang==='en'?'Import the contractor\'s schedule (PDF, photo, Excel)':'Bauzeitplan der Baufirma einlesen (PDF, Foto, Excel)'}">📄 ${_lang==='en'?'Import':'Einlesen'}</button>`
     + `<button class="btn btn-primary" onclick="planAddSection()">${tt('+ Abschnitt')}</button>`;
   renderZeitplan();
 }
@@ -5892,6 +5935,7 @@ function renderZeitplan() {
       <div class="pl-empty-t">${tt('Noch kein Zeitplan')}</div>
       <div class="pl-empty-s">${tt('Lege deine erste Bauphase an (z.B. „Fundament") und füge darin Punkte mit Datum hinzu.')}</div>
       <button class="btn btn-primary" onclick="planAddSection()" style="margin-top:16px">${tt('+ Erste Phase anlegen')}</button>
+      <div><button class="btn btn-ghost" onclick="openZeitplanImport()" style="margin-top:10px">📄 ${_lang==='en'?'Import schedule from file':'Zeitplan aus Datei einlesen'}</button></div>
     </div>`;
     return;
   }
@@ -6084,6 +6128,7 @@ const I18N = {
     nav_grp_finanzen:'Zahlungen & Auswertungen', nav_grp_mehr:'Mehr',
     qa_title:'⚡ Schnellzugriff', qa_scan:'Rechnung scannen', qa_expense:'Ausgabe erfassen',
     qa_task:'Aufgabe', qa_budget:'Budget', qa_photo:'Foto',
+    zp_titel:'Bauzeitplan einlesen', zp_intro:'Lade den Bauzeitplan deiner Baufirma hoch – Planory liest Abschnitte und Termine aus. Du prüfst alles, bevor etwas übernommen wird.', zp_waehlen:'Datei auswählen', zp_formate:'PDF, Foto, Excel, CSV oder MS-Project-XML', zp_tipp:'Tipp: Am besten die PDF direkt aus dem Programm der Baufirma. Bei Fotos: gerade, scharf und der ganze Plan im Bild.', zp_laedt:'Planory liest deinen Bauzeitplan…', zp_dauer:'Das kann bis zu einer Minute dauern.', zp_abbrechen:'Abbrechen', zp_andere:'📄 Andere Datei',
     ph_kosten_t:'Rechnungen & Ausgaben', ph_kosten_s:'Ausgaben erfassen oder Rechnungen scannen',
     ph_budget_t:'Budget', ph_budget_s:'Kategorien-Budget mit Gesamtübersicht',
     ph_aufgaben_t:'Aufgaben', ph_aufgaben_s:'To-Dos und offene Punkte',
@@ -6118,6 +6163,7 @@ const I18N = {
     nav_grp_finanzen:'Payments & Reports', nav_grp_mehr:'More',
     qa_title:'⚡ Quick access', qa_scan:'Scan invoice', qa_expense:'Add expense',
     qa_task:'Task', qa_budget:'Budget', qa_photo:'Photo',
+    zp_titel:'Import construction schedule', zp_intro:'Upload your contractor’s construction schedule – Planory reads the sections and dates. You check everything before anything is imported.', zp_waehlen:'Choose file', zp_formate:'PDF, photo, Excel, CSV or MS Project XML', zp_tipp:'Tip: ideally the PDF exported directly from the contractor’s software. For photos: straight, sharp and the whole schedule in the picture.', zp_laedt:'Planory is reading your schedule…', zp_dauer:'This can take up to a minute.', zp_abbrechen:'Cancel', zp_andere:'📄 Other file',
     ph_kosten_t:'Invoices & Expenses', ph_kosten_s:'Log expenses or scan invoices',
     ph_budget_t:'Budget', ph_budget_s:'Category budgets with overall view',
     ph_aufgaben_t:'Tasks', ph_aufgaben_s:'To-dos and open items',
@@ -9476,6 +9522,7 @@ function _geteiltZeigen() {
       ${knopf('angebot', '📋', 'Als Angebot erfassen', 'Add as quote')}
       ${knopf('dokument', '📁', 'Zu den Dokumenten', 'Add to documents')}
       ${knopf('plan', '📐', 'Als Plan / Grundriss', 'Add as floor plan')}
+      ${knopf('zeitplan', '🗓️', 'Als Bauzeitplan einlesen', 'Import as construction schedule')}
       ${bild ? knopf('foto', '📷', 'Zu den Fotos', 'Add to photos') : ''}
     </div>
     <div class="modal-footer"><button class="btn btn-ghost" onclick="_geteilt=null;closeModal('modal-geteilt')">${en ? 'Cancel' : 'Abbrechen'}</button></div>
@@ -9503,6 +9550,7 @@ async function _geteiltNach(ziel) {
   else if (ziel === 'dokument') { showPage('dokumente'); _geteiltInsFeld('datei-upload-input', f); }
   else if (ziel === 'plan') { showPage('grundrisse'); openAddGrundrissModal(); _geteiltInsFeld('gr-bild-input', f); }
   else if (ziel === 'foto') { showPage('fotos'); _geteiltInsFeld('foto-input', f); }
+  else if (ziel === 'zeitplan') { showPage('planung'); openZeitplanImport(); await _zpEinlesen(f); }
 }
 let _widgetWarteT = null;
 function _widgetWarte(n = 0) {
@@ -11815,6 +11863,437 @@ function importKIZeitplan() {
   showPlanTab('meilensteine');
   showToast(`✅ ${(_kiZeitplanData.meilensteine||[]).length} Meilensteine + ${(_kiZeitplanData.phasen||[]).length} Phasen importiert`, 'success');
   _kiZeitplanData = null;
+}
+
+// ── ZEITPLAN AUS DATEI EINLESEN ───────────────────────────────────────────────────────────────
+// Bauzeitplan der Baufirma (PDF, Foto, Excel/CSV, MS-Project-XML) → bestehendes Modell:
+// Abschnitte = state.gantt (Zeitraum), Punkte = state.meilensteine (EIN Datum, ganttId = Abschnitt).
+// Ablauf: Datei vorbereiten → KI liefert Zeilenformat (A|…, P|…, robust gegen abgeschnittene Antworten)
+// → pruefen → Vorschau (alles aenderbar, Haekchen zum Weglassen) → uebernehmen (+ Rueckgaengig).
+// Klappt etwas nicht, bleibt der Zeitplan unveraendert und es gibt eine Meldung mit Tipps.
+let _zp = null, _zpLauf = 0;
+const ZP_MAX = 150, ZP_PDF_MAX = 3 * 1024 * 1024, ZP_TEXT_MAX = 120000, ZP_BILD_MAX = 3800000;
+const _zpT = (de, en) => (_lang === 'en' ? en : de);
+const _zpNorm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+const _zpName = s => String(s || '').replace(/^\s*(\d+(\.\d+)*\.?|[-–•*])\s+/, '').replace(/\s+/g, ' ').trim().slice(0, 120);
+function _zpIso(y, m, d) { return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
+function _zpPlusTage(iso, n) { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+// Datum: echtes Datum oder relativ ab Baubeginn – "W4" (Woche 4: Beginn Montag, als Ende Freitag),
+// "D5" (Tag 5) oder "T+14" (Tage). Planory rechnet selbst (die KI verrechnet sich sonst leicht).
+function _zpDat(v, erg, ende = false) {
+  v = String(v || '').trim();
+  if (_plDatumOk(v)) return v;
+  let n = null, r;
+  if ((r = v.match(/^T\s*\+?\s*(\d{1,4})$/i))) n = +r[1];
+  else if ((r = v.match(/^(?:W|KW|Woche)\s*(\d{1,3})$/i)) && +r[1] >= 1) n = (+r[1] - 1) * 7 + (ende ? 4 : 0);
+  else if ((r = v.match(/^(?:D|Tag)\s*(\d{1,4})$/i)) && +r[1] >= 1) n = +r[1] - 1;
+  if (n == null) return '';
+  if (erg) erg.relativ = true;
+  return 'T+' + n;
+}
+function _zpLoesen(d, beginn) {
+  if (!d) return '';
+  if (_plDatumOk(d)) return d;
+  const r = String(d).match(/^T\+(\d+)$/);
+  return r && _plDatumOk(beginn) ? _zpPlusTage(beginn, +r[1]) : '';
+}
+
+function openZeitplanImport() {
+  if (!requireSub()) return;
+  _zp = null; _zpLauf++;
+  const inp = document.getElementById('zp-datei'); if (inp) inp.value = '';
+  _zpSchritt('wahl');
+  openModal('modal-zp-import');
+}
+function _zpSchritt(s, html) {
+  ['wahl', 'laden', 'vorschau', 'fehler'].forEach(k => { const el = document.getElementById('zp-' + k); if (el) el.style.display = k === s ? '' : 'none'; });
+  const ue = document.getElementById('zp-uebernehmen'), an = document.getElementById('zp-andere');
+  if (ue) ue.style.display = s === 'vorschau' ? '' : 'none';
+  if (an) an.style.display = (s === 'vorschau' || s === 'fehler') ? '' : 'none';
+  if (s === 'fehler') document.getElementById('zp-fehler').innerHTML = html || '';
+}
+function _zpAndere() {
+  _zp = null; _zpLauf++;
+  const inp = document.getElementById('zp-datei'); if (inp) { inp.value = ''; _zpSchritt('wahl'); inp.click(); }
+}
+function _zpFehlerHtml(titel, grund, tipps = true) {
+  const t = tipps ? `<ul class="zp-tipps">
+      <li>${_zpT('Am besten die PDF direkt aus dem Programm der Baufirma (nicht abfotografiert).', 'Best: the PDF exported directly from the contractor\'s software (not a photo of it).')}</li>
+      <li>${_zpT('Bei Fotos: gerade, scharf und der ganze Plan im Bild.', 'For photos: straight, sharp and the whole schedule in the picture.')}</li>
+      <li>${_zpT('Excel-, CSV- und MS-Project-XML-Dateien gehen auch.', 'Excel, CSV and MS Project XML files work too.')}</li>
+    </ul>` : '';
+  return `<div class="zp-fehlerbox"><b>⚠️ ${esc(titel)}</b>${grund ? `<div>${esc(grund)}</div>` : ''}</div>${t}
+    <div class="zp-klein">${_zpT('Dein Zeitplan wurde nicht verändert.', 'Your schedule has not been changed.')}</div>
+    <div class="zp-fehlerknoepfe">
+      <button type="button" class="btn btn-ghost" onclick="closeModal('modal-zp-import');planAddSection()">${_zpT('+ Selbst anlegen', '+ Add manually')}</button>
+      <button type="button" class="btn btn-ghost" onclick="closeModal('modal-zp-import');generateKIMeilensteine()">${_zpT('KI-Zeitplan vorschlagen', 'Suggest AI schedule')}</button>
+    </div>`;
+}
+
+function _zpArt(f) {
+  const n = String(f.name || '').toLowerCase(), t = String(f.type || '').toLowerCase();
+  if (t === 'application/pdf' || n.endsWith('.pdf')) return 'pdf';
+  if (t.startsWith('image/') || /\.(jpe?g|png|heic|heif|webp|gif)$/.test(n)) return 'bild';
+  if (/\.(xlsx|xlsm|xls|ods)$/.test(n) || /spreadsheet|ms-excel/.test(t)) return 'excel';
+  if (/\.(csv|tsv|txt)$/.test(n) || t === 'text/csv' || t === 'text/plain') return 'text';
+  if (n.endsWith('.xml') || /[/+]xml$/.test(t)) return 'xml';
+  if (n.endsWith('.mpp')) return 'mpp';
+  return 'unbekannt';
+}
+const _zpLeseB64 = f => new Promise((ok, err) => { const r = new FileReader(); r.onload = e => ok(String(e.target.result)); r.onerror = () => err(new Error(_zpT('Datei konnte nicht gelesen werden', 'File could not be read'))); r.readAsDataURL(f); });
+async function _zpLeseText(f) {
+  const buf = await f.arrayBuffer();
+  let t = new TextDecoder('utf-8').decode(buf);
+  if (t.includes('\uFFFD')) { try { t = new TextDecoder('windows-1252').decode(buf); } catch (e) {} }
+  return t.replace(/^\uFEFF/, '');
+}
+function _ladeXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((ok, err) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = () => window.XLSX ? ok(window.XLSX) : err(new Error('Excel'));
+    s.onerror = () => err(new Error(_zpT('Excel-Leser konnte nicht geladen werden (offline?)', 'Excel reader could not be loaded (offline?)')));
+    document.head.appendChild(s);
+  });
+}
+// Excel → Tabelle als Text. Datumszellen selbst umwandeln (JJJJ-MM-TT), damit kein US-Format entsteht.
+async function _zpExcelText(f) {
+  const X = await _ladeXlsx();
+  const wb = X.read(new Uint8Array(await f.arrayBuffer()), { type: 'array', cellDates: false, cellNF: true });
+  const wert = c => {
+    if (!c) return '';
+    if (c.t === 'n' && c.z && X.SSF.is_date(c.z)) { const d = X.SSF.parse_date_code(c.v); if (d && d.y) return _zpIso(d.y, d.m, d.d); }
+    if (c.t === 'd' && c.v instanceof Date && !isNaN(c.v)) return _zpIso(c.v.getFullYear(), c.v.getMonth() + 1, c.v.getDate());
+    return String(c.w != null ? c.w : (c.v == null ? '' : c.v));
+  };
+  return wb.SheetNames.map(n => {
+    const ws = wb.Sheets[n]; if (!ws || !ws['!ref']) return '';
+    const R = X.utils.decode_range(ws['!ref']), zeilen = [];
+    for (let r = R.s.r; r <= Math.min(R.e.r, R.s.r + 1500); r++) {
+      const z = [];
+      for (let c = R.s.c; c <= Math.min(R.e.c, R.s.c + 40); c++) z.push(wert(ws[X.utils.encode_cell({ r, c })]).replace(/[\r\n;]+/g, ' ').trim());
+      while (z.length && !z[z.length - 1]) z.pop();
+      if (z.length) zeilen.push(z.join(';'));
+    }
+    return zeilen.length ? `## Tabellenblatt: ${n}\n${zeilen.join('\n')}` : '';
+  }).filter(Boolean).join('\n\n');
+}
+// MS-Project-XML: Vorgaenge kompakt auslesen (nur direkte Kinder – Basisplaene haben eigene Start/Finish)
+function _zpProjectXml(text) {
+  let doc; try { doc = new DOMParser().parseFromString(text, 'application/xml'); } catch (e) { return null; }
+  const tasks = Array.from(doc.getElementsByTagName('Task'));
+  if (!tasks.length) return null;
+  const k = (t, n) => { const c = Array.from(t.children).find(x => x.localName === n); return c ? c.textContent.trim() : ''; };
+  const zeilen = ['Ebene;Name;Beginn;Ende;Meilenstein;Fertig %'];
+  tasks.forEach(t => {
+    const name = k(t, 'Name'); if (!name) return;
+    zeilen.push([k(t, 'OutlineLevel') || '1', name.replace(/[;\r\n]+/g, ' '), k(t, 'Start').slice(0, 10), k(t, 'Finish').slice(0, 10), k(t, 'Milestone') === '1' ? 'ja' : '', k(t, 'PercentComplete')].join(';'));
+  });
+  return zeilen.length > 1 ? 'MS-Project-Export (Ebene 0 = ganzes Projekt, 1 = oberste Gruppe):\n' + zeilen.join('\n') : null;
+}
+// Datei → Inhalt fuer die KI (+ Hinweise fuer die Vorschau)
+async function _zpInhalt(f, art) {
+  const hinweise = [];
+  const text = t => {
+    if (t.length > ZP_TEXT_MAX) { hinweise.push(_zpT('Die Datei ist sehr groß – nur der erste Teil wurde gelesen. Bitte prüfen.', 'The file is very large – only the first part was read. Please check.')); t = t.slice(0, ZP_TEXT_MAX); }
+    return [{ type: 'text', text: `Datei „${f.name}“:\n${t}` }];
+  };
+  if (art === 'pdf') {
+    const dataUrl = await _zpLeseB64(f);
+    if (f.size <= ZP_PDF_MAX) return { content: [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: dataUrl.split(',')[1] } }], hinweise };
+    // Grosse PDF (Server-Grenze): Seiten als Bilder schicken
+    const { seiten, gesamt } = await _pdfSeitenAlsBilder(dataUrl, 1600, 10);
+    const content = []; let summe = 0;
+    for (const s of seiten) {
+      const b = s.dataUrl.split(',')[1];
+      if (summe + b.length > ZP_BILD_MAX) break;
+      summe += b.length; content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b } });
+    }
+    if (content.length < gesamt) hinweise.push(_zpT(`Die PDF hat ${gesamt} Seiten – gelesen wurden die ersten ${content.length}. Weitere Seiten kannst du danach einzeln einlesen.`, `The PDF has ${gesamt} pages – the first ${content.length} were read. You can import the remaining pages afterwards.`));
+    return { content, hinweise };
+  }
+  if (art === 'bild') {
+    let c = await compressImage(f, 2000, 0.85);
+    if (c.dataUrl.length > ZP_BILD_MAX) c = await compressImage(f, 1500, 0.8);
+    return { content: [{ type: 'image', source: { type: 'base64', media_type: c.mediaType, data: c.dataUrl.split(',')[1] } }], hinweise };
+  }
+  if (art === 'excel') {
+    const t = await _zpExcelText(f);
+    if (!t.trim()) throw Object.assign(new Error(_zpT('Die Tabelle ist leer.', 'The spreadsheet is empty.')), { zpTitel: true });
+    return { content: text(t), hinweise };
+  }
+  const roh = await _zpLeseText(f);
+  if (art === 'xml') return { content: text(_zpProjectXml(roh) || roh), hinweise };
+  if (!roh.trim()) throw Object.assign(new Error(_zpT('Die Datei ist leer.', 'The file is empty.')), { zpTitel: true });
+  return { content: text(roh), hinweise };
+}
+
+function _zpPrompt() {
+  const start = (state.settings && state.settings.start) || '';
+  return `Du bekommst den Bauzeitplan (Terminplan) einer Baufirma für ein privates Bauprojekt – als PDF, Foto oder Tabelle. Übertrage ihn in die Zeitplan-Struktur der App „Planory“.
+
+Planory kennt nur:
+- ABSCHNITT = Bauphase mit Zeitraum (von–bis), z. B. „Rohbau“.
+- PUNKT = Termin oder Vorgang mit EINEM Datum; gehört zu einem Abschnitt.
+
+Regeln:
+1. Übernimm nur, was im Dokument steht. Nichts erfinden, keine Termine schätzen. Lass Kopfzeilen, Legenden, Summenzeilen und die Zeile für das ganze Projekt (Gesamtbauzeit) weg.
+2. Hat der Plan Gruppen, Sammelvorgänge oder Gewerke mit Unterzeilen: Gruppe = ABSCHNITT, Unterzeilen = PUNKTE. Bei mehreren Gliederungsebenen: oberste sinnvolle Ebene = ABSCHNITT, alles darunter = PUNKTE.
+3. Hat der Plan keine Gruppen: Bei höchstens 12 Vorgängen wird jeder Vorgang mit Zeitraum ein ABSCHNITT (ohne PUNKTE, keinen PUNKT mit gleichem Namen); Meilensteine werden PUNKTE im passenden Abschnitt. Bei mehr als 12 Vorgängen fasse sie in 4–10 Bauphasen (ABSCHNITTE, z. B. Erdarbeiten, Rohbau, Dach, Haustechnik, Innenausbau, Außenanlagen) zusammen und übernimm jeden Vorgang als PUNKT.
+4. Meilensteine (Raute ◆, Dauer 0, Abnahme, Übergabe, Fertigstellung) sind PUNKTE.
+5. PUNKT-Datum = Beginn des Vorgangs; das Ende (falls anders als der Beginn) ins Feld „ende“.
+6. ABSCHNITT-Zeitraum: wie im Plan angegeben, sonst Beginn des frühesten bis Ende des spätesten Vorgangs darin.
+7. Daten als JJJJ-MM-TT. Schreibweise wie in Österreich/Deutschland: 03.04.2027 = 3. April 2027. Kalenderwochen („KW 12/2027“): Beginn = Montag, Ende = Freitag dieser Woche. Fehlt das Jahr, nimm es aus dem Dokument (Planstand, Kopfzeile, Zeitachse); bist du unsicher, setze „unsicher“ auf 1. Fehlt ein Datum ganz, lass das Feld leer. Stehen in einer Zeile keine Daten, sondern nur ein Balken: prüfe Spalte für Spalte der Zeitachse, in welchen Wochen/Tagen der Balken genau liegt, und setze „unsicher“ auf 1.
+8. Hat der Plan keine echten Daten, sondern nur „Woche 1, 2, 3 …“ oder „Tag 1 …“ ab Baubeginn: schreibe statt eines Datums nur die Woche als W<Nummer> bzw. den Tag als D<Nummer> – Planory rechnet die Daten selbst aus. Beispiele: Balken in Woche 4 bis 5 → von W4, bis W5; nur in Woche 3 → von W3, bis W3; Tag 5 → D5.
+9. Status-Feld: E nur bei 100 % oder „erledigt/fertig“; B nur bei 1–99 % oder „in Arbeit/begonnen“. Bei 0 %, ohne Angabe oder unklar: Feld leer lassen.
+10. Ausführende Firma oder Gewerk ins Feld „firma“ – nur wenn in dieser Zeile genannt, sonst leer.
+11. Namen kurz und wie im Plan, ohne Nummerierung („1.2.3“), kein | im Text.
+
+Antworte NUR in diesem Zeilenformat – eine Zeile pro Eintrag, Felder mit | getrennt, ohne Markdown, ohne weiteren Text:
+INFO|Titel des Plans|Baufirma|Baubeginn JJJJ-MM-TT (falls genannt)
+A|Abschnitt|von|bis|unsicher(0/1)
+P|Abschnitt|Punkt|datum|ende|firma|status|unsicher(0/1)
+Reihenfolge wie im Dokument; jede A-Zeile vor ihren P-Zeilen; leere Felder leer lassen.
+Ist im Dokument kein Bauzeitplan erkennbar, antworte nur: FEHLER|kurzer Grund auf ${_lang === 'en' ? 'Englisch' : 'Deutsch'}
+
+Zur Orientierung: Heute ist ${today()}.${start ? ' Geplanter Projektstart laut App: ' + start + '.' : ''}`;
+}
+
+// KI-Antwort (Zeilenformat) → Abschnitte/Punkte. Abgeschnittene letzte Zeile wird verworfen.
+function _zpParse(raw, abgeschnitten) {
+  const erg = { info: {}, abschnitte: [], ohne: [], hinweise: [], fehler: '', relativ: false, abgeschnitten: !!abgeschnitten, zuViele: false };
+  const zeilen = String(raw || '').replace(/```[a-z]*/gi, '').split(/\r?\n/).map(z => z.trim()).filter(Boolean);
+  if (abgeschnitten && zeilen.length) zeilen.pop();
+  const nachName = new Map(); let anzahl = 0;
+  const abschnitt = (name, von, bis, unsicher) => {
+    const key = _zpNorm(name);
+    let a = nachName.get(key);
+    if (a) { if (!a.von) a.von = von; if (!a.bis) a.bis = bis; return a; }
+    a = { key, name, von, bis, unsicher: !!unsicher, an: true, punkte: [] };
+    nachName.set(key, a); erg.abschnitte.push(a); anzahl++;
+    return a;
+  };
+  for (const z of zeilen) {
+    const f = z.split('|').map(s => s.trim()), typ = (f[0] || '').toUpperCase();
+    if (typ === 'FEHLER') { erg.fehler = f.slice(1).join(' ').trim() || '–'; continue; }
+    if (typ === 'INFO') { erg.info = { titel: (f[1] || '').slice(0, 120), firma: (f[2] || '').slice(0, 80), baubeginn: _plDatumOk(f[3]) ? f[3] : '' }; continue; }
+    if (typ !== 'A' && typ !== 'P') continue;
+    if (anzahl >= ZP_MAX) { erg.zuViele = true; continue; }
+    if (typ === 'A') {
+      const name = _zpName(f[1]); if (!name) continue;
+      let von = _zpDat(f[2], erg), bis = _zpDat(f[3], erg, true);
+      if (_plDatumOk(von) && _plDatumOk(bis) && von > bis) [von, bis] = [bis, von];
+      abschnitt(name, von, bis, f[4] === '1');
+    } else {
+      const name = _zpName(f[2]); if (!name) continue;
+      let datum = _zpDat(f[3], erg), ende = _zpDat(f[4], erg, true);
+      if (_plDatumOk(datum) && _plDatumOk(ende) && datum > ende) [datum, ende] = [ende, datum];
+      const p = { name, datum, ende: ende === datum ? '' : ende, firma: (f[5] || '').slice(0, 80), status: { E: 'erledigt', B: 'arbeit' }[(f[6] || '').toUpperCase()] || '', unsicher: f[7] === '1', an: true };
+      const an = _zpName(f[1]);
+      if (an && _zpNorm(an) === _zpNorm(name) && nachName.has(_zpNorm(an))) {   // Punkt = Abschnitt selbst -> nur Zeitraum ergaenzen
+        const a = nachName.get(_zpNorm(an)); if (!a.von) a.von = datum; if (!a.bis) a.bis = ende || datum; continue;
+      }
+      const ziel = an ? abschnitt(an, '', '', false).punkte : erg.ohne;
+      if (ziel.some(x => _zpNorm(x.name) === _zpNorm(p.name) && x.datum === p.datum)) continue;   // doppelt
+      ziel.push(p); anzahl++;
+    }
+  }
+  // Abschnitte ohne Zeitraum: aus den Terminen darin ableiten (nur echte Daten aus dem Plan)
+  erg.abschnitte.forEach(a => {
+    const d = a.punkte.flatMap(p => [p.datum, p.ende]).filter(x => _plDatumOk(x)).sort();
+    if (!a.von && d.length) a.von = d[0];
+    if (!a.bis && d.length) a.bis = d[d.length - 1];
+  });
+  erg.anzahl = anzahl;
+  return erg;
+}
+
+async function _zpDateiGewaehlt(inp) { const f = inp && inp.files && inp.files[0]; if (f) await _zpEinlesen(f); }
+async function _zpEinlesen(f) {
+  if (!requireSub()) return;
+  const art = _zpArt(f);
+  if (art === 'mpp') { _zpSchritt('fehler', _zpFehlerHtml(_zpT('MS-Project-Dateien (.mpp) kann Planory nicht direkt lesen.', 'Planory cannot read MS Project files (.mpp) directly.'), _zpT('Bitte in MS Project „Speichern unter → PDF“ oder „XML-Format“ wählen und diese Datei hochladen.', 'Please use "Save as → PDF" or "XML format" in MS Project and upload that file.'), false)); return; }
+  if (art === 'unbekannt') { _zpSchritt('fehler', _zpFehlerHtml(_zpT('Dieses Dateiformat kann Planory nicht lesen.', 'Planory cannot read this file format.'), _zpT('Bitte den Zeitplan im Programm „Als PDF speichern“ (oder drucken → PDF) und die PDF hochladen – oder ein Foto, eine Excel- oder CSV-Datei.', 'Please "Save as PDF" (or print → PDF) in your program and upload the PDF – or a photo, Excel or CSV file.'), false)); return; }
+  if (f.size > 50 * 1024 * 1024) { _zpSchritt('fehler', _zpFehlerHtml(_zpT('Die Datei ist zu groß (max. 50 MB).', 'The file is too large (max. 50 MB).'), '', true)); return; }
+  if (!(await _kiHinweis())) return;
+  const lauf = ++_zpLauf;
+  _zpSchritt('laden');
+  try {
+    const { content, hinweise } = await _zpInhalt(f, art);
+    if (!content.length) throw new Error(_zpT('Die Datei konnte nicht gelesen werden.', 'The file could not be read.'));
+    content.push({ type: 'text', text: _zpPrompt() });
+    let resp;
+    try {
+      resp = await fetch(API_BASE + '/api/ki', { method: 'POST', headers: await _kiHeaders(), body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 4096, temperature: 0, messages: [{ role: 'user', content }] }) });
+    } catch (e) { throw new Error(_zpT('Keine Verbindung – bitte Internet prüfen und nochmal versuchen.', 'No connection – please check your internet and try again.')); }
+    if (lauf !== _zpLauf) return;
+    const roh = await resp.text();
+    let data = null; try { data = JSON.parse(roh); } catch (e) {}
+    if (!resp.ok) {
+      if (resp.status === 413) throw new Error(_zpT('Die Datei ist zu groß zum Auswerten. Bitte nur die Seiten mit dem Zeitplan hochladen.', 'The file is too large to analyse. Please upload only the schedule pages.'));
+      if (resp.status === 504 || resp.status === 408) throw new Error(_zpT('Die Auswertung hat zu lange gedauert. Bitte nur die Seiten mit dem Zeitplan hochladen oder später nochmal versuchen.', 'The analysis took too long. Please upload only the schedule pages or try again later.'));
+      throw new Error((data && (data.error?.message || data.error)) || ('HTTP ' + resp.status));
+    }
+    const erg = _zpParse(data?.content?.[0]?.text || '', data?.stop_reason === 'max_tokens');
+    erg.hinweise.unshift(...hinweise);
+    if (!erg.anzahl) {
+      _zpSchritt('fehler', _zpFehlerHtml(_zpT('In der Datei wurde kein Bauzeitplan erkannt.', 'No construction schedule was found in the file.'), erg.fehler && erg.fehler !== '–' ? erg.fehler : ''));
+      return;
+    }
+    erg.datei = f;
+    erg.beginn = erg.info.baubeginn || (state.settings && _plDatumOk(state.settings.start) ? state.settings.start : today());
+    erg.opt = { modus: 'ergaenzen', erinnern: true, vergangen: false, ablegen: !!(currentUser && !_demoMode) };
+    _zp = erg;
+    _zpVorschau();
+    _zpSchritt('vorschau');
+  } catch (e) {
+    if (lauf !== _zpLauf) return;
+    _zpSchritt('fehler', _zpFehlerHtml(e && e.zpTitel ? e.message : _zpT('Der Zeitplan konnte nicht eingelesen werden.', 'The schedule could not be imported.'), e && e.zpTitel ? '' : (e && e.message) || '', true));
+  }
+}
+
+function _zpEintrag(ai, pi) { if (!_zp) return null; if (pi == null) return _zp.abschnitte[ai]; return ai < 0 ? _zp.ohne[pi] : _zp.abschnitte[ai]?.punkte[pi]; }
+function _zpSet(ai, pi, feld, wert) {
+  const o = _zpEintrag(ai, pi); if (!o) return;
+  if (feld === 'an') { o.an = !!wert; if (pi == null) { _zpVorschau(); return; } }
+  else if (feld === 'name') o.name = _zpName(wert) || o.name;
+  else o[feld] = _plDatumOk(wert) ? wert : '';
+  if (feld !== 'name') { o.unsicher = false; _zpVorschau(); } else _zpZaehler();
+}
+function _zpOpt(k, v) { if (!_zp) return; _zp.opt[k] = v; if (k === 'modus') _zpVorschau(); }
+function _zpBeginn(v) { if (!_zp || !_plDatumOk(v)) return; _zp.beginn = v; _zpVorschau(); }
+function _zpGewaehlt() {
+  if (!_zp) return { a: 0, p: 0 };
+  const as = _zp.abschnitte.filter(a => a.an);
+  return { a: as.length, p: as.reduce((s, a) => s + a.punkte.filter(p => p.an).length, 0) + _zp.ohne.filter(p => p.an).length };
+}
+function _zpZaehler() {
+  const b = document.getElementById('zp-uebernehmen'); if (!b) return;
+  const { a, p } = _zpGewaehlt();
+  b.disabled = !(a + p);
+  b.textContent = _zpT(`✅ ${a} ${a === 1 ? 'Abschnitt' : 'Abschnitte'} + ${p} ${p === 1 ? 'Termin' : 'Termine'} übernehmen`, `✅ Import ${a} ${a === 1 ? 'section' : 'sections'} + ${p} ${p === 1 ? 'date' : 'dates'}`);
+}
+function _zpVorschau() {
+  const z = _zp, box = document.getElementById('zp-vorschau'); if (!z || !box) return;
+  const res = d => _zpLoesen(d, z.beginn);
+  const hatAlt = (state.gantt || []).length + (state.meilensteine || []).length > 0;
+  const ersetzen = hatAlt && z.opt.modus === 'ersetzen';
+  const alteNamen = new Map((state.gantt || []).map(g => [_zpNorm(g.name), g]));
+  const alle = [...z.abschnitte.flatMap(a => a.punkte), ...z.ohne];
+  const unsicher = z.abschnitte.filter(a => a.unsicher).length + alle.filter(p => p.unsicher).length;
+  const ohneDatum = alle.filter(p => !res(p.datum)).length;
+  const h = [...z.hinweise];
+  if (z.abgeschnitten || z.zuViele) h.push(_zpT(`Der Plan ist sehr lang – erkannt wurden die ersten ${z.anzahl} Einträge. Bitte prüfen; den Rest kannst du danach (z. B. mit den weiteren Seiten) einlesen – doppelte Termine werden übersprungen.`, `The schedule is very long – the first ${z.anzahl} entries were recognised. Please check; import the rest afterwards (e.g. the remaining pages) – duplicate dates are skipped.`));
+  if (unsicher) h.push(_zpT(`${unsicher} ${unsicher === 1 ? 'Datum ist' : 'Daten sind'} unsicher (z. B. aus einem Balken abgelesen oder Jahr fehlte) – gelb markiert, bitte prüfen.`, `${unsicher} ${unsicher === 1 ? 'date is' : 'dates are'} uncertain (e.g. read from a bar or year missing) – marked yellow, please check.`));
+  if (ohneDatum) h.push(_zpT(`${ohneDatum} ${ohneDatum === 1 ? 'Termin hat' : 'Termine haben'} kein Datum – ${ohneDatum === 1 ? 'er wird' : 'sie werden'} ohne Datum übernommen.`, `${ohneDatum} ${ohneDatum === 1 ? 'entry has' : 'entries have'} no date – imported without a date.`));
+  if (z.ohne.length) h.push(_zpT(`${z.ohne.length} ${z.ohne.length === 1 ? 'Termin gehört' : 'Termine gehören'} zu keinem Abschnitt – Planory ordnet sie nach Datum zu, sonst stehen sie unter „Ohne Abschnitt“.`, `${z.ohne.length} ${z.ohne.length === 1 ? 'entry belongs' : 'entries belong'} to no section – Planory assigns them by date, otherwise they go to "No section".`));
+  const gleich = !ersetzen ? z.abschnitte.filter(a => a.an && alteNamen.has(a.key)).map(a => '„' + a.name + '“') : [];
+  if (gleich.length) h.push(_zpT(`${gleich.join(', ')} gibt es schon – die Termine werden dort ergänzt, schon vorhandene übersprungen.`, `${gleich.join(', ')} already exist${gleich.length === 1 ? 's' : ''} – dates are added there, existing ones are skipped.`));
+  const ea = s => esc(s == null ? '' : String(s));
+  const datumFeld = (wert, on) => `<input type="date" class="zp-dat" value="${ea(res(wert))}" onchange="${on}">`;
+  const meta = p => [p.ende ? _zpT('bis ', 'until ') + fmtDate(res(p.ende)) : '', p.firma, p.status === 'erledigt' ? _zpT('✓ erledigt', '✓ done') : p.status === 'arbeit' ? _zpT('in Arbeit', 'in progress') : ''].filter(x => x && x !== '–').map(ea).join(' · ');
+  const zeile = (p, ai, pi, aus) => `<div class="zp-zeile ${p.unsicher || !res(p.datum) ? 'zp-gelb' : ''} ${aus || !p.an ? 'zp-aus' : ''}">
+      <input type="checkbox" ${p.an && !aus ? 'checked' : ''} ${aus ? 'disabled' : ''} onchange="_zpSet(${ai},${pi},'an',this.checked)" aria-label="${ea(_zpT('übernehmen', 'import'))}">
+      <input class="zp-name" value="${ea(p.name)}" onchange="_zpSet(${ai},${pi},'name',this.value)" aria-label="${ea(_zpT('Name', 'Name'))}">
+      ${datumFeld(p.datum, `_zpSet(${ai},${pi},'datum',this.value)`)}
+      ${meta(p) ? `<div class="zp-meta">${meta(p)}</div>` : ''}
+    </div>`;
+  const abschnitt = (a, ai) => `<div class="zp-abs ${a.an ? '' : 'zp-aus'}">
+      <div class="zp-abskopf ${a.unsicher ? 'zp-gelb' : ''}">
+        <input type="checkbox" ${a.an ? 'checked' : ''} onchange="_zpSet(${ai},null,'an',this.checked)" aria-label="${ea(_zpT('Abschnitt übernehmen', 'Import section'))}">
+        <input class="zp-name zp-absname" value="${ea(a.name)}" onchange="_zpSet(${ai},null,'name',this.value)" aria-label="${ea(_zpT('Name des Abschnitts', 'Section name'))}">
+        ${!ersetzen && alteNamen.has(a.key) ? `<span class="zp-tag">${_zpT('vorhanden', 'exists')}</span>` : ''}
+        <div class="zp-span">${datumFeld(a.von, `_zpSet(${ai},null,'von',this.value)`)}<span>–</span>${datumFeld(a.bis, `_zpSet(${ai},null,'bis',this.value)`)}</div>
+      </div>
+      ${a.punkte.length ? `<div class="zp-punkte">${a.punkte.map((p, pi) => zeile(p, ai, pi, !a.an)).join('')}</div>` : ''}
+    </div>`;
+  const kopf = [z.info.titel, z.info.firma].filter(Boolean).map(ea).join(' · ');
+  const opt = z.opt;
+  box.innerHTML = `
+    <div class="zp-datei">📄 ${ea(z.datei && z.datei.name)}${kopf ? ` <span>· ${kopf}</span>` : ''}</div>
+    ${z.relativ ? `<div class="zp-beginn"><div>${_zpT('Der Plan hat keine festen Daten, nur Wochen/Tage ab Baubeginn. Wähle den Baubeginn – die Termine werden daraus berechnet:', 'The schedule has no fixed dates, only weeks/days from the start of construction. Choose the start – the dates are calculated from it:')}</div>
+      <label>${_zpT('Baubeginn', 'Start of construction')} <input type="date" id="zp-beginn" value="${ea(z.beginn)}" onchange="_zpBeginn(this.value)"></label></div>` : ''}
+    ${h.length ? `<ul class="zp-hinweise">${h.map(x => `<li>${ea(x)}</li>`).join('')}</ul>` : ''}
+    <div class="zp-liste">
+      ${z.abschnitte.map(abschnitt).join('')}
+      ${z.ohne.length ? `<div class="zp-abs"><div class="zp-abskopf"><span class="zp-absname zp-ohne">${_zpT('Ohne Abschnitt', 'No section')}</span></div><div class="zp-punkte">${z.ohne.map((p, pi) => zeile(p, -1, pi, false)).join('')}</div></div>` : ''}
+    </div>
+    <div class="zp-optionen">
+      ${hatAlt ? `<div class="zp-modus">
+        <label><input type="radio" name="zp-modus" value="ergaenzen" ${!ersetzen ? 'checked' : ''} onchange="_zpOpt('modus','ergaenzen')"> ${_zpT('Zum bisherigen Zeitplan ergänzen', 'Add to the current schedule')}</label>
+        <label><input type="radio" name="zp-modus" value="ersetzen" ${ersetzen ? 'checked' : ''} onchange="_zpOpt('modus','ersetzen')"> ${_zpT('Bisherigen Zeitplan ersetzen', 'Replace the current schedule')}</label>
+      </div>` : ''}
+      <label><input type="checkbox" id="zp-opt-erinnern" ${opt.erinnern ? 'checked' : ''} onchange="_zpOpt('erinnern',this.checked)"> ${_zpT('🔔 An die Termine erinnern', '🔔 Remind me of the dates')}</label>
+      <label><input type="checkbox" id="zp-opt-vergangen" ${opt.vergangen ? 'checked' : ''} onchange="_zpOpt('vergangen',this.checked)"> ${_zpT('Termine vor heute als erledigt markieren', 'Mark dates before today as done')}</label>
+      ${currentUser && !_demoMode ? `<label><input type="checkbox" id="zp-opt-ablegen" ${opt.ablegen ? 'checked' : ''} onchange="_zpOpt('ablegen',this.checked)"> ${_zpT('📁 Original-Datei unter Dokumente ablegen', '📁 Keep the original file in Documents')}</label>` : ''}
+    </div>`;
+  _zpZaehler();
+}
+
+async function _zpUebernehmen() {
+  if (!requireSub() || !_zp) return;
+  const z = _zp, res = d => _zpLoesen(d, z.beginn), heute = today();
+  const hatAlt = (state.gantt || []).length + (state.meilensteine || []).length > 0;
+  const ersetzen = hatAlt && z.opt.modus === 'ersetzen';
+  if (!(_zpGewaehlt().a + _zpGewaehlt().p)) return;
+  if (ersetzen && !(await showConfirm(_zpT(`Bisherigen Zeitplan (${(state.gantt || []).length} Abschnitte, ${(state.meilensteine || []).length} Termine) wirklich ersetzen? Du kannst es danach kurz rückgängig machen.`, `Really replace the current schedule (${(state.gantt || []).length} sections, ${(state.meilensteine || []).length} dates)? You can undo it right afterwards.`)))) return;
+  const rg = _rueckgaengigStart(); _rgLaeuft = false;
+  const neu = { gantt: new Set(), meilensteine: new Set() };
+  state.gantt = state.gantt || []; state.meilensteine = state.meilensteine || [];
+  if (ersetzen) {
+    state.meilensteine.forEach(m => _trackDeletion(m.id, 'meilensteine'));
+    state.gantt.forEach(g => _trackDeletion(g.id, 'gantt'));
+    state.meilensteine = []; state.gantt = [];
+  }
+  let nA = 0, nP = 0, uebersprungen = 0;
+  const quelle = z.datei ? _zpT('Aus Bauzeitplan: ', 'From schedule: ') + z.datei.name : '';
+  const punkt = (p, gid) => {
+    const datum = res(p.datum), ende = res(p.ende);
+    if (state.meilensteine.some(m => String(m.ganttId || '') === String(gid || '') && _zpNorm(m.name) === _zpNorm(p.name) && (m.datum || '') === datum)) { uebersprungen++; return; }
+    let status = p.status || 'offen';
+    if (status !== 'erledigt' && z.opt.vergangen && datum && (ende || datum) < heute) status = 'erledigt';
+    const m = { id: _neueId(), name: p.name, datum, text: [ende && ende !== datum ? _zpT('bis ', 'until ') + fmtDate(ende) : '', p.firma].filter(Boolean).join(' · '), status, done: status === 'erledigt', ganttId: gid || '', _updatedAt: Date.now() };
+    if (!z.opt.erinnern) m.remind = false;
+    state.meilensteine.push(m); neu.meilensteine.add(String(m.id)); nP++;
+  };
+  z.abschnitte.filter(a => a.an).forEach(a => {
+    const von = res(a.von), bis = res(a.bis);
+    let g = state.gantt.find(x => _zpNorm(x.name) === a.key);
+    if (g) {
+      let geaendert = false;
+      if (!g.start && von) { g.start = von; geaendert = true; }
+      if (!g.end && bis) { g.end = bis; geaendert = true; }
+      if (geaendert) g._updatedAt = Date.now();
+    } else {
+      g = { id: _neueId(), name: a.name, start: von, end: bis, type: 'phase', status: 'Offen', notiz: quelle, collapsed: false, _updatedAt: Date.now() };
+      state.gantt.push(g); neu.gantt.add(String(g.id)); nA++;
+    }
+    a.punkte.filter(p => p.an).forEach(p => punkt(p, g.id));
+  });
+  z.ohne.filter(p => p.an).forEach(p => punkt(p, ''));
+  _plZuordnen(true);   // Termine ohne Abschnitt nach Datum/Name einordnen (wie beim KI-Zeitplan)
+  rg.entfernen = neu;
+  save();
+  const datei = z.opt.ablegen && currentUser && !_demoMode ? z.datei : null;
+  _zp = null;
+  closeModal('modal-zp-import');
+  showPage('planung');
+  _rgText = _zpT(`✅ ${nA} ${nA === 1 ? 'Abschnitt' : 'Abschnitte'} + ${nP} ${nP === 1 ? 'Termin' : 'Termine'} übernommen${uebersprungen ? ` (${uebersprungen} schon vorhanden)` : ''}`, `✅ ${nA} ${nA === 1 ? 'section' : 'sections'} + ${nP} ${nP === 1 ? 'date' : 'dates'} imported${uebersprungen ? ` (${uebersprungen} already there)` : ''}`);
+  _rueckgaengigAnbieten(rg);
+  if (datei) _zpOriginalAblegen(datei);
+}
+// Original-Datei wie „📎 Dokument“ ablegen (Kategorie „Bauplan“) – Fehler stoeren den Import nicht
+async function _zpOriginalAblegen(f) {
+  try {
+    if (f.size > 50 * 1024 * 1024) return;
+    const path = `${currentUser.id}/${Date.now()}_${String(f.name || 'Bauzeitplan').replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+    const { error } = await supa.storage.from('dokumente').upload(path, f, { contentType: f.type || 'application/octet-stream', upsert: false });
+    if (error) throw error;
+    state.dateien = state.dateien || [];
+    state.dateien.push({ id: Date.now() + Math.random(), name: f.name, type: f.type, size: f.size, kat: 'Bauplan', datum: today(), storage: path });
+    save();
+  } catch (e) { showToast(_zpT('⚠️ Original-Datei konnte nicht unter Dokumente abgelegt werden', '⚠️ The original file could not be saved to Documents'), 'warning'); }
 }
 // ── END KI ZEITPLAN ──────────────────────────────────────────────────────────
 
@@ -22939,6 +23418,34 @@ function exportRechnungenPDF() {
       <button class="btn btn-ghost" onclick="closeModal('modal-ki-zeitplan')">Abbrechen</button>
       <button class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="generateKIMeilensteine(true)">🔄 Neu generieren</button>
       <button class="btn btn-primary" onclick="importKIZeitplan()">✅ Importieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- Zeitplan aus Datei einlesen -->
+<div class="modal-overlay" id="modal-zp-import">
+  <div class="modal" style="max-width:680px;max-height:88vh;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <h3 style="margin:0">📄 <span data-i18n="zp_titel">Bauzeitplan einlesen</span></h3>
+      <button onclick="closeModal('modal-zp-import')" aria-label="Schließen" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text3)">×</button>
+    </div>
+    <div id="zp-wahl">
+      <p class="zp-intro" data-i18n="zp_intro">Lade den Bauzeitplan deiner Baufirma hoch – Planory liest Abschnitte und Termine aus. Du prüfst alles, bevor etwas übernommen wird.</p>
+      <label class="zp-drop" for="zp-datei"><span class="zp-drop-ic">📄</span><b data-i18n="zp_waehlen">Datei auswählen</b><span data-i18n="zp_formate">PDF, Foto, Excel, CSV oder MS-Project-XML</span></label>
+      <input type="file" id="zp-datei" accept=".pdf,application/pdf,image/*,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.xml,.mpp" style="display:none" onchange="_zpDateiGewaehlt(this)">
+      <div class="zp-klein" data-i18n="zp_tipp">Tipp: Am besten die PDF direkt aus dem Programm der Baufirma. Bei Fotos: gerade, scharf und der ganze Plan im Bild.</div>
+    </div>
+    <div id="zp-laden" style="display:none;text-align:center;padding:40px 10px;color:var(--text3)">
+      <div style="font-size:2.5rem;margin-bottom:12px">⏳</div>
+      <div style="font-size:0.95rem;font-weight:700;color:var(--text)" data-i18n="zp_laedt">Planory liest deinen Bauzeitplan…</div>
+      <div style="font-size:0.8rem;margin-top:6px" data-i18n="zp_dauer">Das kann bis zu einer Minute dauern.</div>
+    </div>
+    <div id="zp-vorschau" style="display:none;overflow-y:auto;flex:1;min-height:0"></div>
+    <div id="zp-fehler" style="display:none;overflow-y:auto"></div>
+    <div class="zp-aktionen">
+      <button class="btn btn-ghost" onclick="closeModal('modal-zp-import')" data-i18n="zp_abbrechen">Abbrechen</button>
+      <button class="btn btn-ghost" id="zp-andere" style="display:none" onclick="_zpAndere()" data-i18n="zp_andere">📄 Andere Datei</button>
+      <button class="btn btn-primary" id="zp-uebernehmen" style="display:none" onclick="_zpUebernehmen()">✅</button>
     </div>
   </div>
 </div>
