@@ -45,13 +45,15 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--p
 .chip{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:18px 30px;font-size:34px;font-weight:700;white-space:nowrap;box-shadow:0 18px 30px -18px rgba(22,25,31,.4)}
 .chip em{font-style:normal;color:var(--or)}
 /* Schluss */
-#logo{left:50%;top:640px;width:220px;height:220px;margin-left:-110px}
-#name{left:0;right:0;top:890px;text-align:center;font-weight:800;font-size:92px;letter-spacing:-1px}
+#marke{right:90px;top:300px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:46px;letter-spacing:-.5px}
+#marke svg{width:64px;height:64px}
+#logo{left:50%;top:600px;width:220px;height:220px;margin-left:-110px}
+#name{left:0;right:0;top:840px;text-align:center;font-weight:800;font-size:92px;letter-spacing:-1px}
 .end{left:0;right:0;text-align:center;font-weight:800;font-stretch:88%;font-size:104px;line-height:1.08}
 .end em{font-style:normal;color:var(--or)}
-#cta{left:50%;top:1420px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:30px 56px;font-size:44px;font-weight:700;white-space:nowrap}
+#cta{left:50%;top:1400px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:30px 56px;font-size:44px;font-weight:700;white-space:nowrap}
 #cta em{font-style:normal;color:var(--orf)}
-#store{left:0;right:0;top:1560px;text-align:center;font-family:M;font-size:28px;letter-spacing:.08em;color:var(--ink3)}
+#verf{left:0;right:0;top:1290px;text-align:center;font-size:44px;font-weight:700;color:#474c58}
 </style>
 </head>
 <body>
@@ -84,10 +86,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--p
 
   <svg id="logo" class="abs" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#11151f"/><rect x="20" y="56" width="30" height="28" fill="#fff"/><rect x="50" y="69" width="20" height="15" fill="#fff"/><rect x="48" y="66" width="24" height="3.5" rx="1" fill="#ff9f1c"/><rect x="52.5" y="72" width="15" height="12" fill="#11151f"/><path d="M15 56 L35 44 L55 56 Z" fill="#ff9f1c"/><rect x="24" y="72" width="9" height="12" fill="#11151f"/><rect x="38" y="62" width="8" height="8" fill="#ff9f1c"/><g stroke="#ff9f1c" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M79.5 84 V26 M83 84 V26"/><path d="M79.5 82 L83 79 L79.5 76 L83 73 L79.5 70 L83 67 L79.5 64 L83 61 L79.5 58 L83 55 L79.5 52 L83 49 L79.5 46 L83 43 L79.5 40 L83 37 L79.5 34 L83 31 L79.5 28"/><path d="M76 84 H86.5"/><path d="M79.5 26 L81.25 19 L83 26"/><path d="M32 26 H83"/><path d="M37 29.5 H79.5"/><path d="M32 26 L37 29.5 L44 26 L51 29.5 L58 26 L65 29.5 L72 26 L79 29.5"/><path d="M81.25 19 L48 26 M81.25 19 L60 26 M81.25 19 L72 26 M81.25 19 L89 26"/><path d="M83 26 H90"/></g><rect x="86.5" y="26.3" width="4.4" height="5.4" rx=".8" fill="#ff9f1c"/></svg>
   <div id="name" class="abs">Planory</div>
-  <div id="e1" class="abs end" style="top:1110px">Dein Budget.</div>
-  <div id="e2" class="abs end" style="top:1225px"><em>Immer im Blick.</em></div>
+  <div id="e1" class="abs end" style="top:1010px">Dein Budget.</div>
+  <div id="e2" class="abs end" style="top:1125px"><em>Immer im Blick.</em></div>
   <div id="cta" class="abs">Jetzt testen auf <em>planory.at</em></div>
-  <div id="store" class="abs">AUCH IM APP STORE</div>
+  <div id="verf" class="abs">Im App Store und im Web verfügbar</div>
+  <div id="marke" class="abs"><span>Planory</span></div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -147,12 +150,14 @@ function render(t) {
   set('logo', cl(l), (1 - cl(l)) * 40, 0, .7 + .3 * l);
   set('name', n, (1 - n) * 30);
   [['e1', 12.9], ['e2', 13.15]].forEach(([id, a]) => { const p = out3(seg(t, a, a + .6)); set(id, p, (1 - p) * 60); });
-  const c = back(seg(t, 13.6, 14.2));
+  const vf = out3(seg(t, 13.45, 14.0)); set('verf', vf, (1 - vf) * 30);
+  const c = back(seg(t, 13.8, 14.4));
   $('cta').style.opacity = cl(c); $('cta').style.transform = `translateX(-50%) scale(${.7 + .3 * c})`;
-  set('store', out3(seg(t, 14.0, 14.5)), 0);
+  // Marke oben rechts: von Anfang an sichtbar, macht dem grossen Logo am Schluss Platz
+  const mk = out3(seg(t, .2, .8)) * (1 - seg(t, 11.9, 12.3)); set('marke', mk, (1 - out3(seg(t, .2, .8))) * -20);
 }
 Promise.all([document.fonts.load('800 100px A'), document.fonts.load('500 20px M'), new Promise(r => { const i = document.querySelector('#handy img'); i.complete ? r() : (i.onload = r, i.onerror = r); })])
-  .then(() => { render(0); window.READY = true; });
+  .then(() => { const m = $('logo').cloneNode(true); m.removeAttribute('id'); m.removeAttribute('class'); $('marke').prepend(m); render(0); window.READY = true; });
 window.render = render;
 </script>
 </body>
