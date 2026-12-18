@@ -30,6 +30,7 @@ try { JSPDF = readFileSync(path.join(here, '..', 'node_modules', 'jspdf', 'dist'
 const lokal = (...teile) => { try { return readFileSync(path.join(here, '..', 'node_modules', ...teile), 'utf8'); } catch { return null; } };
 const AUTOTABLE = lokal('jspdf-autotable', 'dist', 'jspdf.plugin.autotable.min.js');
 const JSZIP = lokal('jszip', 'dist', 'jszip.min.js');
+const XLSXJS = lokal('xlsx', 'dist', 'xlsx.full.min.js');   // Excel-Leser (Bauzeitplan einlesen)
 const PDFJS = lokal('pdfjs-dist', 'build', 'pdf.min.js'), PDFJS_WORKER = lokal('pdfjs-dist', 'build', 'pdf.worker.min.js');
 // Chart.js ebenso (Budget-Grafik)
 let CHART = null;
@@ -71,6 +72,7 @@ async function boot(geraet = {}) {
     if (JSPDF && u.includes('jspdf.umd.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: JSPDF });
     if (AUTOTABLE && u.includes('jspdf.plugin.autotable')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: AUTOTABLE });
     if (JSZIP && u.includes('jszip.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: JSZIP });
+    if (XLSXJS && u.includes('xlsx.full.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: XLSXJS });
     if (PDFJS_WORKER && u.includes('pdf.worker.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: PDFJS_WORKER });
     if (PDFJS && u.includes('pdf.min.js')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: PDFJS });
     if (CHART && u.includes('chart.umd')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: CHART });
@@ -3809,6 +3811,201 @@ await scenario('Gesamtexport: ZIP mit Übersicht, Bautagebuch, Original-Dateien 
     if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
     return f.join(' · ');
   } finally { await d.ctx.close(); }
+});
+
+// ── Bauzeitplan aus Datei einlesen (KI-Antwort gestellt) ──
+async function zpLauf(antwort, dateiJs, vorbereitung = '') {
+  // antwort: { text, stop_reason, status } · dateiJs: JS-Ausdruck, der eine File liefert (im Browser)
+  let anfrage = null, aufrufe = 0;
+  const ki = async rt => {
+    aufrufe++; try { anfrage = JSON.parse(rt.request().postData() || '{}'); } catch (e) {}
+    if (antwort.status && antwort.status !== 200) return rt.fulfill({ status: antwort.status, contentType: 'application/json', body: JSON.stringify({ error: 'x' }) });
+    return rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ content: [{ type: 'text', text: antwort.text }], stop_reason: antwort.stop_reason || 'end_turn' }) });
+  };
+  await page.route('**/api/ki', ki);
+  try {
+    const r = await page.evaluate(async ({ dateiJs, vorbereitung }) => {
+      localStorage.setItem('planory_ki_hinweis', '1');
+      if (vorbereitung) await (new Function('return (async () => {' + vorbereitung + '})()'))();
+      showPage('planung'); openZeitplanImport();
+      const f = await (new Function('return (async () => ' + dateiJs + ')()'))();
+      await _zpEinlesen(f);
+      const sicht = id => getComputedStyle(document.getElementById(id)).display !== 'none';
+      return { vorschau: sicht('zp-vorschau'), fehler: sicht('zp-fehler'), fehlerText: document.getElementById('zp-fehler').innerText,
+        hinweise: [...document.querySelectorAll('#zp-vorschau .zp-hinweise li')].map(li => li.innerText), abs: document.querySelectorAll('#zp-vorschau .zp-abs').length,
+        knopf: document.getElementById('zp-uebernehmen').textContent, beginn: !!document.getElementById('zp-beginn') };
+    }, { dateiJs, vorbereitung });
+    return { ...r, anfrage, aufrufe };
+  } finally { await page.unroute('**/api/ki', ki); }
+}
+const ZP_SICHERN = `window.__zpAlt = JSON.stringify({ g: state.gantt, m: state.meilensteine });`;
+const zpZurueck = () => page.evaluate(() => { const a = JSON.parse(window.__zpAlt); state.gantt = a.g; state.meilensteine = a.m; closeModal('modal-zp-import'); document.getElementById('rg-balken')?.remove(); showConfirm = window.__echtesConfirm; save(); });
+const ZP_PDF = `new File([new Uint8Array([37,80,68,70,45,49,46,52,10])], 'Bauzeitplan Huber.pdf', { type: 'application/pdf' })`;
+
+await scenario('Bauzeitplan einlesen: gegliederter Plan → Abschnitte, Termine, Notizen, Status; vorhandener Abschnitt ergänzt; zweites Einlesen ohne Doppelte', async () => {
+  const text = ['INFO|Bauzeitplan EFH Huber|Muster Bau GmbH|2027-03-08',
+    'A|Erdarbeiten|2027-03-08|2027-03-19|0', 'P|Erdarbeiten|Baustelle einrichten|2027-03-08|2027-03-09|Muster Bau||0', 'P|Erdarbeiten|Aushub Baugrube|2027-03-10|2027-03-15|Erdbau Leitner|E|0',
+    'A|Rohbau|2027-03-22|2027-05-07|0', 'P|Rohbau|Bodenplatte|2027-03-22|2027-03-26|Muster Bau||0', 'P|Rohbau|1.2 Mauerwerk EG|2027-03-29|2027-04-09|Muster Bau|B|0', 'P|Rohbau|Rohbau fertig|2027-05-07||||0',
+    'A|Dach|2027-05-10|2027-05-28|1', 'P|Dach|Dachstuhl|2027-05-10|2027-05-14|Zimmerei Pichler||1', 'P||Bauabnahme|2027-06-01||||0'].join('\n');
+  const vorb = ZP_SICHERN + `state.gantt = [{ id: 9960001, name: 'Rohbau', start: '', end: '', status: 'Offen', _updatedAt: 1 }];
+    state.meilensteine = [{ id: 9960002, name: 'Bodenplatte', datum: '2027-03-22', ganttId: 9960001, status: 'offen', _updatedAt: 1 }];`;
+  const p = [];
+  try {
+    const r = await zpLauf({ text }, ZP_PDF, vorb);
+    if (!r.vorschau) return 'keine Vorschau: ' + r.fehlerText;
+    const inh = r.anfrage?.messages?.[0]?.content || [];
+    if (r.anfrage?.model !== 'claude-sonnet-4-6' || inh[0]?.type !== 'document' || !/ABSCHNITT/.test(inh[inh.length - 1]?.text || '')) p.push('KI-Anfrage falsch aufgebaut');
+    if (r.abs !== 4) p.push(`${r.abs} Abschnitte in der Vorschau statt 4 (3 + Ohne Abschnitt)`);
+    if (!r.hinweise.some(h => /unsicher/.test(h))) p.push('kein Hinweis auf unsichere Daten');
+    if (!r.hinweise.some(h => /„Rohbau“ gibt es schon/.test(h))) p.push('kein Hinweis auf vorhandenen Abschnitt');
+    if (!/3 Abschnitte \+ 7 Termine/.test(r.knopf)) p.push('Knopf: ' + r.knopf);
+    const s = await page.evaluate(async () => {
+      await _zpUebernehmen();
+      const g = n => state.gantt.find(x => x.name === n), m = n => state.meilensteine.filter(x => x.name === n);
+      return { erd: g('Erdarbeiten'), roh: g('Rohbau'), dach: g('Dach'), n: state.gantt.length, einr: m('Baustelle einrichten')[0], aushub: m('Aushub Baugrube')[0], mauer: m('Mauerwerk EG')[0],
+        boden: m('Bodenplatte').length, abnahme: m('Bauabnahme')[0], mN: state.meilensteine.length, balken: document.getElementById('rg-balken')?.innerText || '',
+        seite: document.querySelector('.page.active')?.id, offen: (c => c.contains('open') && !c.contains('closing'))(document.getElementById('modal-zp-import').classList) };
+    });
+    if (s.n !== 3 || !s.erd || s.erd.start !== '2027-03-08' || s.erd.end !== '2027-03-19') p.push('Abschnitt Erdarbeiten falsch');
+    if (!s.roh || s.roh.id !== 9960001 || s.roh.start !== '2027-03-22' || s.roh.end !== '2027-05-07') p.push('vorhandener Abschnitt Rohbau nicht ergänzt');
+    if (!s.einr || String(s.einr.ganttId) !== String(s.erd?.id) || !/bis 0?9\.0?3\.2027/.test(s.einr.text) || !/Muster Bau/.test(s.einr.text) || s.einr.datum !== '2027-03-08') p.push('Termin/Notiz falsch: ' + JSON.stringify(s.einr));
+    if (s.aushub?.status !== 'erledigt' || !s.aushub?.done) p.push('Status erledigt fehlt');
+    if (s.mauer?.status !== 'arbeit') p.push('Status „in Arbeit“ fehlt bzw. Nummerierung nicht entfernt');
+    if (s.boden !== 1) p.push(`Bodenplatte ${s.boden}× (doppelt)`);
+    if (!s.abnahme || s.abnahme.datum !== '2027-06-01') p.push('Termin ohne Abschnitt fehlt');
+    if (s.mN !== 7) p.push(`${s.mN} Termine statt 7`);
+    if (!/3 Termine|übernommen/.test(s.balken) || !/Rückgängig/.test(s.balken)) p.push('Rückgängig-Balken fehlt: ' + s.balken);
+    if (s.offen || s.seite !== 'page-planung') p.push(`Fenster nicht zu (${s.offen}) / nicht auf Zeitplan (${s.seite})`);
+    // zweites Einlesen: nichts doppelt
+    const r2 = await zpLauf({ text }, ZP_PDF);
+    const s2 = await page.evaluate(async () => { await _zpUebernehmen(); return { n: state.gantt.length, mN: state.meilensteine.length, balken: document.getElementById('rg-balken')?.innerText || '' }; });
+    if (!r2.vorschau || s2.n !== 3 || s2.mN !== 7) p.push(`zweites Einlesen: ${s2.n} Abschnitte, ${s2.mN} Termine (doppelt)`);
+    if (!/schon vorhanden/.test(s2.balken)) p.push('zweites Einlesen meldet die übersprungenen nicht');
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
+await scenario('Bauzeitplan einlesen: Plan nur mit Wochen ab Baubeginn → Baubeginn wählen, Daten werden berechnet; Erinnerungen abschaltbar', async () => {
+  const text = 'INFO|Terminplan Zubau|Holzbau Steiner|\nA|Erdarbeiten|T+0|T+11|0\nA|Holzbau|T+21|T+32|0\nP|Holzbau|Fenster|T+49||||0';
+  const p = [];
+  try {
+    const r = await zpLauf({ text }, ZP_PDF, ZP_SICHERN + 'state.gantt = []; state.meilensteine = [];');
+    if (!r.beginn) p.push('kein Feld „Baubeginn“');
+    const s = await page.evaluate(async () => {
+      _zpBeginn('2027-04-05'); _zpOpt('erinnern', false);
+      const vorschauDatum = document.querySelector('#zp-vorschau .zp-abs .zp-dat')?.value;
+      await _zpUebernehmen();
+      const g = n => state.gantt.find(x => x.name === n);
+      return { vorschauDatum, erd: g('Erdarbeiten'), holz: g('Holzbau'), fenster: state.meilensteine.find(m => m.name === 'Fenster') };
+    });
+    if (s.vorschauDatum !== '2027-04-05') p.push('Vorschau rechnet nicht mit dem Baubeginn');
+    if (s.erd?.start !== '2027-04-05' || s.erd?.end !== '2027-04-16') p.push('Erdarbeiten: ' + JSON.stringify([s.erd?.start, s.erd?.end]));
+    if (s.holz?.start !== '2027-04-26' || s.holz?.end !== '2027-05-07') p.push('Holzbau: ' + JSON.stringify([s.holz?.start, s.holz?.end]));
+    if (s.fenster?.datum !== '2027-05-24' || String(s.fenster?.ganttId) !== String(s.holz?.id)) p.push('Fenster: ' + JSON.stringify(s.fenster));
+    if (s.fenster?.remind !== false) p.push('Erinnerung trotz „aus“ an');
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
+await scenario('Bauzeitplan einlesen: wenn es nicht klappt (kein Zeitplan, .mpp, Word, Zeitüberschreitung) → Meldung mit Tipps, Zeitplan unverändert', async () => {
+  const p = [];
+  try {
+    const vor = await page.evaluate(() => { window.__zpAlt = JSON.stringify({ g: state.gantt, m: state.meilensteine }); return window.__zpAlt; });
+    const a = await zpLauf({ text: 'FEHLER|Das ist ein Angebot, kein Terminplan.' }, ZP_PDF);
+    if (!a.fehler || !/kein Bauzeitplan erkannt/.test(a.fehlerText) || !/Angebot, kein Terminplan/.test(a.fehlerText) || !/nicht verändert/.test(a.fehlerText)) p.push('FEHLER-Antwort: ' + a.fehlerText.slice(0, 80));
+    const b = await zpLauf({ text: 'x' }, `new File(['x'], 'plan.mpp')`);
+    if (b.aufrufe || !/\.mpp/.test(b.fehlerText) || !/PDF/.test(b.fehlerText)) p.push('.mpp: ' + b.aufrufe + ' KI-Aufrufe / ' + b.fehlerText.slice(0, 60));
+    const c = await zpLauf({ text: 'x' }, `new File(['x'], 'plan.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })`);
+    if (c.aufrufe || !/Dateiformat/.test(c.fehlerText)) p.push('Word-Datei nicht abgefangen');
+    const d = await zpLauf({ status: 504 }, ZP_PDF);
+    if (!/zu lange/.test(d.fehlerText)) p.push('Zeitüberschreitung: ' + d.fehlerText.slice(0, 60));
+    const e = await zpLauf({ text: 'Hier ist leider nichts Brauchbares.' }, ZP_PDF);
+    if (!e.fehler) p.push('leere Antwort führt nicht zur Meldung');
+    const nach = await page.evaluate(() => JSON.stringify({ g: state.gantt, m: state.meilensteine }));
+    if (nach !== vor) p.push('Zeitplan wurde verändert');
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
+await scenario('Bauzeitplan einlesen: sehr langer Plan (abgeschnittene Antwort) → Hinweis, erkannter Teil übernehmbar', async () => {
+  const zeilen = ['A|Rohbau|2027-03-01|2027-06-30|0'];
+  for (let i = 1; i <= 30; i++) zeilen.push(`P|Rohbau|Vorgang ${i}|2027-03-${String(i).padStart(2, '0')}|||||0`.replace('|||||0', '||||0'));
+  zeilen.push('P|Rohbau|Vorgang 31|2027-0');
+  const p = [];
+  try {
+    const r = await zpLauf({ text: zeilen.join('\n'), stop_reason: 'max_tokens' }, ZP_PDF, ZP_SICHERN + 'state.gantt = []; state.meilensteine = [];');
+    if (!r.hinweise.some(h => /sehr lang/.test(h))) p.push('kein Hinweis „sehr lang“');
+    if (!/30 Termine/.test(r.knopf)) p.push('Knopf: ' + r.knopf);
+    const n = await page.evaluate(async () => { await _zpUebernehmen(); return state.meilensteine.length; });
+    if (n !== 30) p.push(`${n} Termine übernommen statt 30`);
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
+await scenario('Bauzeitplan einlesen: „Bisherigen Zeitplan ersetzen“ + Rückgängig holt den alten zurück und entfernt die neuen', async () => {
+  const p = [];
+  try {
+    const r = await zpLauf({ text: 'A|Neu A|2027-01-01|2027-01-31|0\nP|Neu A|Neu P|2027-01-10||||0' }, ZP_PDF, ZP_SICHERN + `state.gantt = [{ id: 9960101, name: 'Alt 1', start: '2026-01-01', end: '2026-02-01', _updatedAt: 1 }, { id: 9960102, name: 'Alt 2', _updatedAt: 1 }];
+      state.meilensteine = [{ id: 9960103, name: 'Alt P', datum: '2026-01-05', ganttId: 9960101, status: 'erledigt', done: true, _updatedAt: 1 }];`);
+    if (!r.vorschau) return 'keine Vorschau';
+    const s = await page.evaluate(async () => {
+      if (!document.querySelector('#zp-vorschau input[name="zp-modus"][value="ersetzen"]')) return { keineWahl: true };
+      showConfirm = async () => true;
+      _zpOpt('modus', 'ersetzen');
+      await _zpUebernehmen();
+      const nach = { g: state.gantt.map(x => x.name).sort().join(','), m: state.meilensteine.map(x => x.name).join(',') };
+      document.getElementById('rg-knopf').click();
+      return { nach, zurueck: { g: state.gantt.map(x => x.name).sort().join(','), m: state.meilensteine.map(x => x.name + ':' + x.status).join(',') }, grab: !!(state._deletedIds || {})['9960101'] };
+    });
+    if (s.keineWahl) return 'keine Wahl „ersetzen“ trotz vorhandenem Zeitplan';
+    if (s.nach.g !== 'Neu A' || s.nach.m !== 'Neu P') p.push('Ersetzen: ' + JSON.stringify(s.nach));
+    if (s.zurueck.g !== 'Alt 1,Alt 2' || s.zurueck.m !== 'Alt P:erledigt') p.push('Rückgängig: ' + JSON.stringify(s.zurueck));
+    if (s.grab) p.push('Grabstein des wiederhergestellten Abschnitts blieb');
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
+await scenario('Bauzeitplan einlesen: Excel (Datum DD.MM.YYYY → JJJJ-MM-TT) und MS-Project-XML (ohne Basisplan-Daten) kommen richtig bei der KI an', async () => {
+  const p = [];
+  try {
+    const x = await zpLauf({ text: 'A|Rohbau|2027-04-06|2027-04-16|0' }, `(async () => {
+      const X = await _ladeXlsx();
+      const ws = X.utils.aoa_to_sheet([['Pos', 'Leistung', 'Start', 'Ende'], [1, 'Baustelleneinrichtung', 46483, 46484], [2, 'Erdarbeiten', 46485, 46493]]);
+      ['C2', 'D2', 'C3', 'D3'].forEach(k => { ws[k].z = 'DD.MM.YYYY'; });
+      const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Terminplan');
+      return new File([X.write(wb, { type: 'array', bookType: 'xlsx' })], 'Terminplan.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    })()`, ZP_SICHERN);
+    const t = (x.anfrage?.messages?.[0]?.content || []).map(c => c.text || '').join('\n');
+    if (!/## Tabellenblatt: Terminplan/.test(t) || !/1;Baustelleneinrichtung;2027-04-06;2027-04-07/.test(t) || !/2;Erdarbeiten;2027-04-08;2027-04-16/.test(t)) p.push('Excel-Text: ' + t.slice(0, 160).replace(/\n/g, ' ⏎ '));
+    if (!x.vorschau) p.push('Excel: keine Vorschau');
+    const xml = `<?xml version="1.0"?><Project xmlns="http://schemas.microsoft.com/project"><Tasks>
+      <Task><UID>1</UID><Name>Rohbau</Name><OutlineLevel>1</OutlineLevel><Start>2027-03-22T08:00:00</Start><Finish>2027-05-07T17:00:00</Finish><Milestone>0</Milestone><PercentComplete>0</PercentComplete></Task>
+      <Task><UID>2</UID><Name>Bodenplatte</Name><OutlineLevel>2</OutlineLevel><Start>2027-03-22T08:00:00</Start><Finish>2027-03-26T17:00:00</Finish><Milestone>0</Milestone><PercentComplete>100</PercentComplete><Baseline><Start>2026-01-01T08:00:00</Start><Finish>2026-01-02T08:00:00</Finish></Baseline></Task>
+    </Tasks></Project>`;
+    const m = await zpLauf({ text: 'A|Rohbau|2027-03-22|2027-05-07|0' }, `new File([${JSON.stringify(xml)}], 'Plan.xml', { type: 'text/xml' })`);
+    const tm = (m.anfrage?.messages?.[0]?.content || []).map(c => c.text || '').join('\n');
+    if (!/Ebene;Name;Beginn;Ende/.test(tm) || !/2;Bodenplatte;2027-03-22;2027-03-26;;100/.test(tm) || /2026-01-01/.test(tm)) p.push('XML-Text: ' + tm.slice(0, 200).replace(/\n/g, ' ⏎ '));
+  } finally { await zpZurueck(); }
+  return p.join(' · ');
+});
+
+await scenario('Bauzeitplan einlesen: Knopf „📄 Einlesen“ im Zeitplan und Vorschau passen aufs Handy (kein Seitwärts-Scrollen)', async () => {
+  const text = 'A|Baustelleneinrichtung und Erdarbeiten mit langem Namen|2027-03-08|2027-03-19|0\nP|Baustelleneinrichtung und Erdarbeiten mit langem Namen|Fundamenterder und Streifenfundamente samt Bewehrung|2027-03-16|2027-03-19|Baumeister Muster Bau GmbH & Co KG|B|1';
+  try {
+    const r = await zpLauf({ text }, ZP_PDF, ZP_SICHERN);
+    if (!r.vorschau) return 'keine Vorschau';
+    return await page.evaluate(() => {
+      const p = [], w = innerWidth;
+      const k = document.getElementById('btn-zp-import');
+      if (!k) p.push('kein Knopf „Einlesen“ im Zeitplan');
+      [...document.querySelectorAll('#plan-header-btns button')].forEach(b => { const r = b.getBoundingClientRect(); if (r.right > w + 1 || r.left < -1) p.push('Knopf ragt raus: ' + b.textContent.trim()); });
+      const m = document.querySelector('#modal-zp-import .modal').getBoundingClientRect();
+      document.querySelectorAll('#zp-vorschau .zp-zeile, #zp-vorschau .zp-abskopf, #zp-vorschau .zp-dat').forEach(el => { const r = el.getBoundingClientRect(); if (r.right > m.right + 1) p.push('ragt aus dem Fenster: ' + el.className); });
+      const v = document.getElementById('zp-vorschau'); if (v.scrollWidth > v.clientWidth + 1) p.push('Vorschau scrollt seitwärts');
+      if (document.documentElement.scrollWidth > w + 1) p.push('Seite scrollt seitwärts');
+      return [...new Set(p)].join(' · ');
+    });
+  } finally { await zpZurueck(); }
 });
 
 await scenario('Anmelden mit Apple/Google: Knöpfe nur wenn eingeschaltet (nur Web), richtiger Anbieter, Fehler-Rückkehr, Herkunft', async () => {
