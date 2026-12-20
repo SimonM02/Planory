@@ -4058,6 +4058,29 @@ await scenario('Bauzeitplan einlesen: Knopf „📄 Einlesen“ im Zeitplan und 
   } finally { await zpZurueck(); }
 });
 
+// ── Lange Texte (Simon, 20.12.2026: im Bautagebuch schrieb ein langer Titel über die Knöpfe) ──
+await scenario('Lange Texte: nichts ragt aus Karten, nichts überdeckt Knöpfe oder andere Texte (Handy + Computer)', async () => {
+  const HILFE = readFileSync(path.join(here, 'lange-texte.js'), 'utf8');
+  const SEITEN = ['dashboard', 'budget', 'kosten', 'rechnungen', 'zahlungsplan', 'kostenaufteilung', 'kostenchart', 'planung', 'aufgaben', 'helfer', 'tagebuch',
+    'fotos', 'grundrisse', 'dokumente', 'angebote', 'maengel', 'kontakte', 'dokumentation', 'wartung', 'abhaengigkeiten', 'settings'];
+  const fund = [];
+  const pruefe = async (pg, breite) => {
+    await pg.addScriptTag({ content: HILFE });
+    const alt = await pg.evaluate(() => JSON.stringify(state));
+    try {
+      await pg.evaluate(() => { __langFuellen(); try { Object.keys(PAGE_HINTS || {}).forEach(k => _seenHints.add(k)); } catch (e) {} });
+      for (const s of SEITEN) {
+        const r = await pg.evaluate(async s => { try { showPage(s); } catch (e) { return ['Seite lässt sich nicht öffnen: ' + e.message]; } await new Promise(r => setTimeout(r, 200)); return __langPruefen(s); }, s);
+        r.forEach(x => fund.push(`${breite} ${s}: ${x}`));
+      }
+    } finally { await pg.evaluate(a => { const o = JSON.parse(a); Object.keys(o).forEach(k => { state[k] = o[k]; }); showPage('dashboard'); }, alt); }
+  };
+  await pruefe(page, '390px');
+  const d = await boot({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false });
+  try { await pruefe(d.page, '1280px'); } finally { await d.ctx.close(); }
+  return fund.slice(0, 8).join(' · ') + (fund.length > 8 ? ` … (+${fund.length - 8} weitere)` : '');
+});
+
 await scenario('Anmelden mit Apple/Google: Knöpfe nur wenn eingeschaltet (nur Web), richtiger Anbieter, Fehler-Rückkehr, Herkunft', async () => {
   const d = await boot();
   try {
