@@ -1,6 +1,7 @@
 .vercel
 node_modules/
-.claude/
+.claude/*
+!.claude/agents/
 staging-repo/
 index-staging.html
 appicon-fullbleed.svg
