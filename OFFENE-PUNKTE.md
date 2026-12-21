@@ -7,7 +7,8 @@ Grundsatz: zuerst, was **neue Kund:innen bringt** (gefunden werden, leicht anmel
 Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweiligen Konten.
 
 **Block 1 – vor Weihnachten (ca. 1,5 Std.)**
-1. [ ] **iPhone-Update 1.4 hochladen** (falls noch nicht): `git pull` → `NAECHSTER-BUILD-v1.4.md` inkl. Schritt 3b.
+1. [x] **iPhone-Update 1.4 hochgeladen** (21.12.2026, Build 5) – noch: TestFlight-Test + in App Store Connect einreichen (Untertitel/Keywords, Review-Text).
+   - ⚠️ **Ab April 2027 verlangt Apple Xcode 27 (iOS-27-SDK)** für jeden Upload – vor dem nächsten Update am Mac Xcode aktualisieren. Altersfreigabe: neue Fragen (Standortfreigabe, Dating → „Nein“) bis 15.01.2027 beantworten; China (Festland) bei Verfügbarkeit abwählen (sonst Pflichtangaben bis 31.01.2027).
        Beim Einreichen neuen **Untertitel + Keywords** aus `APPSTORE-TEXT.md` mit eintragen.
        Vorher Supabase → Authentication → URL Configuration → Redirect URLs `https://planory.at/**`.
 2. [ ] **Google Search Console** (15 Min.): Sitemap `sitemap.xml` neu einreichen + „URL prüfen → Indexierung beantragen“ für:
