@@ -1,6 +1,6 @@
 # ⭐ iOS-Upload Version 1.4 – Schritt für Schritt
 
-**Stand 22.11.2026:** Alle neuen Funktionen sind im Web live und getestet. Für das iPhone-Update braucht es
+**Stand 21.12.2026:** Code fertig und getestet (172 App-Tests, 25 Sync-Tests grün). Ins Update kommt der ganze Entwicklungsstand – auch die neuen „Demnächst fällig“-Karten; die Apple/Google-Anmeldung ist im Code, in der App aber ausgeblendet (kommt mit 1.5). Für das iPhone-Update braucht es
 diese Datei, der Reihe nach abgearbeitet. Dauer insgesamt ca. 45 Minuten, plus Wartezeit bei Apple.
 
 > **Erledigt (Claude, 01.12.2026): Anmeldung nach der E-Mail-Bestätigung.** Wer sich in der App registriert,
@@ -12,7 +12,7 @@ diese Datei, der Reihe nach abgearbeitet. Dauer insgesamt ca. 45 Minuten, plus W
 > `https://planory.at/**` eintragen, falls es dort noch nicht steht. Ohne diesen Eintrag führt der Link nur
 > zur Startseite. Dort kommt dann der Hinweis „Zurück zur App“, es funktioniert also trotzdem.
 >
-> 👉 **Vor dem Build:** Claude bringt die Web-Seite für `?bestaetigt=app` live (nur nach deinem OK).
+> ✅ Die Web-Seite für `?bestaetigt=app` ist seit 01.12.2026 live.
 ---
 
 ## Schritt 1 – RevenueCat prüfen (Browser, ca. 5 Min.) – WICHTIG
@@ -120,27 +120,30 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
 • Many small improvements and bug fixes
    ```
    With widgets add at the top: `• NEW: Home Screen widgets – quick actions and upcoming dates`
-3. **App-Review-Informationen → Anmerkungen** (Prüfer-Konto bleibt, vorher einmal damit einloggen):
+3. **Untertitel und Keywords** (geht nur zusammen mit einer neuen Version – also jetzt): aus `APPSTORE-TEXT.md` übernehmen –
+   Deutsch: Untertitel „Hausbau-Budget & Bautagebuch“ + Keywords-Zeile; Englisch: Subtitle + Keywords aus dem englischen Teil.
+4. **App-Review-Informationen → Anmerkungen** (Prüfer-Konto bleibt, vorher einmal damit einloggen):
    ```
    Hello,
    Planory is a project-management app for adults building or renovating a house.
    New in 1.4: new design (light/dark); export of the whole project as a ZIP file (saved via the share sheet); filters for expenses and quotes; search; undo after delete;
    quotes with several attachments, versions and quote comparison; duplicate-invoice warning; PDF folder
-   per category; site-diary hours; automatic sign-in after email confirmation.
+   per category; site-diary hours; automatic sign-in after email confirmation; import of a construction schedule
+   from a file the user picks (PDF, photo, Excel) – the user checks a preview before anything is saved.
    Share to Planory: the app registers for PDF and image document types, so a PDF or photo can be sent
    from another app (share sheet / "Open in Planory"). The user then chooses where to file it (invoice,
    quote, document, plan or photo). Nothing is uploaded or analysed without the user's choice.
-   AI features (invoice/quote scan, quote comparison, building advisor): before the FIRST transfer of any
+   AI features (invoice/quote scan, schedule import, quote comparison, building advisor): before the FIRST transfer of any
    content to a third-party AI service, the app shows a one-time consent dialog ("Quick note … processed
    by an AI service – not for training", OK / Cancel). Cancel sends nothing. The provider (Anthropic, USA)
    is named in the privacy policy (https://planory.at/datenschutz.html). The demo account in the Sign-In
    Information has full access.
    Thank you!
    ```
-4. **Zur Prüfung hinzufügen → Zur Prüfung einreichen.**
+5. **Zur Prüfung hinzufügen → Zur Prüfung einreichen.**
 
 ## Schritt 7 – Danach (nicht für den Upload nötig)
-- **RevenueCat-Webhook** (OFFENE-PUNKTE 5c): Apple-Abos erscheinen dann auch in Supabase.
+- ✅ **RevenueCat-Webhook** läuft bereits (Apple-Abos erscheinen in Supabase).
 - **Fotos-Speicher absichern** (OFFENE-PUNKTE 10a): erst, wenn die meisten Nutzer 1.4 haben.
 - Die neuen Funktionen ins Info-/Hilfe-Material und in einen Instagram-Post übernehmen.
 
