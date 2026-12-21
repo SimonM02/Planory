@@ -83,14 +83,14 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
 
 ## Schritt 6 – App Store Connect: Version einreichen
 1. Planory → **iOS-App** → **+ Version** → `1.4` → **Build** wählen → Verschlüsselung: **Nein**.
-2. **„Neue Funktionen“** (Deutsch):
+2. **„Neue Funktionen“** (Deutsch) – ohne Emoji und Pfeile, sonst meldet App Store Connect „ungültiges Zeichen“:
    ```
    • Neues Design: runde Felder, eigene Auswahlfelder und Knöpfe – in Hell und Dunkel
    • NEU: Bauzeitplan einlesen – den Zeitplan der Baufirma (PDF, Foto, Excel) hochladen, Planory übernimmt Abschnitte und Termine nach deiner Prüfung
    • NEU: Projekt exportieren – das ganze Projekt als ZIP: Übersicht und Bautagebuch als PDF, alle Rechnungen, Angebote, Fotos und Pläne im Original, alle Listen als Excel-Tabellen
-• NEU: Teilen → Planory – PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken und wählen: Rechnung, Angebot, Dokument, Plan oder Foto
+• NEU: Teilen an Planory – PDF oder Foto z. B. aus Gmail oder Dateien direkt an Planory schicken und wählen: Rechnung, Angebot, Dokument, Plan oder Foto
    • NEU: Filter bei Ausgaben (Art, nicht im Budget, Status, bezahlt von, Zeitraum, mit/ohne Beleg) und bei Angeboten (Status, Kategorie, Suche)
-   • NEU: Suche über alles (🔍) und „Rückgängig“ nach dem Löschen
+   • NEU: Suche über alles und „Rückgängig“ nach dem Löschen
    • Angebote: mehrere Fotos/PDFs, Versionen und Angebote vergleichen – beim Einlesen bleibt das Original-PDF als Anhang
    • Doppelte Rechnungen werden erkannt; Mappe je Kategorie als ein PDF (z. B. für Bank oder Förderung)
    • Bautagebuch: Stunden eintippen und „Gleiche Stunden für alle“
@@ -107,9 +107,9 @@ Testen (TestFlight): Gmail → Mail mit PDF → Anhang antippen → Teilen-Symbo
    • New design: rounded fields, custom pickers and buttons – in light and dark
    • NEW: Import construction schedule – upload your contractor's schedule (PDF, photo, Excel); Planory takes over sections and dates after you check them
    • NEW: Export project – your whole project as a ZIP: overview and site diary as PDF, all invoices, quotes, photos and plans as originals, every list as an Excel table
-• NEW: Share → Planory – send a PDF or photo straight from Gmail, Files and more to Planory and choose: invoice, quote, document, plan or photo
+• NEW: Share to Planory – send a PDF or photo straight from Gmail, Files and more to Planory and choose: invoice, quote, document, plan or photo
    • NEW: Filters for expenses (type, not in budget, status, paid by, period, with/without receipt) and for quotes (status, category, search)
-   • NEW: Search everything (🔍) and "Undo" after deleting
+   • NEW: Search everything and "Undo" after deleting
    • Quotes: several photos/PDFs, versions and quote comparison – when a quote is read in, the original PDF stays attached
    • Duplicate invoices are detected; PDF folder per category (e.g. for your bank or a grant)
    • Site diary: type in hours and "Same hours for everyone"
