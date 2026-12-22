@@ -161,7 +161,8 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   Liste über das Kennzeichen „💰 Skonto genutzt?“ und im Ausgabe-Fenster („Skonto genutzt?“: offen/ja/nein). „Ja“ bucht
   `betrag` mit Skonto, der Rechnungsbetrag bleibt in `betragRechnung`/`nettoRechnung`, `skontoGenutzt=true`, Status
   wird „Bezahlt“. „Nein“ → `skontoGenutzt=false`. Im Fenster ist „Betrag“ immer der Rechnungsbetrag. Danach keine
-  Skonto-Erinnerungen mehr. Achtung: Bearbeitet eine alte App-Version (≤ 1.4) so eine Ausgabe, gehen die Skonto-Felder
+  Skonto-Erinnerungen mehr. Zusätzlich: Filter „Skonto“ in den Ausgaben (offen / genutzt / nicht genutzt) und auf der
+  Startseite bei „Demnächst fällig“ ein Eintrag „💰 Skonto genutzt?“, bis alle beantwortet sind. Achtung: Bearbeitet eine alte App-Version (≤ 1.4) so eine Ausgabe, gehen die Skonto-Felder
   verloren (der gebuchte Betrag bleibt) – erst ab Update 1.5 überall gleich.
 - **Förderungen (22.12.2026, Kundenwunsch; live im Web seit 22.12.2026, iPhone mit 1.5):** eigene Liste `state.foerderungen` (Zeilen-Typ `foerderungen` in `projekt_items`)
   im Budget. Felder: name, art (`zuschuss`|`kredit`), betrag, status (geplant/beantragt/bewilligt/ausbezahlt/abgelehnt), kat,

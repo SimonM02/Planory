@@ -805,7 +805,7 @@ try {
   .foe-zw small.grau { color:var(--text3); font-weight:500; }
   .foe-zw small { white-space:nowrap; font-size:0.68rem; color:#16a34a; font-weight:600; font-family:'Hanken Grotesk',sans-serif; }
   @media (min-width:601px) { .budget-detail-table .foe-zw { align-items:flex-start; } }
-  .fl-ic.t-foerderung { background: rgba(22,163,74,.14); }
+  .fl-ic.t-foerderung { background: rgba(22,163,74,.14); } .fl-ic.t-skontofrage { background: rgba(255,159,28,.18); }
   .bg-zw { font-size:1.02rem; font-weight:800; color:var(--text); font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere; }
   .bg-zw.red { color:var(--danger); } .bg-zw.green { color:var(--success); }
   .bg-zs { font-size:0.7rem; color:var(--text3); }
@@ -3644,6 +3644,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <label>Zeitraum<select id="kf-zeit" onchange="_kfSetzen()"><option value="">Alle</option><option value="monat">Dieser Monat</option><option value="vormonat">Letzter Monat</option><option value="jahr">Dieses Jahr</option><option value="vorjahr">Letztes Jahr</option><option value="eigen">Eigener Zeitraum</option></select></label>
           <label id="kf-eigen" style="display:none">Von – bis<span style="display:flex;gap:6px"><input type="date" id="kf-von" data-leer onchange="_kfSetzen()"><input type="date" id="kf-bis" data-leer onchange="_kfSetzen()"></span></label>
           <label>Beleg<select id="kf-beleg" onchange="_kfSetzen()"><option value="">Alle</option><option value="mit">Mit Beleg</option><option value="ohne">Ohne Beleg</option></select></label>
+          <label>Skonto<select id="kf-skonto" onchange="_kfSetzen()"><option value="">Alle</option><option value="offen">Skonto offen</option><option value="genutzt">Skonto genutzt</option><option value="nicht">Skonto nicht genutzt</option></select></label>
           <button type="button" class="btn btn-ghost" onclick="_kfLeeren()">Alle Filter aufheben</button>
         </div>
         <div id="kosten-filter-info" class="k-filter-info" style="display:none"></div>
@@ -7921,6 +7922,10 @@ const TEXTE = {
   "Bei „Ja“ bucht Planory den Betrag mit Skonto – „Betrag“ oben bleibt der Rechnungsbetrag.": { en: "With “Yes” Planory books the amount with the discount – “Amount” above stays the invoice amount." },
   "💰 Skonto genutzt?": { en: "💰 Discount used?" },
   "Hast du diese Rechnungen innerhalb der Skonto-Frist bezahlt? Dann bucht Planory den Betrag mit Skonto – so stimmen Kosten und Budget.": { en: "Did you pay these invoices within the discount period? Then Planory books the discounted amount – so your costs and budget are right." },
+  "Skonto": { en: "Cash discount" },
+  "Skonto offen": { en: "Discount open" },
+  "Skonto genutzt": { en: "Discount used" },
+  "Skonto nicht genutzt": { en: "Discount not used" },
 };
 // Auswahl-/Dropdown-Werte. WICHTIG: der gespeicherte Wert bleibt IMMER deutsch,
 // nur die Anzeige wird uebersetzt (sonst brechen bereits gespeicherte Daten).
@@ -9971,7 +9976,9 @@ const _FL_TYP = {
   wartung:     { seite: 'wartung',      edit: 'editWartung',   icon: '🔧', de: 'Wartung',     en: 'Maintenance' },
   skonto:      { seite: 'kosten',       edit: 'editKosten',    icon: '💰', de: 'Skonto',      en: 'Cash discount' },
   foerderung:  { seite: 'budget',       edit: 'editFoerderung', icon: '🏛️', de: 'Förderung',  en: 'Funding' },
+  skontofrage: { seite: 'kosten',       edit: '_skontoFrageOeffnen', icon: '💰', de: 'Skonto genutzt?', en: 'Discount used?' },
 };
+function _skontoFrageOeffnen(id) { _skontoNachfrage(id === 'alle' ? null : [id], true); }
 function _flOeffnen(typ, id) {
   const T = _FL_TYP[typ]; if (!T) return;
   document.getElementById('erinnerung-karte')?.remove();
@@ -9997,7 +10004,7 @@ function _flKarten(items) {
     return `<button type="button" class="fl-karte" onclick="_flOeffnen('${i.typ}', ${JSON.stringify(i.id ?? null).replace(/"/g, '&quot;')})">
       <span class="fl-ic t-${i.typ}" aria-hidden="true">${T.icon || '•'}</span>
       <span class="fl-text"><span class="fl-name" style="display:block">${e(i.name)}</span><span class="fl-sub" style="display:block">${e(sub)}</span></span>
-      <span class="fl-wann ${kl}">${_flWannText(d)}</span><span class="fl-pf" aria-hidden="true">›</span></button>`;
+      <span class="fl-wann ${i.wann ? 'heute' : kl}">${i.wann || _flWannText(d)}</span><span class="fl-pf" aria-hidden="true">›</span></button>`;
   }).join('')}</div>`;
 }
 
@@ -10019,6 +10026,11 @@ function renderDashReminders() {
   const fo = (state.foerderungen || []).filter(_foeFristOffen).sort((a,b) => String(a.frist).localeCompare(String(b.frist)))[0];
   if (fo) items.push({ typ:'foerderung', id:fo.id, name:fo.name || (_en?'Funding':'Förderung'), extra:_foeL(FOE_FRIST[fo.fristArt] || FOE_FRIST.sonst), datum:fo.frist });
   items.forEach(i => { i.diff = _daysUntilDateStr(i.datum); });
+  // offene Skonto-Fragen (Frist abgelaufen oder bezahlt, noch nicht beantwortet) – bis zur Antwort sichtbar
+  const sk = (state.kosten || []).filter(_skontoOffen);
+  if (sk.length) items.push({ typ:'skontofrage', id: sk.length === 1 ? String(sk[0].id) : 'alle', diff: 0, wann: _en ? 'open' : 'offen',
+    name: sk.length === 1 ? ([sk[0].anbieter, sk[0].beschr].filter(Boolean).join(' – ') || (_en ? 'Invoice' : 'Rechnung')) : (_en ? `${sk.length} invoices` : `${sk.length} Rechnungen`),
+    extra: _en ? 'answer now' : 'jetzt beantworten' });
   items.sort((a, b) => a.diff - b.diff);
   if (!items.length) { el.innerHTML = ''; return; }
   el.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 14px 12px">
@@ -10580,12 +10592,12 @@ function _kfUmschalten() {
 }
 function _kfFelder(f) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-  set('kf-art', f.art); set('kf-status', f.status); set('kf-person', f.person); set('kf-zeit', f.zeit); set('kf-von', f.von); set('kf-bis', f.bis); set('kf-beleg', f.beleg);
+  set('kf-art', f.art); set('kf-status', f.status); set('kf-person', f.person); set('kf-zeit', f.zeit); set('kf-von', f.von); set('kf-bis', f.bis); set('kf-beleg', f.beleg); set('kf-skonto', f.skonto);
   const e = document.getElementById('kf-eigen'); if (e) e.style.display = f.zeit === 'eigen' ? '' : 'none';
 }
 function _kfSetzen() {
   const v = id => document.getElementById(id)?.value || '';
-  const f = { art: v('kf-art'), status: v('kf-status'), person: v('kf-person'), zeit: v('kf-zeit'), von: v('kf-von'), bis: v('kf-bis'), beleg: v('kf-beleg') };
+  const f = { art: v('kf-art'), status: v('kf-status'), person: v('kf-person'), zeit: v('kf-zeit'), von: v('kf-von'), bis: v('kf-bis'), beleg: v('kf-beleg'), skonto: v('kf-skonto') };
   if (f.zeit !== 'eigen') { f.von = ''; f.bis = ''; }
   Object.keys(f).forEach(k => { if (!f[k]) delete f[k]; });
   _kfSchreiben(f); _kfFelder(f); renderKosten();
@@ -10617,11 +10629,15 @@ function _kfPasst(k, f) {
   const z = _kfZeitraum(f); if (z) { const dt = String(k.datum || '').slice(0, 10); if (!dt || dt < z[0] || dt > z[1]) return false; }
   if (f.beleg === 'mit' && !(k.scanUrl || k.scanData)) return false;
   if (f.beleg === 'ohne' && (k.scanUrl || k.scanData)) return false;
+  if (f.skonto === 'offen' && !_skontoOffen(k)) return false;
+  if (f.skonto === 'genutzt' && k.skontoGenutzt !== true) return false;
+  if (f.skonto === 'nicht' && k.skontoGenutzt !== false) return false;
   return true;
 }
 function _kfChips(f) {
   const T = { art: { budget: 'Im Budget', nib: 'Nicht im Budget / Eigenleistung' }, status: { Bezahlt: 'Bezahlt', Ausstehend: 'Offen', Storniert: 'Storniert' },
-    zeit: { monat: 'Dieser Monat', vormonat: 'Letzter Monat', jahr: 'Dieses Jahr', vorjahr: 'Letztes Jahr', eigen: 'Eigener Zeitraum' }, beleg: { mit: 'Mit Beleg', ohne: 'Ohne Beleg' } };
+    zeit: { monat: 'Dieser Monat', vormonat: 'Letzter Monat', jahr: 'Dieses Jahr', vorjahr: 'Letztes Jahr', eigen: 'Eigener Zeitraum' }, beleg: { mit: 'Mit Beleg', ohne: 'Ohne Beleg' },
+    skonto: { offen: 'Skonto offen', genutzt: 'Skonto genutzt', nicht: 'Skonto nicht genutzt' } };
   const chip = (key, text) => `<span class="k-chip" onclick="_kfWeg('${key}')" role="button" title="${esc(tt('Filter entfernen'))}">${esc(text)} ✕</span>`;
   const out = [];
   if (f.art) out.push(chip('art', tt(T.art[f.art] || f.art)));
@@ -10629,6 +10645,7 @@ function _kfChips(f) {
   if (f.person) out.push(chip('person', f.person === '__ohne' ? tt('Bezahlt von: ohne Angabe') : tt('Bezahlt von') + ': ' + f.person));
   if (f.zeit) out.push(chip('zeit', f.zeit === 'eigen' ? `${f.von ? fmtDate(f.von) : '…'} – ${f.bis ? fmtDate(f.bis) : '…'}` : tt(T.zeit[f.zeit])));
   if (f.beleg) out.push(chip('beleg', tt(T.beleg[f.beleg])));
+  if (f.skonto) out.push(chip('skonto', tt(T.skonto[f.skonto] || f.skonto)));
   return out;
 }
 function renderKosten() {

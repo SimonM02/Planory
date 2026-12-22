@@ -4158,6 +4158,12 @@ await scenario('Skonto: nach Ablauf Nachfrage, „Ja“ bucht mit Skonto (Budget
       const offen = m => (c => c.contains('open') && !c.contains('closing'))(document.getElementById(m).classList);
       const erg = {};
       window.__skontoAuchDemo = true;   // im Demo-Modus fragt die App beim Start bewusst nicht
+      const zeilenNach = f => { _kfSchreiben(f); showPage('kosten'); renderKosten(); return [...document.querySelectorAll('#kosten-table tr')].map(tr => tr.innerText).filter(t => /Wärmepumpe|Fußbodenheizung|Speicher/.test(t)).map(t => t.split('\n').find(x => /Wärmepumpe|Fußbodenheizung|Speicher/.test(x))); };
+      erg.filterOffen = zeilenNach({ skonto: 'offen' }).join(',');
+      erg.chip = document.getElementById('kosten-filter-info')?.innerText || '';
+      showPage('dashboard'); renderDashReminders();
+      erg.start = document.getElementById('dash-reminders')?.innerText || '';
+      _kfSchreiben({});
       erg.auto = _skontoNachfrage(null, false);
       erg.zeilen = [...document.querySelectorAll('#sk-liste .sk-zeile')].map(z => z.innerText.replace(/\n/g, ' '));
       _skontoAntwort('9930011', true);
@@ -4170,6 +4176,11 @@ await scenario('Skonto: nach Ablauf Nachfrage, „Ja“ bucht mit Skonto (Budget
       await new Promise(r => setTimeout(r, 400));
       erg.zu = !offen('modal-skonto');
       erg.zweitesMal = _skontoNachfrage(null, false);
+      erg.filterGenutzt = zeilenNach({ skonto: 'genutzt' }).join(',');
+      erg.filterNicht = zeilenNach({ skonto: 'nicht' }).join(',');
+      _kfSchreiben({});
+      showPage('dashboard'); renderDashReminders();
+      erg.startDanach = document.getElementById('dash-reminders')?.innerText || '';
       showPage('budget'); renderBudget();
       erg.budget = document.getElementById('bg-total-spent').textContent;
       showPage('kosten'); renderKosten();
@@ -4191,6 +4202,11 @@ await scenario('Skonto: nach Ablauf Nachfrage, „Ja“ bucht mit Skonto (Budget
       erg.export = ((_exDaten().tabellen['Ausgaben'] || []).find(z => z.includes('Wärmepumpe')) || []).join(' | ');
       return erg;
     });
+    if (!/Wärmepumpe/.test(r.filterOffen) || !/Fußbodenheizung/.test(r.filterOffen) || /Speicher/.test(r.filterOffen)) p.push('Filter „Skonto offen“: ' + r.filterOffen);
+    if (!/Skonto offen/.test(r.chip)) p.push('Filter-Chip fehlt: ' + r.chip);
+    if (!/Skonto genutzt\?/.test(r.start) || !/2 Rechnungen/.test(r.start)) p.push('Startseite zeigt die offenen Skonto-Fragen nicht: ' + r.start.replace(/\n/g, ' '));
+    if (r.filterGenutzt !== 'Wärmepumpe' || r.filterNicht !== 'Fußbodenheizung') p.push(`Filter genutzt/nicht genutzt: ${r.filterGenutzt} / ${r.filterNicht}`);
+    if (/Skonto genutzt\?/.test(r.startDanach)) p.push('Startseite zeigt die Skonto-Frage nach der Antwort noch');
     if (!r.auto || r.zeilen.length !== 2 || !r.zeilen.some(z => /Wärmepumpe/.test(z) && /9[.\s\u202f\u00a0]800/.test(z)) || r.zeilen.some(z => /Speicher/.test(z))) p.push('Nachfrage beim Start: ' + JSON.stringify({ auto: r.auto, zeilen: r.zeilen }));
     if (r.k1.betrag !== 9800 || r.k1.rechnung !== 10000 || Math.abs(r.k1.netto - 8166.66) > 0.02 || r.k1.status !== 'Bezahlt' || r.k1.g !== true) p.push('„Ja“: ' + JSON.stringify(r.k1));
     if (!r.nachJa.offen || r.nachJa.n !== 1) p.push('nach „Ja“ bleibt die zweite Frage nicht stehen: ' + JSON.stringify(r.nachJa));
@@ -4205,7 +4221,7 @@ await scenario('Skonto: nach Ablauf Nachfrage, „Ja“ bucht mit Skonto (Budget
     if (!/Speicher/.test(r.bezahltFrage)) p.push('beim Bezahlt-Markieren keine Nachfrage: ' + r.bezahltFrage);
     if (!/Skonto 2 %/.test(r.export)) p.push('Export ohne Skonto-Vermerk: ' + r.export);
   } finally {
-    await page.evaluate(() => { delete window.__skontoAuchDemo; const a = JSON.parse(window.__skAlt); state.kosten = a.k; state.budgetKat = a.b; state.foerderungen = a.f;
+    await page.evaluate(() => { delete window.__skontoAuchDemo; _kfSchreiben({}); const a = JSON.parse(window.__skAlt); state.kosten = a.k; state.budgetKat = a.b; state.foerderungen = a.f;
       document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id)); save(); showPage('dashboard'); });
   }
   return p.join(' · ');
