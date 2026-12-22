@@ -61,6 +61,8 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   Zahlen) · keine eigene Erinnerungs-Mail der App (Stripe-Mail optional).
 
 ## 4. Wichtige Entscheidungen & Regeln (Verlauf)
+- **Kundenmails (Simon, 22.12.2026):** den Gratismonat bzw. „kostenlos testen“ **nicht hervorheben** – am Ende
+  nur sachlich auf planory.at bzw. den App Store verweisen.
 - **Abmelden** meldet nur das eigene Gerät ab (`signOut({ scope: 'local' })`) – Konten werden
   teils von mehreren Personen geteilt. Nur „Konto löschen“ meldet alle Geräte ab.
 - **Mehrere Personen:** v1.4 = Profile „Wer bin ich?“ im gemeinsamen Konto; später evtl.
