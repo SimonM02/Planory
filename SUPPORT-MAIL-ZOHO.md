@@ -55,6 +55,9 @@ Dieses Passwort nimmst du dann in der Gmail- oder Outlook-App statt des normalen
 
 **Alternative:** die kostenlose **Zoho-Mail-App**. Die braucht keine Server-Einstellungen.
 
+## 7b. Signatur eintragen
+Fertige Signatur (mit Logo und als reiner Text) samt Anleitung: `marketing/signatur/SIGNATUR.md`.
+
 ## 8. Testen
 - Von deiner Gmail-Adresse an support@planory.at schreiben → kommt an?
 - Von support@planory.at an deine Gmail antworten → kommt an, nicht im Spam?
