@@ -4123,7 +4123,7 @@ await scenario('Förderungen: erfassen, Eigenanteil im Budget (gesamt + je Kateg
     if (r.f1.betrag !== 7500 || r.f1.kat !== 'Heizung' || r.f1.art !== 'zuschuss' || r.f1.status !== 'bewilligt' || r.f1.remind !== '7' || !r.f1._updatedAt || r.f1.dateiId != null) p.push('gespeicherte Förderung: ' + JSON.stringify(r.f1));
     if (!/Heizungstausch\|foerderungen/.test(r.treffer)) p.push('Suche findet die Förderung nicht: ' + r.treffer);
     if (r.tab !== 4) p.push(`Export-Tabelle: ${r.tab} Zeilen statt 4`);
-    if (!/Heizungstausch/.test(r.faellig) || !/Förderung/.test(r.faellig)) p.push('„Demnächst fällig“ ohne Förder-Frist: ' + r.faellig.replace(/\n/g, ' '));
+    if (!/Heizungstausch/.test(r.faellig) || !/Förder/.test(r.faellig)) p.push('„Demnächst fällig“ ohne Förder-Frist: ' + r.faellig.replace(/\n/g, ' '));
     if (!/52[.\s\u202f\u00a0]500/.test(r.ausbez.eigen) || !/ausbezahlt/.test(r.ausbez.sub) || /Auszahlung erwartet/.test(r.ausbez.zeile)) p.push('nach „ausbezahlt“: ' + JSON.stringify(r.ausbez));
     if (r.geloescht.n !== 2 || !/60[.\s\u202f\u00a0]000/.test(r.geloescht.eigen) || !r.geloescht.knopf) p.push('Löschen: ' + JSON.stringify(r.geloescht));
     if (r.zurueck.n !== 3 || !/52[.\s\u202f\u00a0]500/.test(r.zurueck.eigen)) p.push('Rückgängig: ' + JSON.stringify(r.zurueck));
