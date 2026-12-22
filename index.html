@@ -11030,6 +11030,13 @@ const FOE_FRIST = {
 };
 const _foeL = o => o ? (_lang === 'en' ? o.en : o.de) : '';
 const _foeT = (de, en) => _lang === 'en' ? en : de;
+function _foeWann(d) {
+  if (isNaN(d)) return '';
+  if (d < 0) return _foeT(d === -1 ? '1 Tag überfällig' : `${-d} Tage überfällig`, d === -1 ? '1 day overdue' : `${-d} days overdue`);
+  if (d === 0) return _foeT('heute', 'today');
+  if (d === 1) return _foeT('morgen', 'tomorrow');
+  return _foeT(`in ${d} Tagen`, `in ${d} days`);
+}
 function _foeZuschuss(f) { return !!f && f.art !== 'kredit' && (f.status === 'bewilligt' || f.status === 'ausbezahlt'); }
 function _foeFristOffen(f) { return !!f && /^\d{4}-\d{2}-\d{2}$/.test(String(f.frist || '')) && f.status !== 'ausbezahlt' && f.status !== 'abgelehnt'; }
 function _foeSummen(kat) {
@@ -11091,7 +11098,7 @@ function renderFoerderungen() {
     let frist = '';
     if (_foeFristOffen(f)) {
       const d = _daysUntilDateStr(f.frist);
-      frist = `<div class="foe-frist ${d < 0 ? 'ueber' : d <= 7 ? 'bald' : ''}">⏰ ${esc(_foeL(FOE_FRIST[f.fristArt] || FOE_FRIST.sonst))}: ${fmtDate(f.frist)} · ${_flWannText(d)}</div>`;
+      frist = `<div class="foe-frist ${d < 0 ? 'ueber' : d <= 7 ? 'bald' : ''}">⏰ ${esc(_foeL(FOE_FRIST[f.fristArt] || FOE_FRIST.sonst))}: ${fmtDate(f.frist)} · ${_foeWann(d)}</div>`;
     }
     const doc = f.dateiId != null && dat.has(String(f.dateiId)) ? (state.dateien || []).find(d => String(d.id) === String(f.dateiId)) : null;
     return `<div class="foe-zeile" onclick="editFoerderung('${id}')">
