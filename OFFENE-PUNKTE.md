@@ -7,7 +7,7 @@ Grundsatz: zuerst, was **neue Kund:innen bringt** (gefunden werden, leicht anmel
 Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweiligen Konten.
 
 **Block 1 – vor Weihnachten (ca. 1,5 Std.)**
-1. [x] **iPhone-Update 1.4 hochgeladen** (21.12.2026, Build 5) – noch: TestFlight-Test + in App Store Connect einreichen (Untertitel/Keywords, Review-Text).
+1. [x] **iPhone-Update 1.4 im App Store** (hochgeladen 21.12.2026, Build 5; laut Simon am 22.12.2026 erschienen) – enthält u. a. Bauzeitplan einlesen, Export, Teilen an Planory, Filter, „Demnächst fällig“-Karten.
    - ⚠️ **Ab April 2027 verlangt Apple Xcode 27 (iOS-27-SDK)** für jeden Upload – vor dem nächsten Update am Mac Xcode aktualisieren. Altersfreigabe: neue Fragen (Standortfreigabe, Dating → „Nein“) bis 15.01.2027 beantworten; China (Festland) bei Verfügbarkeit abwählen (sonst Pflichtangaben bis 31.01.2027).
        Beim Einreichen neuen **Untertitel + Keywords** aus `APPSTORE-TEXT.md` mit eintragen.
        Vorher Supabase → Authentication → URL Configuration → Redirect URLs `https://planory.at/**`.
