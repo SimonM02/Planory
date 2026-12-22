@@ -796,6 +796,13 @@ try {
   .foe-anhang .foe-weg { background:none; border:0; color:var(--danger); font:inherit; font-size:0.8rem; cursor:pointer; padding:0 2px; }
   .foe-zw { display:inline-flex; flex-direction:column; align-items:flex-end; }
   td:not([data-label]) .foe-zw, .foe-zw.links { align-items:flex-start; }
+  .sk-zeile { padding:12px 0; border-top:1px solid var(--border); }
+  .sk-zeile:first-child { border-top:0; padding-top:0; }
+  .sk-name { font-weight:700; color:var(--text); overflow-wrap:anywhere; }
+  .sk-sub { font-size:0.8rem; color:var(--text2); margin-top:3px; }
+  .sk-knoepfe { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  button.sk-frage { border:0; cursor:pointer; font-family:inherit; }
+  .foe-zw small.grau { color:var(--text3); font-weight:500; }
   .foe-zw small { white-space:nowrap; font-size:0.68rem; color:#16a34a; font-weight:600; font-family:'Hanken Grotesk',sans-serif; }
   @media (min-width:601px) { .budget-detail-table .foe-zw { align-items:flex-start; } }
   .fl-ic.t-foerderung { background: rgba(22,163,74,.14); }
@@ -3474,7 +3481,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       <div class="card">
         <div class="card-label">Ausgegeben</div>
         <div class="card-value red" id="d-spent">–</div>
-        <div class="card-sub">Tatsächliche Kosten</div>
+        <div class="card-sub" id="d-spent-sub" data-noi18n>Tatsächliche Kosten</div>
       </div>
       <div class="card">
         <div class="card-label">Verbleibend</div>
@@ -3664,11 +3671,10 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <div class="bg-ring-mitte"><strong id="bg-ring-pct">0%</strong><span>verbraucht</span></div></div>
         <div class="bg-zahlen">
           <div class="bg-zahl"><span class="bg-punkt" style="background:var(--text3)"></span><div><div class="bg-zl">Gesamtbudget</div><div class="bg-zw" id="bg-total-budget" data-private>€ 0</div></div></div>
-          <div class="bg-zahl"><span class="bg-punkt" style="background:#ff9f1c"></span><div><div class="bg-zl">Ausgegeben</div><div class="bg-zw red" id="bg-total-spent" data-private>€ 0</div></div></div>
+          <div class="bg-zahl"><span class="bg-punkt" style="background:#ff9f1c"></span><div><div class="bg-zl">Ausgegeben</div><div class="bg-zw red" id="bg-total-spent" data-private>€ 0</div><div class="bg-zsub" id="bg-spent-sub" data-noi18n data-private></div></div></div>
           <div class="bg-zahl"><span class="bg-punkt" style="background:var(--success)"></span><div><div class="bg-zl">Verbleibend</div><div class="bg-zw green" id="bg-total-rest" data-private>€ 0</div><div class="bg-zs" id="bg-total-pct">0% verbraucht</div></div></div>
           <div class="bg-zahl"><span class="bg-punkt" style="background:var(--warning)"></span><div><div class="bg-zl">Nicht verplant</div><div class="bg-zw" id="bg-unassigned" data-private>€ 0</div><div class="bg-zs">Ausgaben ohne Kategorie</div></div></div>
           <div class="bg-zahl" id="bg-foe-box" style="display:none"><span class="bg-punkt" style="background:#16a34a"></span><div><div class="bg-zl">Förderungen</div><div class="bg-zw green" id="bg-foe" data-private>€ 0</div><div class="bg-zsub" id="bg-foe-sub" data-noi18n data-private></div></div></div>
-          <div class="bg-zahl" id="bg-eigen-box" style="display:none"><span class="bg-punkt" style="background:var(--accent)"></span><div><div class="bg-zl">Eigenanteil bisher</div><div class="bg-zw" id="bg-eigen" data-private>€ 0</div><div class="bg-zsub" id="bg-eigen-sub" data-noi18n data-private></div></div></div>
         </div>
       </div>
       <div class="bg-kat-grafik" id="bg-kat-grafik">
@@ -4398,6 +4404,14 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div id="k-skonto-preview" style="display:none;background:#fefce8;border:1.5px solid #fde68a;border-radius:8px;padding:8px 14px;margin-bottom:16px;font-size:0.8rem;color:#854d0e">
       💰 Bei Zahlung bis <strong id="k-skonto-date-txt">–</strong>: <strong id="k-skonto-save-txt">€ 0</strong> sparen → Zahlung nur <strong id="k-skonto-total-txt">€ 0</strong>
+    </div>
+    <div class="form-row" id="k-skonto-genutzt-row" style="display:none"><label>Skonto genutzt?</label>
+      <select id="k-skonto-genutzt">
+        <option value="">Noch offen</option>
+        <option value="ja">Ja – mit Skonto bezahlt</option>
+        <option value="nein">Nein – ohne Skonto bezahlt</option>
+      </select>
+      <div style="font-size:0.75rem;color:var(--text3);margin-top:4px;line-height:1.45">Bei „Ja“ bucht Planory den Betrag mit Skonto – „Betrag“ oben bleibt der Rechnungsbetrag.</div>
     </div>
     <div class="form-row">
       <label>Rechnungsbild / Beleg (optional)</label>
@@ -5312,6 +5326,17 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
 </div>
 
 <!-- Wartung Modal -->
+<div class="modal-overlay" id="modal-skonto">
+  <div class="modal" style="width:520px">
+    <h3>💰 Skonto genutzt?</h3>
+    <p class="foe-hinweis" style="margin:0 0 12px">Hast du diese Rechnungen innerhalb der Skonto-Frist bezahlt? Dann bucht Planory den Betrag mit Skonto – so stimmen Kosten und Budget.</p>
+    <div id="sk-liste" data-noi18n></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-skonto')">Später</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-foerderung">
   <div class="modal" style="width:520px">
     <h3 id="foe-titel">🏛️ Förderung erfassen</h3>
@@ -5840,7 +5865,7 @@ function updateProjectHeader() {
 const PAGE_HINTS = {
   dashboard: 'Dein Projektüberblick – Budget, Fortschritt, offene Aufgaben und „Demnächst fällig“. Ganz oben der Schnellzugriff (über „Anpassen“ stellst du ihn selbst zusammen). Mit der Lupe oben – am Computer Strg/⌘ + K – findest du jeden Eintrag. Beträge kannst du mit einem Tipp verbergen, wenn jemand mitschaut.',
   kosten: 'Erfasse Ausgaben manuell oder fotografiere die Rechnung – Betrag, Firma und Datum werden automatisch erkannt. Gleiche Rechnungen erkennt Planory. Mit „Filter“ suchst du nach Zeitraum, „Bezahlt von“, offenen Rechnungen, fehlenden Belegen oder Ausgaben außerhalb des Budgets. „Mappe“ macht aus einer Kategorie ein PDF mit allen Belegen. Gelöscht? Einfach „Rückgängig“.',
-  budget:         'Teile dein Budget auf Gewerke auf und sieh auf einen Blick, wo du über- oder unterschreitest. Tippe auf eine Kategorie für Details und die PDF-Mappe. Unten erfasst du Förderungen – bewilligte Zuschüsse senken deinen Eigenanteil.',
+  budget:         'Teile dein Budget auf Gewerke auf und sieh auf einen Blick, wo du über- oder unterschreitest. Tippe auf eine Kategorie für Details und die PDF-Mappe. Unten erfasst du Förderungen – bewilligte Zuschüsse werden von den Kosten abgezogen.',
   meilensteine:   'Definiere wichtige Bauphasen mit Terminen. Überfällige Meilensteine werden automatisch rot markiert.',
   aufgaben: 'Links „Heute“, „Kommende Tage“ und deine Kategorien. Kreis antippen = erledigt (wiederkehrende Aufgaben springen zum nächsten Datum). Unteraufgaben über „⑂+“, mit der Person siehst du, wer zuständig ist. Auf Wunsch gleichst du Aufgaben mit Todoist ab (Einstellungen).',
   tagebuch: 'Tagesberichte mit Arbeitern, Stunden, Wetter und Fotos. Stunden einfach eintippen (z. B. 7,5) – „Gleiche Stunden für alle“ füllt alle Zeilen. Das Wetter wird automatisch geladen (Adresse in den Einstellungen). Über „Buch“ wird dein Tagebuch ein Fotobuch als PDF.',
@@ -5866,7 +5891,7 @@ const PAGE_HINTS = {
 const PAGE_HINTS_EN = {
   dashboard: 'Your project at a glance – budget, progress, open tasks and "Due soon". At the top is Quick Access (build your own with "Customise"). Use the magnifier at the top – Ctrl/⌘ + K on a computer – to find any entry. Hide amounts with one tap when someone is looking.',
   kosten: 'Record expenses manually or take a photo of the invoice – amount, company and date are recognised automatically. Planory spots duplicate invoices. Use "Filter" to narrow by period, "Paid by", open invoices, missing receipts or expenses outside the budget. "Folder" turns a category into one PDF with all receipts. Deleted by mistake? Just tap "Undo".',
-  budget:         'Split your budget across trades and see at a glance where you are over or under. Tap a category for details and the PDF folder. Below you can add funding – approved grants lower your own share.',
+  budget:         'Split your budget across trades and see at a glance where you are over or under. Tap a category for details and the PDF folder. Below you can add funding – approved grants are subtracted from the costs.',
   meilensteine:   'Define key construction phases with dates. Overdue milestones are highlighted in red automatically.',
   aufgaben: 'On the left: "Today", "Next days" and your categories. Tap the circle to complete (recurring tasks move to their next date). Add subtasks with "⑂+" and assign a person to see who is responsible. You can also sync tasks with Todoist (settings).',
   tagebuch: 'Daily reports with workers, hours, weather and photos. Just type the hours (e.g. 7.5) – "Same hours for everyone" fills every row. The weather is loaded automatically (address in settings). With "Book" your diary becomes a photo book as PDF.',
@@ -7866,7 +7891,6 @@ const TEXTE = {
   "⚠️ Anhang konnte nicht verarbeitet werden – Angebot ohne Anhang gespeichert": { en: "⚠️ Attachment could not be processed – quote saved without attachment" },
   "⚠️ PDF wird für die KI noch nicht unterstützt – bitte den Angebotstext einfügen oder ein Foto verwenden": { en: "⚠️ PDF is not supported by the AI yet – please paste the quote text or use a photo" },
   "Förderungen": { en: "Funding" },
-  "Eigenanteil bisher": { en: "Own share so far" },
   "+ Förderung": { en: "+ Funding" },
   "🏛️ Förderungen": { en: "🏛️ Funding" },
   "🏛️ Förderung erfassen": { en: "🏛️ Add funding" },
@@ -7890,6 +7914,13 @@ const TEXTE = {
   "✏️ Förderung aktualisiert": { en: "✏️ Funding updated" },
   "✅ Förderung gespeichert": { en: "✅ Funding saved" },
   "🗑 Förderung gelöscht": { en: "🗑 Funding deleted" },
+  "Skonto genutzt?": { en: "Discount used?" },
+  "Noch offen": { en: "Still open" },
+  "Ja – mit Skonto bezahlt": { en: "Yes – paid with discount" },
+  "Nein – ohne Skonto bezahlt": { en: "No – paid without discount" },
+  "Bei „Ja“ bucht Planory den Betrag mit Skonto – „Betrag“ oben bleibt der Rechnungsbetrag.": { en: "With “Yes” Planory books the amount with the discount – “Amount” above stays the invoice amount." },
+  "💰 Skonto genutzt?": { en: "💰 Discount used?" },
+  "Hast du diese Rechnungen innerhalb der Skonto-Frist bezahlt? Dann bucht Planory den Betrag mit Skonto – so stimmen Kosten und Budget.": { en: "Did you pay these invoices within the discount period? Then Planory books the discounted amount – so your costs and budget are right." },
 };
 // Auswahl-/Dropdown-Werte. WICHTIG: der gespeicherte Wert bleibt IMMER deutsch,
 // nur die Anzeige wird uebersetzt (sonst brechen bereits gespeicherte Daten).
@@ -9601,7 +9632,7 @@ function _widgetDaten() {
     dazu('zahlung', en ? 'Payment' : 'Zahlung', z.beschr || z.empfaenger || (en ? 'Payment' : 'Zahlung'), z.faellig);
   }
   for (const k of (state.kosten || [])) {
-    if (!(k.skontoProz > 0) || !k.skontoBis || k.status !== 'Ausstehend' || k.skontoBis < heute || k.skontoBis > bis30) continue;
+    if (!(k.skontoProz > 0) || !k.skontoBis || k.status !== 'Ausstehend' || k.skontoGenutzt != null || k.skontoBis < heute || k.skontoBis > bis30) continue;
     dazu('skonto', en ? 'Cash discount until' : 'Skonto bis', k.anbieter || k.beschr || (en ? 'Invoice' : 'Rechnung'), k.skontoBis);
   }
   for (const w of (state.wartungen || [])) {
@@ -10015,7 +10046,9 @@ function renderDashboard() {
     if (_dEl) _dEl.textContent = new Date().toLocaleDateString(_lang === 'en' ? 'en-GB' : 'de-AT',
       { weekday: 'short', day: 'numeric', month: 'short' });
   } catch(e) {}
-  const total = state.kosten.reduce((s, k) => s + (_imBudget(k) ? parseFloat(k.betrag)||0 : 0), 0);
+  const _bkD = _budgetKosten();
+  const total = _bkD.netto;   // wie im Budget: Kosten nach Förderung
+  try { const sub = document.getElementById('d-spent-sub'); if (sub) sub.textContent = _bkD.abzug > 0 ? _foeT(`nach Förderung (Rechnungen ${fmt(_bkD.brutto)})`, `after funding (invoices ${fmt(_bkD.brutto)})`) : tt('Tatsächliche Kosten'); } catch (e) {}
   // Immer die Summe der Budgetkategorien verwenden – identisch mit dem Budgetplan
   const budget = _budgetGesamt();
   const remaining = budget - total;
@@ -10343,6 +10376,9 @@ async function saveKosten() {
     ...(document.getElementById('k-im-budget')?.checked === false ? { imBudget: false } : {}),
     _updatedAt: Date.now()
   };
+  // Skonto genutzt? „Betrag“ im Fenster ist immer der Rechnungsbetrag
+  const _skG = document.getElementById('k-skonto-genutzt')?.value || '';
+  if (item.skontoProz > 0 && _skG) _skontoSetzen(item, _skG === 'ja');
 
   if (editId) {
     const idx = state.kosten.findIndex(k => String(k.id) === String(editId));
@@ -10351,7 +10387,7 @@ async function saveKosten() {
     (state.gescannteRechnungen || []).forEach(r => {
       if (String(r.kostenId) !== String(editId)) return;
       Object.assign(r, { datum: item.datum, beschr: item.beschr, anbieter: item.anbieter, kat: item.kat, mwst: item.mwst,
-        netto: item.netto, brutto: item.betrag, status: item.status, scanUrl: item.scanUrl, scanPath: item.scanPath,
+        netto: item.nettoRechnung ?? item.netto, brutto: item.betragRechnung ?? item.betrag, status: item.status, scanUrl: item.scanUrl, scanPath: item.scanPath,
         scanData: item.scanData, _updatedAt: Date.now() });
     });
   } else {
@@ -10368,13 +10404,16 @@ async function saveKosten() {
   _kostenFormZu();
   _renderKostenAnsichten();
   showToast(editId ? '✏️ Ausgabe aktualisiert' : '✅ Ausgabe eingebucht', 'success');
+  // als bezahlt markiert, Skonto aber noch offen → gleich nachfragen
+  if (item.status === 'Bezahlt' && _skontoOffen(item)) setTimeout(() => { try { _skontoNachfrage([item.id], true); } catch (e) {} }, 450);
 }
 // Ausgabe-Fenster schliessen und fuer die naechste Ausgabe leeren
 function _kostenFormZu() {
   closeModal('modal-kosten');
   document.getElementById('k-edit-id').value = '';
   document.getElementById('k-modal-title').textContent = 'Ausgabe erfassen';
-  ['k-datum','k-beschr','k-betrag','k-netto-input','k-anbieter','k-skonto-proz','k-skonto-bis'].forEach(id => document.getElementById(id).value = '');
+  ['k-datum','k-beschr','k-betrag','k-netto-input','k-anbieter','k-skonto-proz','k-skonto-bis','k-skonto-genutzt'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  { const r = document.getElementById('k-skonto-genutzt-row'); if (r) r.style.display = 'none'; }
   document.getElementById('k-mwst-preview').textContent = (_lang === 'en') ? 'VAT amount: € 0.00' : 'MwSt-Betrag: € 0,00';
   document.getElementById('k-skonto-preview').style.display = 'none';
 }
@@ -10400,8 +10439,8 @@ function editKosten(id) {
   document.getElementById('k-datum').value   = k.datum || '';
   document.getElementById('k-beschr').value  = k.beschr || '';
   document.getElementById('k-anbieter').value = k.anbieter || '';
-  document.getElementById('k-betrag').value  = _betragText(k.betrag || '');
-  document.getElementById('k-netto-input').value = _betragText(k.netto ?? k.betrag ?? '');
+  document.getElementById('k-betrag').value  = _betragText((k.betragRechnung ?? k.betrag) || '');   // Rechnungsbetrag (vor Skonto)
+  document.getElementById('k-netto-input').value = _betragText(k.nettoRechnung ?? k.netto ?? k.betrag ?? '');
   const mwstSel = document.getElementById('k-mwst');
   _selectValue(mwstSel, String(k.mwst || 0));
   const statusSel = document.getElementById('k-status');
@@ -10413,6 +10452,7 @@ function editKosten(id) {
   toggleBezahltVon('k-status', 'k-bezahlt-von');   // war nach einer "Ausstehend"-Ausgabe sonst ausgegraut
   document.getElementById('k-skonto-proz').value = k.skontoProz || '';
   document.getElementById('k-skonto-bis').value  = k.skontoBis  || '';
+  { const sg = document.getElementById('k-skonto-genutzt'); if (sg) sg.value = k.skontoGenutzt === true ? 'ja' : k.skontoGenutzt === false ? 'nein' : ''; }
   { const ib = document.getElementById('k-im-budget'); if (ib) ib.checked = k.imBudget !== false; }
   _kBeleg = k.scanUrl || k.scanData || null;
   _kBelegChanged = false;
@@ -10463,7 +10503,8 @@ function openBudgetDrilldown(katName) {
   const kat    = state.budgetKat.find(b => b.name === katName) || {};
   const items  = state.kosten.filter(k => k.kat === katName && _imBudget(k));
   const budget = kat.budget || 0;
-  const spent  = items.reduce((s,k) => s + (parseFloat(k.betrag)||0), 0);
+  const _kv    = _budgetKosten().kat[katName] || { brutto: 0, abzug: 0, foe: 0 };
+  const spent  = items.reduce((s,k) => s + (parseFloat(k.betrag)||0), 0) - (_kv.abzug || 0);   // nach Förderung
   const rest   = budget - spent;
   const pct    = budget > 0 ? Math.round(spent / budget * 100) : 0;
 
@@ -10476,7 +10517,7 @@ function openBudgetDrilldown(katName) {
     <div class="card" style="padding:14px 16px">
       <div class="card-label">Ausgegeben</div>
       <div style="font-size:1.3rem;font-weight:800;color:var(--danger);font-family:'Hanken Grotesk',sans-serif">${fmt(spent)}</div>
-      <div style="font-size:0.75rem;color:var(--text3);margin-top:3px">${items.length} Buchungen</div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-top:3px">${items.length} Buchungen${_kv.abzug > 0 ? ` · <span style="color:#16a34a;font-weight:600">− ${_foeT('Förderung', 'Funding')} ${fmt(_kv.abzug)}</span>` : ''}</div>
     </div>
     <div class="card" style="padding:14px 16px">
       <div class="card-label">Rest</div>
@@ -10657,9 +10698,13 @@ function renderKosten() {
       const mwstLabel = k.mwst > 0 ? `<span class="badge badge-yellow" style="font-size:0.65rem">${k.mwst}%</span>` : `<span class="badge badge-gray" style="font-size:0.65rem">0%</span>`;
       const nowD = new Date(); nowD.setHours(0,0,0,0);
       let skontoBadge = '';
-      if (k.skontoProz > 0 && k.skontoBis && k.status === 'Ausstehend') {
+      if (k.skontoProz > 0 && k.skontoGenutzt === true) {
+        skontoBadge = `<span class="badge badge-green" style="font-size:0.62rem;margin-left:4px" title="${_skT('Rechnung', 'Invoice')} ${fmt(k.betragRechnung)}">💰 −${k.skontoProz}% ${_skT('Skonto', 'discount')}</span>`;
+      } else if (_skontoOffen(k)) {
+        skontoBadge = `<button type="button" class="badge badge-red sk-frage" style="font-size:0.62rem;margin-left:4px" onclick="_skontoNachfrage(['${esc(String(k.id))}'], true)">💰 ${_skT('Skonto genutzt?', 'Discount used?')}</button>`;
+      } else if (k.skontoProz > 0 && k.skontoBis && k.status === 'Ausstehend' && k.skontoGenutzt == null) {
         const diff = Math.ceil((new Date(k.skontoBis) - nowD) / 86400000);
-        if (diff < 0) skontoBadge = `<span class="badge badge-red" style="font-size:0.62rem;margin-left:4px" title="Skonto-Frist abgelaufen">💰 Skonto abgelaufen</span>`;
+        if (diff < 0) skontoBadge = '';
         else if (diff <= 7) skontoBadge = `<span class="badge badge-yellow" style="font-size:0.62rem;margin-left:4px" title="Skonto bis ${fmtDate(k.skontoBis)}">💰 Skonto noch ${diff}d!</span>`;
         else skontoBadge = `<span class="badge badge-gray" style="font-size:0.62rem;margin-left:4px" title="Skonto bis ${fmtDate(k.skontoBis)}">💰 ${k.skontoProz}%</span>`;
       }
@@ -10669,7 +10714,7 @@ function renderKosten() {
         <td data-title>${esc(k.beschr)}${(k.scanUrl||k.scanData)?` <img src="${_belegThumb(k)}" onerror="this.onerror=null;this.src=DOC_THUMB" onclick="openKostenBeleg(${k.id})" title="Beleg ansehen" style="width:26px;height:26px;object-fit:cover;border-radius:5px;border:1px solid var(--border);cursor:pointer;vertical-align:middle;margin-left:4px">`:''}${k.anbieter?`<br><span style="font-size:0.75rem;color:var(--text3)">${esc(k.anbieter)}</span>`:''}${k.aiScanned?`<span class="badge badge-purple" style="margin-left:6px;font-size:0.6rem"><svg viewBox="0 0 24 24" style="width:10px;height:10px;fill:#ff9f1c;vertical-align:-1px" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/></svg> KI</span>`:''}${skontoBadge}${k.imBudget===false?`<span class="badge badge-gray" style="margin-left:6px;font-size:0.6rem">${tt('nicht im Budget')}</span>`:''}</td>
         <td class="hide-mobile" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem">${fmt(netto)}</td>
         <td class="hide-mobile" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text3)">${mwstBetrag > 0 ? fmt(mwstBetrag) : '–'} ${mwstLabel}</td>
-        <td data-label="${tt('Brutto')}" style="font-family:'JetBrains Mono',monospace;font-weight:600">${fmt(k.betrag)}</td>
+        <td data-label="${tt('Brutto')}" style="font-family:'JetBrains Mono',monospace;font-weight:600">${k.skontoGenutzt === true && k.betragRechnung != null ? `<span class="foe-zw">${fmt(k.betrag)}<small class="grau">${_skT('Rechnung', 'Invoice')} ${fmt(k.betragRechnung)}</small></span>` : fmt(k.betrag)}</td>
         <td data-label="${tt('Status')}"><span class="badge ${k.status==='Bezahlt'?'badge-green':k.status==='Ausstehend'?'badge-yellow':'badge-red'}">${k.status}</span></td>
         <td><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center">
           <button class="action-btn ic" onclick="editKosten(${k.id})" title="Bearbeiten">${_icStift()}</button>
@@ -10860,8 +10905,9 @@ function _zeichneBudgetGrafik(totalBudget, totalSpent) {
         backgroundColor: [ueber ? (css('--danger') || '#dc2626') : '#ff9f1c', leer], borderWidth: 0 }] },
     options: { cutout: '74%', responsive: true, maintainAspectRatio: true, animation: { duration: 350 },
       plugins: { legend: { display: false }, tooltip: { enabled: totalBudget > 0, callbacks: { label: c => ' ' + c.label + ': ' + fmt(c.raw) } } } } });
+  const _bk = _budgetKosten();
   const kats = (state.budgetKat || []).map(k => ({ name: String(k.name || ''), budget: parseFloat(k.budget) || 0, color: k.color || '#3d6ff8',
-    spent: state.kosten.filter(x => x.kat === k.name && _imBudget(x)).reduce((s, x) => s + (parseFloat(x.betrag) || 0), 0) }));
+    spent: (_bk.kat[k.name] || {}).netto || 0 }));
   const box = document.getElementById('bg-kat-grafik');
   if (box) box.style.display = kats.length ? '' : 'none';
   const wrap = document.getElementById('bg-bar-wrap');
@@ -10894,7 +10940,8 @@ function renderBudget() {
   });
 
   const totalBudget = state.budgetKat.reduce((s,k) => s + k.budget, 0);
-  const totalSpent  = state.kosten.filter(_imBudget).reduce((s,k) => s + (parseFloat(k.betrag)||0), 0);
+  const _bk         = _budgetKosten();          // Kosten nach Förderung (bewilligte Zuschüsse abgezogen)
+  const totalSpent  = _bk.netto;
   const totalRest   = totalBudget - totalSpent;
   const totalPct    = totalBudget > 0 ? Math.round(totalSpent / totalBudget * 100) : 0;
 
@@ -10913,7 +10960,7 @@ function renderBudget() {
   document.getElementById('bg-unassigned').textContent   = fmt(unassigned);
   document.getElementById('bg-pct-label').textContent    = `${fmt(totalBudget)} ${tt('Gesamtbudget')}`;
   document.getElementById('bg-kat-count').textContent    = `${state.budgetKat.length} ${tt(state.budgetKat.length === 1 ? 'Kategorie' : 'Kategorien')}`;
-  try { _foeBlick(totalBudget, totalSpent); renderFoerderungen(); } catch (e) { console.warn('[foerderungen]', e?.message); }
+  try { _foeBlick(_bk); renderFoerderungen(); } catch (e) { console.warn('[foerderungen]', e?.message); }
 
   if (state.budgetKat.length === 0) {
     document.getElementById('bg-segment-bar').innerHTML = '<div style="width:100%;background:var(--surface3);height:100%"></div>';
@@ -10941,7 +10988,7 @@ function renderBudget() {
 
   // Individual bars (with drag-and-drop handles)
   document.getElementById('budget-bars').innerHTML = state.budgetKat.map((kat, i) => {
-    const spent = state.kosten.filter(k => k.kat === kat.name && _imBudget(k)).reduce((s,k) => s + (parseFloat(k.betrag)||0), 0);
+    const spent = (_bk.kat[kat.name] || {}).netto || 0;
     const count = state.kosten.filter(k => k.kat === kat.name && _imBudget(k)).length;
     const pct   = kat.budget > 0 ? Math.min(100, Math.round(spent / kat.budget * 100)) : 0;
     const color = kat.color || BG_COLORS[i % BG_COLORS.length];
@@ -10963,7 +11010,8 @@ function renderBudget() {
   // Detail table
   document.getElementById('budget-table').innerHTML = [
     ...state.budgetKat.map((kat, i) => {
-      const spent   = state.kosten.filter(k => k.kat === kat.name && _imBudget(k)).reduce((s,k) => s + (parseFloat(k.betrag)||0), 0);
+      const kv      = _bk.kat[kat.name] || { brutto: 0, foe: 0, abzug: 0, netto: 0 };
+      const spent   = kv.netto;
       const count   = state.kosten.filter(k => k.kat === kat.name && _imBudget(k)).length;
       const rest    = kat.budget - spent;
       const pct     = kat.budget > 0 ? Math.round(spent / kat.budget * 100) : 0;
@@ -10983,7 +11031,7 @@ function renderBudget() {
         </td>
         <td data-label="${tt('Geplant')}" style="font-family:'JetBrains Mono',monospace">${fmt(kat.budget)}</td>
         <td class="hide-mobile"><span class="badge badge-gray">${share}%</span></td>
-        <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace">${_foeZelle(spent, _foeSummen(kat.name).zugesagt)}</td>
+        <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace">${_foeZelle(kv)}</td>
         <td data-label="${tt('Rest')}" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${rest>=0?'var(--success)':'var(--danger)'}">${fmt(rest)}</td>
         <td class="hide-mobile">
           <div style="display:flex;align-items:center;gap:8px">
@@ -11005,7 +11053,7 @@ function renderBudget() {
       <td style="font-weight:800">∑ Gesamt</td>
       <td data-label="${tt('Geplant')}" style="font-family:'JetBrains Mono',monospace;font-weight:800">${fmt(totalBudget)}</td>
       <td class="hide-mobile"><span class="badge badge-blue">100%</span></td>
-      <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace;color:var(--danger);font-weight:800">${_foeZelle(totalSpent, _foeSummen().zugesagt)}</td>
+      <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace;color:var(--danger);font-weight:800">${_foeZelle({ brutto: _bk.brutto, netto: _bk.netto, abzug: _bk.abzug, foe: _bk.abzug })}</td>
       <td data-label="${tt('Rest')}" style="font-family:'JetBrains Mono',monospace;font-weight:800;color:${totalRest>=0?'var(--success)':'var(--danger)'}">${fmt(totalRest)}</td>
       <td colspan="2" class="hide-mobile"><span class="badge ${totalPct>90?'badge-red':totalPct>70?'badge-yellow':'badge-green'}">${totalPct}%</span></td>
     </tr>`
@@ -11050,25 +11098,54 @@ function _foeSummen(kat) {
     kredit:     sum(L.filter(f => f.art === 'kredit' && f.status !== 'abgelehnt')),
   };
 }
-// Betrag mit Förder-Abzug darunter (Budget-Tabelle)
-function _foeZelle(betrag, foe) {
-  if (!(foe > 0)) return fmt(betrag);
-  return `<span class="foe-zw">${fmt(betrag)}<small>− ${_foeT('Förderung', 'Funding')} ${fmt(foe)}</small></span>`;
+// Kosten nach Förderung (Simon, 22.12.2026): bewilligte Zuschüsse werden mit den Rechnungen ihrer Kategorie
+// verrechnet – höchstens bis zur Rechnungssumme (der Rest folgt mit weiteren Rechnungen). Zuschüsse ohne
+// (vorhandene) Kategorie werden mit den übrigen Kosten verrechnet. Förderkredite zählen nicht.
+function _foeVerrechnung(kosten, katNamen, foerderungen) {
+  const proKat = {}; let brutto = 0;
+  for (const k of (kosten || [])) {
+    if (!_imBudget(k)) continue;
+    const b = parseFloat(k.betrag) || 0;
+    brutto += b; proKat[k.kat || ''] = (proKat[k.kat || ''] || 0) + b;
+  }
+  const namen = new Set(katNamen || []), zu = {}; let zuOhne = 0, zugesagt = 0;
+  for (const f of (foerderungen || [])) {
+    if (!_foeZuschuss(f)) continue;
+    const b = parseFloat(f.betrag) || 0;
+    zugesagt += b;
+    if (f.kat && namen.has(f.kat)) zu[f.kat] = (zu[f.kat] || 0) + b; else zuOhne += b;
+  }
+  const kat = {}; let abzugKat = 0;
+  for (const n of namen) {
+    const b = proKat[n] || 0, z = zu[n] || 0, a = Math.min(z, b);
+    kat[n] = { brutto: b, foe: z, abzug: a, netto: b - a };
+    abzugKat += a;
+  }
+  const abzugOhne = Math.min(zuOhne, Math.max(0, brutto - abzugKat));
+  const abzug = abzugKat + abzugOhne;
+  return { brutto, netto: brutto - abzug, abzug, zugesagt, offen: Math.max(0, zugesagt - abzug), ohneKat: zuOhne, kat };
 }
-// „Budget auf einen Blick“: Förderungen + Eigenanteil (nur wenn Förderungen erfasst sind)
-function _foeBlick(totalBudget, totalSpent) {
+function _budgetKosten() { return _foeVerrechnung(state.kosten, (state.budgetKat || []).map(k => k.name), state.foerderungen); }
+// Betrag nach Förderung, darunter klein Abzug und Rechnungssumme (Budget-Tabelle)
+function _foeZelle(v) {
+  if (!v || !(v.abzug > 0 || v.foe > 0)) return fmt(v ? v.netto : 0);
+  const teil = v.foe > v.abzug ? ` ${_foeT('von', 'of')} ${fmt(v.foe)}` : '';
+  return `<span class="foe-zw">${fmt(v.netto)}<small>− ${_foeT('Förderung', 'Funding')} ${fmt(v.abzug)}${teil}</small><small class="grau">${_foeT('Rechnungen', 'Invoices')} ${fmt(v.brutto)}</small></span>`;
+}
+// „Budget auf einen Blick“: Förderungen (nur wenn welche erfasst sind) + Hinweis „nach Förderung“ bei Ausgegeben
+function _foeBlick(bk) {
   const s = _foeSummen(), da = s.anzahl > 0;
-  ['bg-foe-box', 'bg-eigen-box'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = da ? '' : 'none'; });
-  if (!da) return;
   const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set('bg-spent-sub', bk.abzug > 0 ? _foeT(`nach Förderung · Rechnungen ${fmt(bk.brutto)}`, `after funding · invoices ${fmt(bk.brutto)}`) : '');
+  const box = document.getElementById('bg-foe-box'); if (box) box.style.display = da ? '' : 'none';
+  if (!da) return;
   set('bg-foe', (s.zugesagt > 0 ? '− ' : '') + fmt(s.zugesagt));
   set('bg-foe-sub', [
     s.zugesagt > 0 ? (s.ausbezahlt > 0 ? _foeT(`bewilligt · davon ${fmt(s.ausbezahlt)} ausbezahlt`, `approved · ${fmt(s.ausbezahlt)} paid out`) : _foeT('bewilligt', 'approved')) : '',
+    bk.offen > 0 ? _foeT(`${fmt(bk.offen)} noch ohne Rechnungen`, `${fmt(bk.offen)} not yet matched by invoices`) : '',
     s.offen > 0 ? _foeT(`${fmt(s.offen)} beantragt/geplant`, `${fmt(s.offen)} applied/planned`) : '',
     s.kredit > 0 ? _foeT(`Förderkredite ${fmt(s.kredit)}`, `Funding loans ${fmt(s.kredit)}`) : ''
   ].filter(Boolean).join(' · '));
-  set('bg-eigen', fmt(Math.max(0, totalSpent - s.zugesagt)));
-  set('bg-eigen-sub', _foeT('Ausgaben minus Zuschüsse · geplant: ', 'spent minus grants · planned: ') + fmt(Math.max(0, totalBudget - s.zugesagt)));
 }
 function renderFoerderungen() {
   const el = document.getElementById('foe-liste');
@@ -11085,8 +11162,8 @@ function renderFoerderungen() {
   ].filter(Boolean).join(' · ') : '';
   if (!L.length) {
     el.innerHTML = `<div class="empty foe-leer"><div class="icon">🏛️</div>
-      <p>${_foeT('Noch keine Förderungen. Trag z. B. die Wohnbauförderung, einen KfW-Kredit oder den Zuschuss für den Heizungstausch ein – Planory zeigt dir dann deinen Eigenanteil nach Abzug der Zuschüsse.',
-                 'No funding yet. Add e.g. a housing subsidy, a KfW loan or a grant for your new heating – Planory then shows your own share after grants.')}</p>
+      <p>${_foeT('Noch keine Förderungen. Trag z. B. die Wohnbauförderung, einen KfW-Kredit oder den Zuschuss für den Heizungstausch ein – bewilligte Zuschüsse zieht Planory im Budget von den Kosten ab.',
+                 'No funding yet. Add e.g. a housing subsidy, a KfW loan or a grant for your new heating – Planory subtracts approved grants from the costs in your budget.')}</p>
       <button class="btn btn-primary" onclick="neueFoerderung()">+ ${_foeT('Förderung erfassen', 'Add funding')}</button></div>`;
     return;
   }
@@ -11119,8 +11196,8 @@ let _foeModal = { dateiId: null, datei: null };
 function _foeArtHinweis() {
   const el = document.getElementById('foe-art-hinweis'); if (!el) return;
   el.textContent = document.getElementById('foe-art')?.value === 'kredit'
-    ? _foeT('Förderkredite werden zurückgezahlt und senken den Eigenanteil nicht – sie stehen hier zur Übersicht.', 'Funding loans are repaid and do not lower your own share – they are listed here for an overview.')
-    : _foeT('Zuschüsse senken deinen Eigenanteil, sobald sie bewilligt sind.', 'Grants lower your own share as soon as they are approved.');
+    ? _foeT('Förderkredite werden zurückgezahlt und senken die Kosten nicht – sie stehen hier zur Übersicht.', 'Funding loans are repaid and do not lower your costs – they are listed here for an overview.')
+    : _foeT('Sobald der Zuschuss bewilligt ist, zieht Planory ihn im Budget von den Kosten ab (bei der gewählten Kategorie).', 'Once the grant is approved, Planory subtracts it from the costs in your budget (in the chosen category).');
 }
 function _foeAnhangZeigen() {
   const info = document.getElementById('foe-anhang-info'), btn = document.getElementById('foe-datei-btn');
@@ -11322,11 +11399,83 @@ function scanUpdateBrutto() {
   document.getElementById('scan-brutto').value = _betragText(n * (1 + m/100));
 }
 
+// ──────────────── SKONTO GENUTZT? (Simon, 22.12.2026) ────────────────
+// Nach Ablauf der Skonto-Frist (oder wenn die Rechnung als bezahlt markiert ist) fragt Planory, ob der Skonto
+// genutzt wurde. Bei „Ja“ wird der Betrag mit Skonto gebucht; der Rechnungsbetrag bleibt in betragRechnung.
+const _skT = (de, en) => _lang === 'en' ? en : de;
+function _skontoSetzen(k, ja) {
+  const r2 = v => Math.round(v * 100) / 100;
+  const basis  = k.betragRechnung != null ? k.betragRechnung : (parseFloat(k.betrag) || 0);
+  const basisN = k.nettoRechnung != null ? k.nettoRechnung : (k.netto ?? null);
+  if (ja && k.skontoProz > 0) {
+    const f = 1 - k.skontoProz / 100;
+    k.betragRechnung = basis; k.betrag = r2(basis * f);
+    if (basisN != null) { k.nettoRechnung = basisN; k.netto = r2(basisN * f); }
+    k.skontoGenutzt = true;
+  } else {
+    k.betrag = basis;
+    if (basisN != null) k.netto = basisN;
+    delete k.betragRechnung; delete k.nettoRechnung;
+    k.skontoGenutzt = false;
+  }
+  k._updatedAt = Date.now();
+}
+function _skontoOffen(k) {
+  return !!k && k.skontoProz > 0 && !!k.skontoBis && k.skontoGenutzt == null && k.status !== 'Storniert'
+    && (k.status === 'Bezahlt' || _daysUntilDateStr(k.skontoBis) < 0);
+}
+let _skListe = [];
+function _skontoZeigen() {
+  const el = document.getElementById('sk-liste'); if (!el) return;
+  const L = _skListe.map(id => (state.kosten || []).find(k => String(k.id) === id)).filter(_skontoOffen);
+  if (!L.length) { closeModal('modal-skonto'); return; }
+  el.innerHTML = L.map(k => {
+    const basis = k.betragRechnung != null ? k.betragRechnung : (parseFloat(k.betrag) || 0);
+    const mit = Math.round(basis * (1 - k.skontoProz / 100) * 100) / 100;
+    const id = esc(String(k.id));
+    return `<div class="sk-zeile">
+      <div class="sk-name">${esc([k.anbieter, k.beschr].filter(Boolean).join(' – ') || _skT('Rechnung', 'Invoice'))}</div>
+      <div class="sk-sub" data-private>${_skT('Rechnung', 'Invoice')} ${fmt(basis)} · ${k.skontoProz} % ${_skT('Skonto bis', 'discount until')} ${fmtDate(k.skontoBis)} → <b>${fmt(mit)}</b></div>
+      <div class="sk-knoepfe">
+        <button type="button" class="btn btn-primary btn-sm" onclick="_skontoAntwort('${id}', true)">${_skT('Ja, mit Skonto', 'Yes, with discount')}</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="_skontoAntwort('${id}', false)">${_skT('Nein', 'No')}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+// ids = bestimmte Ausgaben (sofort fragen), sonst alle offenen – höchstens einmal am Tag beim Start
+function _skontoNachfrage(ids, sofort) {
+  const L = (state.kosten || []).filter(k => (!ids || ids.map(String).includes(String(k.id))) && _skontoOffen(k));
+  if (!L.length) return false;
+  if (!sofort) {
+    if ((_demoMode && !window.__skontoAuchDemo) || document.querySelector('.modal-overlay.open')) return false;
+    const key = 'planory_skonto_frage_' + today() + '_' + (currentProjectId || '');
+    try { if (localStorage.getItem(key)) return false; localStorage.setItem(key, '1'); } catch (e) {}
+  }
+  _skListe = L.map(k => String(k.id));
+  _skontoZeigen();
+  openModal('modal-skonto');
+  return true;
+}
+function _skontoAntwort(id, ja) {
+  if (!requireSub()) return;
+  const k = (state.kosten || []).find(x => String(x.id) === String(id));
+  if (!k) return;
+  _skontoSetzen(k, ja);
+  if (ja && k.status === 'Ausstehend') k.status = 'Bezahlt';
+  save();
+  _renderKostenAnsichten();
+  showToast(ja ? _skT(`💰 Mit Skonto gebucht: ${fmt(k.betrag)} statt ${fmt(k.betragRechnung)}`, `💰 Booked with discount: ${fmt(k.betrag)} instead of ${fmt(k.betragRechnung)}`)
+               : _skT('Ohne Skonto gebucht', 'Booked without discount'), 'success');
+  _skontoZeigen();
+}
+
 function updateSkontoPreview(prefix) {
   const proz   = parseFloat(document.getElementById(`${prefix}-skonto-proz`).value) || 0;
   const bis    = document.getElementById(`${prefix}-skonto-bis`).value;
   const brutto = _betragFeld(prefix === 'k' ? 'k-betrag' : 'scan-brutto') || 0;
   const preview = document.getElementById(`${prefix}-skonto-preview`);
+  if (prefix === 'k') { const r = document.getElementById('k-skonto-genutzt-row'); if (r) r.style.display = proz > 0 ? '' : 'none'; }
   if (proz > 0 && bis && brutto > 0) {
     const ersparnis = brutto * proz / 100;
     document.getElementById(`${prefix}-skonto-date-txt`).textContent  = fmtDate(bis);
@@ -11383,7 +11532,7 @@ function checkAllDeadlines() {
     const diff = _daysUntilDateStr(m.datum);
     if (diff <= 3) items.push({ typ: 'meilenstein', id: m.id, datum: m.datum, art: en ? 'Milestone' : 'Meilenstein', name: m.name, extra: '', diff, seite: 'planung' });
   });
-  (state.kosten||[]).filter(k => k.skontoProz > 0 && k.skontoBis && k.status === 'Ausstehend').forEach(k => {
+  (state.kosten||[]).filter(k => k.skontoProz > 0 && k.skontoBis && k.status === 'Ausstehend' && k.skontoGenutzt == null).forEach(k => {
     const diff = _daysUntilDateStr(k.skontoBis);
     if (diff >= 0 && diff <= 3) items.push({ typ: 'skonto', id: k.id, datum: k.skontoBis, art: en ? 'Cash discount' : 'Skonto', name: k.beschr || k.anbieter || '',
       extra: (en ? 'save ' : '') + fmt(k.betrag * k.skontoProz / 100) + (en ? '' : ' sparen'), diff, seite: 'kosten' });
@@ -17490,7 +17639,7 @@ async function _mitLade(text, fn) { const l = _lade(text); try { return await fn
 function buildProjectSnapshot() {
   const paid = state.kosten.filter(_imBudget);
   const totalBudget = _budgetGesamt();
-  const totalSpent  = paid.reduce((s,k) => s + (parseFloat(k.betrag)||0), 0);
+  const totalSpent  = _budgetKosten().netto;   // nach Abzug bewilligter Zuschüsse
   const budgetPct   = totalBudget > 0 ? Math.round(totalSpent / totalBudget * 100) : 0;
   const doneMilestones = state.meilensteine.filter(m => m.done).length;
   const allMilestones  = state.meilensteine.length;
@@ -17751,7 +17900,7 @@ function renderProjectSwitcher() {
   container.innerHTML = projects.map(p => {
     const isCurrent = String(p.id) === String(currentProjectId);
     const color = p.settings?.color || '#ff9f1c';
-    const spent = (p.kosten||[]).filter(_imBudget).reduce((s,k)=>s+(parseFloat(k.betrag)||0),0);
+    const spent = _foeVerrechnung(p.kosten, (p.budgetKat||[]).map(k => k.name), p.foerderungen).netto;
     const budget = (p.budgetKat||[]).reduce((s,k)=>s+k.budget,0);
     const pct = budget>0 ? Math.round(spent/budget*100) : 0;
     const modCount = Object.values(p.settings?.modules||{}).filter(v=>v!==false).length || MODULES.length;
@@ -18344,6 +18493,7 @@ async function onAuthSuccess(user, isNewUser = false) {
     renderDashboard();
     showDsgvoIfNeeded();
     setTimeout(requestNotifications, 1500);
+    setTimeout(() => { try { _skontoNachfrage(null, false); } catch (e) {} }, 4000);   // Skonto abgelaufen → genutzt?
     // Auto-recovery: if app loaded but state looks empty (no kosten, no aufgaben, no notizen)
     // and this is NOT a new user → offer to restore from cloud
     if (!isNewUser) {
@@ -22197,7 +22347,7 @@ async function scheduleAllReminders() {
 
   // ── Skonto-Fristen
   for (const k of (state.kosten || [])) {
-    if (!k.skontoBis || !k.skontoProz || k.status === 'Bezahlt' || k.status === 'Storniert') continue;
+    if (!k.skontoBis || !k.skontoProz || k.status === 'Bezahlt' || k.status === 'Storniert' || k.skontoGenutzt != null) continue;
     const save = fmt(k.betrag * k.skontoProz / 100);
     const name = k.beschr || k.anbieter || 'Rechnung';
     sched('skonto-3-' + k.id, daysBefore(k.skontoBis, 3), defT,
@@ -23488,16 +23638,20 @@ function _exDaten(opts = {}) {
   const pfadVon = src => gesehen.get(src)?.pfad || '';
   const belegVon = k => { let p = ''; sammle(k, s => { if (!p) p = pfadVon(s); }); if (!p) scans.filter(r => String(r.kostenId) === String(k.id)).forEach(r => sammle(r, s => { if (!p) p = pfadVon(s); })); return p; };
   const kosten = (state.kosten || []).slice().sort((a, b) => String(a.datum || '').localeCompare(String(b.datum || '')));
+  const _bk = _budgetKosten();
   const budget = (state.budgetKat || []).map(b => {
-    const aus = kosten.filter(k => k.kat === b.name && _imBudget(k)).reduce((s, k) => s + (parseFloat(k.betrag) || 0), 0);
+    const v = _bk.kat[b.name] || { brutto: 0, abzug: 0, netto: 0 };
     const bu = parseFloat(b.budget) || 0;
-    return { name: _katName(b.name), budget: bu, ausgegeben: aus, rest: bu - aus };
+    return { name: _katName(b.name), budget: bu, ausgegeben: v.netto, rechnungen: v.brutto, foerderung: v.abzug, rest: bu - v.netto };
   });
   const T = {};
-  T[L('Budget', 'Budget')] = [[L('Kategorie', 'Category'), 'Budget', L('Ausgegeben', 'Spent'), L('Rest', 'Remaining')],
-    ...budget.map(b => [b.name, zahl(b.budget), zahl(b.ausgegeben), zahl(b.rest)])];
+  T[L('Budget', 'Budget')] = _bk.abzug > 0
+    ? [[L('Kategorie', 'Category'), 'Budget', L('Rechnungen', 'Invoices'), L('Förderung', 'Funding'), L('Ausgegeben nach Förderung', 'Spent after funding'), L('Rest', 'Remaining')],
+       ...budget.map(b => [b.name, zahl(b.budget), zahl(b.rechnungen), b.foerderung ? '-' + zahl(b.foerderung) : '', zahl(b.ausgegeben), zahl(b.rest)])]
+    : [[L('Kategorie', 'Category'), 'Budget', L('Ausgegeben', 'Spent'), L('Rest', 'Remaining')],
+       ...budget.map(b => [b.name, zahl(b.budget), zahl(b.ausgegeben), zahl(b.rest)])];
   T[L('Ausgaben', 'Expenses')] = [[L('Datum', 'Date'), L('Kategorie', 'Category'), L('Beschreibung', 'Description'), L('Firma', 'Company'), L('Netto', 'Net'), L('MwSt %', 'VAT %'), L('Brutto', 'Gross'), 'Status', L('Bezahlt von', 'Paid by'), L('Im Budget', 'In budget'), L('Beleg-Datei', 'Receipt file')],
-    ...kosten.map(k => [dat(k.datum), _katName(k.kat || ''), k.beschr || '', k.anbieter || '', zahl(k.netto ?? k.betrag), k.mwst ?? '', zahl(k.betrag), k.status || '', k.bezahltVon || '', _imBudget(k) ? L('ja', 'yes') : L('nein', 'no'), belegVon(k)])];
+    ...kosten.map(k => [dat(k.datum), _katName(k.kat || ''), k.beschr || '', k.anbieter || '', zahl(k.netto ?? k.betrag), k.mwst ?? '', zahl(k.betrag), (k.status || '') + (k.skontoGenutzt === true ? ` (Skonto ${k.skontoProz} %, ${L('Rechnung', 'invoice')} ${zahl(k.betragRechnung)})` : ''), k.bezahltVon || '', _imBudget(k) ? L('ja', 'yes') : L('nein', 'no'), belegVon(k)])];
   T[L('Angebote', 'Quotes')] = [[L('Datum', 'Date'), L('Kategorie', 'Category'), L('Beschreibung', 'Description'), L('Firma', 'Company'), L('Betrag', 'Amount'), 'Status', L('Gültig bis', 'Valid until'), L('Versionen', 'Versions')],
     ...(state.angebote || []).map(a => [dat(a.datum), _katName(a.kat || ''), a.beschr || '', a.anbieter || '', zahl(a.betrag), a.status || '', dat(a.gueltig), _angVersionen(a).length + 1])];
   T[L('Zahlungstermine', 'Payment dates')] = [[L('Fällig', 'Due'), L('Kategorie', 'Category'), L('Beschreibung', 'Description'), L('Firma', 'Company'), L('Betrag', 'Amount'), 'Status', L('Bezahlt am', 'Paid on'), L('Notiz', 'Note')],
@@ -23527,11 +23681,11 @@ function _exDaten(opts = {}) {
   };
   const json = { app: 'Planory', format: 1, exportiert: new Date().toISOString(), projekt: ersetze(state) };
   (json.projekt.dateien || []).forEach(d => { const f = d.storage && gesehen.get('storage:' + d.storage); if (f) d.datei = 'datei:' + f.pfad; });
-  const ges = kosten.filter(_imBudget).reduce((s, k) => s + (parseFloat(k.betrag) || 0), 0);
+  const ges = _bk.netto;   // Kosten nach Förderung
   return {
     projekt: state.settings?.name || 'Planory', adresse: state.settings?.address || '',
     dateien, tabellen: T, json, budget,
-    summe: { budget: budget.reduce((s, b) => s + b.budget, 0) || (parseFloat(state.settings?.budget) || 0), ausgegeben: ges },
+    summe: { budget: budget.reduce((s, b) => s + b.budget, 0) || (parseFloat(state.settings?.budget) || 0), ausgegeben: ges, foerderung: _bk.abzug },
     anzahl: { dateien: dateien.length, kosten: kosten.length, fotos: (state.fotos || []).length, tagebuch: (state.tagebuch || []).length }
   };
 }
@@ -23577,7 +23731,7 @@ function _exUebersichtPDF(d) {
     y = doc.lastAutoTable.finalY + 2;
   };
   const tab = d.tabellen, nimm = (name, ohne = []) => tab[name] && tab[name].map(r => r.filter((_, i) => !ohne.includes(i)));
-  abschnitt(L('Budget je Kategorie', 'Budget by category'), tab[L('Budget', 'Budget')], { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } });
+  abschnitt(L('Budget je Kategorie', 'Budget by category'), tab[L('Budget', 'Budget')], { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' } });
   abschnitt(L('Ausgaben', 'Expenses'), nimm(L('Ausgaben', 'Expenses'), [4, 5, 9, 10]), { 0: { cellWidth: 19 }, 4: { halign: 'right', cellWidth: 22 } });
   abschnitt(L('Angebote', 'Quotes'), nimm(L('Angebote', 'Quotes'), [7]), { 0: { cellWidth: 19 }, 4: { halign: 'right', cellWidth: 22 } });
   abschnitt(L('Zahlungstermine', 'Payment dates'), nimm(L('Zahlungstermine', 'Payment dates'), [7]), { 0: { cellWidth: 19 }, 4: { halign: 'right', cellWidth: 22 } });

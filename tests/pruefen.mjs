@@ -612,7 +612,9 @@ for (const [label, src] of [['Web', web], ['App', app]]) {
   const fn = name => { const i = src.indexOf('function ' + name + '('); if (i < 0) return ''; const j = src.indexOf('\nfunction ', i + 10); return src.slice(i, j < 0 ? undefined : j); };
   check(`${label}: Budget-Summen zählen „nicht im Budget" nicht mit`, () => {
     if (!/function _imBudget\(k\)\s*\{[\s\S]{0,200}?imBudget === false\) return false/.test(src)) return '_imBudget fehlt';
-    const ohne = ['renderBudget', 'renderDashboard', 'openBudgetDrilldown', 'buildProjectSnapshot', 'exportKostenPDF'].filter(f => !fn(f).includes('_imBudget'));
+    // _budgetKosten (Kosten nach Förderung) rechnet selbst mit _imBudget
+    if (!/function _foeVerrechnung\([\s\S]{0,300}?_imBudget\(k\)/.test(src)) return '_foeVerrechnung ohne _imBudget';
+    const ohne = ['renderBudget', 'renderDashboard', 'openBudgetDrilldown', 'buildProjectSnapshot', 'exportKostenPDF'].filter(f => !fn(f).includes('_imBudget') && !fn(f).includes('_budgetKosten()'));
     if (ohne.length) return 'ohne _imBudget: ' + ohne.join(', ');
   });
   check(`${label}: Statusbericht-Knopf und Eigenleistung-Fenster entfernt`, () => {

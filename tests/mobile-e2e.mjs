@@ -4058,8 +4058,8 @@ await scenario('Bauzeitplan einlesen: Knopf „📄 Einlesen“ im Zeitplan und 
   } finally { await zpZurueck(); }
 });
 
-// ── Förderungen (Kundenwunsch 22.12.2026): eigene Liste im Budget, Zuschüsse senken den Eigenanteil ──
-await scenario('Förderungen: erfassen, Eigenanteil im Budget (gesamt + je Kategorie), Frist bei „Demnächst fällig“, Suche, Export, Löschen + Rückgängig', async () => {
+// ── Förderungen (Kundenwunsch 22.12.2026): eigene Liste im Budget, das Budget rechnet mit Kosten nach Förderung ──
+await scenario('Förderungen: erfassen, Budget rechnet mit Kosten nach Förderung (gesamt, je Kategorie, Startseite), Frist bei „Demnächst fällig“, Suche, Export, Löschen + Rückgängig', async () => {
   const p = [];
   await page.evaluate(() => { window.__foeAlt = JSON.stringify({ f: state.foerderungen || [], b: state.budgetKat, k: state.kosten, d: state.dateien || [] }); window.showConfirm = async () => true; });
   try {
@@ -4087,23 +4087,26 @@ await scenario('Förderungen: erfassen, Eigenanteil im Budget (gesamt + je Kateg
       await saveFoerderung();
       const t = id => document.getElementById(id)?.textContent || '';
       const erg = { vorher, leer, katOpt, anhangInfo, kreditHinweis, n: state.foerderungen.length,
-        box: getComputedStyle(document.getElementById('bg-foe-box')).display, foe: t('bg-foe'), foeSub: t('bg-foe-sub'), eigen: t('bg-eigen'), eigenSub: t('bg-eigen-sub'),
+        box: getComputedStyle(document.getElementById('bg-foe-box')).display, foe: t('bg-foe'), foeSub: t('bg-foe-sub'), eigen: t('bg-total-spent'), eigenSub: t('bg-spent-sub'), rest: t('bg-total-rest'),
+        deckel: (v => [v.netto, v.abzug, v.offen, v.kat.Heizung.netto, v.kat.Heizung.abzug].join('|'))(_foeVerrechnung(state.kosten, ['Heizung', 'Rohbau'],
+          [{ art: 'zuschuss', status: 'bewilligt', betrag: 25000, kat: 'Heizung' }, { art: 'zuschuss', status: 'ausbezahlt', betrag: 1000, kat: '' }, { art: 'kredit', status: 'bewilligt', betrag: 9999, kat: 'Rohbau' }])),
         zeilen: [...document.querySelectorAll('#foe-liste .foe-zeile')].map(z => z.innerText), summe: t('foe-summe'),
         heiz: [...document.querySelectorAll('#budget-table tr')].find(tr => /Heizung/.test(tr.innerText))?.innerText || '',
         f1: JSON.parse(JSON.stringify(state.foerderungen.find(f => f.name === 'Heizungstausch') || {})),
         treffer: _sucheTreffer('Heizungstausch').map(x => x.titel + '|' + x.T?.t).join(' / '),
         tab: (_exDaten().tabellen['Förderungen'] || []).length };
-      showPage('dashboard'); renderDashReminders();
+      showPage('dashboard'); renderDashboard(); renderDashReminders();
       erg.faellig = document.getElementById('dash-reminders')?.innerText || '';
-      // ausbezahlt: Frist verschwindet, Eigenanteil bleibt gleich
+      erg.dash = t('d-spent') + ' | ' + t('d-spent-sub') + ' | ' + t('d-remaining');
+      // ausbezahlt: Frist verschwindet, Kosten nach Förderung bleiben gleich
       showPage('budget'); editFoerderung(erg.f1.id); v('foe-status', 'ausbezahlt'); await saveFoerderung();
-      erg.ausbez = { eigen: t('bg-eigen'), sub: t('bg-foe-sub'), zeile: [...document.querySelectorAll('#foe-liste .foe-zeile')].find(z => /Heizungstausch/.test(z.innerText))?.innerText || '' };
+      erg.ausbez = { eigen: t('bg-total-spent'), sub: t('bg-foe-sub'), zeile: [...document.querySelectorAll('#foe-liste .foe-zeile')].find(z => /Heizungstausch/.test(z.innerText))?.innerText || '' };
       await deleteFoerderung(erg.f1.id);
-      erg.geloescht = { n: state.foerderungen.length, eigen: t('bg-eigen'), knopf: !!document.getElementById('rg-knopf') };
+      erg.geloescht = { n: state.foerderungen.length, eigen: t('bg-total-spent'), knopf: !!document.getElementById('rg-knopf') };
       document.getElementById('rg-knopf')?.click();
       await new Promise(r => setTimeout(r, 300));
       renderBudget();
-      erg.zurueck = { n: (state.foerderungen || []).length, eigen: t('bg-eigen') };
+      erg.zurueck = { n: (state.foerderungen || []).length, eigen: t('bg-total-spent') };
       return erg;
     });
     if (r.vorher !== 'none') p.push('Förder-Kennzahlen sichtbar, obwohl keine Förderung erfasst ist');
@@ -4115,11 +4118,14 @@ await scenario('Förderungen: erfassen, Eigenanteil im Budget (gesamt + je Kateg
     if (r.box === 'none') p.push('Förder-Kennzahlen bleiben versteckt');
     if (!/^−\s?.*7[.\s\u202f\u00a0]500/.test(r.foe)) p.push('Förderungen-Kennzahl: ' + r.foe);
     if (!/3[.\s\u202f\u00a0]000/.test(r.foeSub) || !/Förderkredite.*50[.\s\u202f\u00a0]000/.test(r.foeSub)) p.push('Förder-Unterzeile: ' + r.foeSub);
-    if (!/52[.\s\u202f\u00a0]500/.test(r.eigen)) p.push('Eigenanteil (60.000 − 7.500) falsch: ' + r.eigen);
-    if (!/122[.\s\u202f\u00a0]500/.test(r.eigenSub)) p.push('Eigenanteil geplant (130.000 − 7.500) falsch: ' + r.eigenSub);
+    if (!/52[.\s\u202f\u00a0]500/.test(r.eigen)) p.push('Ausgegeben nach Förderung (60.000 − 7.500) falsch: ' + r.eigen);
+    if (!/nach Förderung/.test(r.eigenSub) || !/60[.\s\u202f\u00a0]000/.test(r.eigenSub)) p.push('Hinweis Rechnungssumme fehlt: ' + r.eigenSub);
+    if (!/77[.\s\u202f\u00a0]500/.test(r.rest)) p.push('Verbleibend (130.000 − 52.500) falsch: ' + r.rest);
+    if (r.deckel !== '39000|21000|5000|0|20000') p.push('Verrechnung höchstens bis zur Rechnungssumme / Kredit zählt nicht: ' + r.deckel);
+    if (!/52[.\s\u202f\u00a0]500/.test(r.dash) || !/nach Förderung/.test(r.dash)) p.push('Startseite rechnet nicht mit Kosten nach Förderung: ' + r.dash);
     if (!/Heizungstausch/.test(r.zeilen[0] || '') || !/Auszahlung erwartet/.test(r.zeilen[0]) || !/in 2 Tagen/.test(r.zeilen[0])) p.push('Liste: Förderung mit Frist nicht oben / Frist fehlt: ' + (r.zeilen[0] || '').replace(/\n/g, ' '));
     if (!/Zuschüsse bewilligt.*7[.\s\u202f\u00a0]500/.test(r.summe)) p.push('Summenzeile: ' + r.summe);
-    if (!/Förderung.*7[.\s\u202f\u00a0]500/s.test(r.heiz)) p.push('Abzug in der Kategorie Heizung fehlt: ' + r.heiz.replace(/\n/g, ' '));
+    if (!/12[.\s\u202f\u00a0]500/.test(r.heiz) || !/Förderung.*7[.\s\u202f\u00a0]500/s.test(r.heiz) || !/17[.\s\u202f\u00a0]500/.test(r.heiz)) p.push('Kategorie Heizung (ausgegeben 12.500, Rest 17.500) falsch: ' + r.heiz.replace(/\n/g, ' '));
     if (r.f1.betrag !== 7500 || r.f1.kat !== 'Heizung' || r.f1.art !== 'zuschuss' || r.f1.status !== 'bewilligt' || r.f1.remind !== '7' || !r.f1._updatedAt || r.f1.dateiId != null) p.push('gespeicherte Förderung: ' + JSON.stringify(r.f1));
     if (!/Heizungstausch\|foerderungen/.test(r.treffer)) p.push('Suche findet die Förderung nicht: ' + r.treffer);
     if (r.tab !== 4) p.push(`Export-Tabelle: ${r.tab} Zeilen statt 4`);
@@ -4130,6 +4136,77 @@ await scenario('Förderungen: erfassen, Eigenanteil im Budget (gesamt + je Kateg
   } finally {
     await page.evaluate(() => { const a = JSON.parse(window.__foeAlt); state.foerderungen = a.f; state.budgetKat = a.b; state.kosten = a.k; state.dateien = a.d;
       closeModal('modal-foerderung'); document.getElementById('rg-balken')?.remove(); showConfirm = window.__echtesConfirm; save(); showPage('dashboard'); });
+  }
+  return p.join(' · ');
+});
+
+// ── Skonto genutzt? (Simon, 22.12.2026): nach Ablauf bzw. beim Bezahlt-Markieren nachfragen, „Ja“ bucht mit Skonto ──
+await scenario('Skonto: nach Ablauf Nachfrage, „Ja“ bucht mit Skonto (Budget), „Nein“ lässt den Betrag, Bearbeiten zeigt den Rechnungsbetrag, beim Bezahlt-Markieren gefragt', async () => {
+  const p = [];
+  await page.evaluate(() => { window.__skAlt = JSON.stringify({ k: state.kosten, b: state.budgetKat, f: state.foerderungen || [] }); });
+  try {
+    const r = await page.evaluate(async () => {
+      const gestern = _lokalTag(-1), bald = _lokalTag(5);
+      state.budgetKat = [{ id: 9930001, name: 'Heizung', budget: 30000, _updatedAt: 1 }];
+      state.foerderungen = [];
+      state.kosten = [
+        { id: 9930011, datum: today(), beschr: 'Wärmepumpe', anbieter: 'Haustechnik Huber', kat: 'Heizung', mwst: 20, netto: 8333.33, betrag: 10000, status: 'Ausstehend', skontoProz: 2, skontoBis: gestern, _updatedAt: 1 },
+        { id: 9930012, datum: today(), beschr: 'Fußbodenheizung', kat: 'Heizung', mwst: 20, netto: 4166.67, betrag: 5000, status: 'Bezahlt', skontoProz: 3, skontoBis: gestern, _updatedAt: 1 },
+        { id: 9930013, datum: today(), beschr: 'Speicher', kat: 'Heizung', mwst: 20, netto: 1666.67, betrag: 2000, status: 'Ausstehend', skontoProz: 3, skontoBis: bald, _updatedAt: 1 }];
+      try { Object.keys(localStorage).filter(x => x.startsWith('planory_skonto_frage_')).forEach(x => localStorage.removeItem(x)); } catch (e) {}
+      document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+      const offen = m => (c => c.contains('open') && !c.contains('closing'))(document.getElementById(m).classList);
+      const erg = {};
+      window.__skontoAuchDemo = true;   // im Demo-Modus fragt die App beim Start bewusst nicht
+      erg.auto = _skontoNachfrage(null, false);
+      erg.zeilen = [...document.querySelectorAll('#sk-liste .sk-zeile')].map(z => z.innerText.replace(/\n/g, ' '));
+      _skontoAntwort('9930011', true);
+      const k1 = state.kosten.find(k => k.id === 9930011);
+      erg.k1 = { betrag: k1.betrag, rechnung: k1.betragRechnung, netto: k1.netto, status: k1.status, g: k1.skontoGenutzt };
+      erg.nachJa = { offen: offen('modal-skonto'), n: document.querySelectorAll('#sk-liste .sk-zeile').length };
+      _skontoAntwort('9930012', false);
+      const k2 = state.kosten.find(k => k.id === 9930012);
+      erg.k2 = { betrag: k2.betrag, g: k2.skontoGenutzt, rechnung: k2.betragRechnung };
+      await new Promise(r => setTimeout(r, 400));
+      erg.zu = !offen('modal-skonto');
+      erg.zweitesMal = _skontoNachfrage(null, false);
+      showPage('budget'); renderBudget();
+      erg.budget = document.getElementById('bg-total-spent').textContent;
+      showPage('kosten'); renderKosten();
+      erg.zeileK1 = [...document.querySelectorAll('#kosten-table tr')].map(tr => tr.innerText).find(t => /Wärmepumpe/.test(t)) || '';
+      // Bearbeiten: Feld zeigt den Rechnungsbetrag, „Nein“ stellt zurück, „Ja“ wieder mit Skonto
+      editKosten(9930011);
+      erg.feld = document.getElementById('k-betrag').value; erg.wahl = document.getElementById('k-skonto-genutzt').value;
+      erg.zeileSichtbar = getComputedStyle(document.getElementById('k-skonto-genutzt-row')).display !== 'none';
+      document.getElementById('k-skonto-genutzt').value = 'nein'; await saveKosten();
+      const k1b = state.kosten.find(k => k.id === 9930011);
+      erg.nein = { betrag: k1b.betrag, g: k1b.skontoGenutzt, rechnung: k1b.betragRechnung };
+      editKosten(9930011); document.getElementById('k-skonto-genutzt').value = 'ja'; await saveKosten();
+      const k1c = state.kosten.find(k => k.id === 9930011);
+      erg.ja = { betrag: k1c.betrag, g: k1c.skontoGenutzt, rechnung: k1c.betragRechnung };
+      // Speicher (Frist läuft noch) als bezahlt markieren → sofort gefragt
+      editKosten(9930013); document.getElementById('k-status').value = 'Bezahlt'; document.getElementById('k-skonto-genutzt').value = ''; await saveKosten();
+      await new Promise(r => setTimeout(r, 700));
+      erg.bezahltFrage = offen('modal-skonto') ? [...document.querySelectorAll('#sk-liste .sk-zeile')].map(z => z.innerText.replace(/\n/g, ' ')).join(' / ') : '';
+      erg.export = ((_exDaten().tabellen['Ausgaben'] || []).find(z => z.includes('Wärmepumpe')) || []).join(' | ');
+      return erg;
+    });
+    if (!r.auto || r.zeilen.length !== 2 || !r.zeilen.some(z => /Wärmepumpe/.test(z) && /9[.\s\u202f\u00a0]800/.test(z)) || r.zeilen.some(z => /Speicher/.test(z))) p.push('Nachfrage beim Start: ' + JSON.stringify({ auto: r.auto, zeilen: r.zeilen }));
+    if (r.k1.betrag !== 9800 || r.k1.rechnung !== 10000 || Math.abs(r.k1.netto - 8166.66) > 0.02 || r.k1.status !== 'Bezahlt' || r.k1.g !== true) p.push('„Ja“: ' + JSON.stringify(r.k1));
+    if (!r.nachJa.offen || r.nachJa.n !== 1) p.push('nach „Ja“ bleibt die zweite Frage nicht stehen: ' + JSON.stringify(r.nachJa));
+    if (r.k2.betrag !== 5000 || r.k2.g !== false || r.k2.rechnung != null) p.push('„Nein“: ' + JSON.stringify(r.k2));
+    if (!r.zu) p.push('Fenster bleibt nach der letzten Antwort offen');
+    if (r.zweitesMal) p.push('fragt am selben Tag noch einmal');
+    if (!/16[.\s\u202f\u00a0]800/.test(r.budget)) p.push('Budget rechnet nicht mit Skonto (9.800 + 5.000 + 2.000): ' + r.budget);
+    if (!/Skonto/.test(r.zeileK1) || !/10[.\s\u202f\u00a0]000/.test(r.zeileK1)) p.push('Liste ohne Skonto-Kennzeichen/Rechnungsbetrag: ' + r.zeileK1.replace(/\n/g, ' '));
+    if (!/^10[.\s\u202f\u00a0]?000/.test(r.feld) || r.wahl !== 'ja' || !r.zeileSichtbar) p.push('Bearbeiten: ' + JSON.stringify({ feld: r.feld, wahl: r.wahl, sichtbar: r.zeileSichtbar }));
+    if (r.nein.betrag !== 10000 || r.nein.g !== false || r.nein.rechnung != null) p.push('Bearbeiten „Nein“: ' + JSON.stringify(r.nein));
+    if (r.ja.betrag !== 9800 || r.ja.g !== true || r.ja.rechnung !== 10000) p.push('Bearbeiten „Ja“: ' + JSON.stringify(r.ja));
+    if (!/Speicher/.test(r.bezahltFrage)) p.push('beim Bezahlt-Markieren keine Nachfrage: ' + r.bezahltFrage);
+    if (!/Skonto 2 %/.test(r.export)) p.push('Export ohne Skonto-Vermerk: ' + r.export);
+  } finally {
+    await page.evaluate(() => { delete window.__skontoAuchDemo; const a = JSON.parse(window.__skAlt); state.kosten = a.k; state.budgetKat = a.b; state.foerderungen = a.f;
+      document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id)); save(); showPage('dashboard'); });
   }
   return p.join(' · ');
 });
@@ -5020,6 +5097,15 @@ if (process.env.SHOT_FOE) await scenario('Förderungen-Screenshots (nur bei SHOT
       await p.evaluate(() => { closeModal('modal-foerderung'); document.body.classList.add('dark-mode'); document.getElementById('foe-bereich').scrollIntoView({ block: 'start' }); });
       await p.waitForTimeout(500);
       await p.screenshot({ path: `${dir}/${n}-dunkel.png` });
+      await p.evaluate(() => { document.body.classList.remove('dark-mode'); window.__skontoAuchDemo = true;
+        state.kosten.push({ id: 9940011, datum: today(), beschr: 'Wärmepumpe', anbieter: 'Haustechnik Huber', kat: state.budgetKat[0].name, mwst: 20, netto: 8333.33, betrag: 10000, status: 'Ausstehend', skontoProz: 2, skontoBis: _lokalTag(-1), _updatedAt: 1 });
+        state.kosten.push({ id: 9940012, datum: today(), beschr: 'Fliesen', anbieter: 'Fliesen Mayr', kat: state.budgetKat[0].name, mwst: 20, netto: 2500, betrag: 3000, status: 'Bezahlt', skontoProz: 3, skontoBis: _lokalTag(-2), skontoGenutzt: true, betragRechnung: 3092.78, _updatedAt: 1 });
+        try { Object.keys(localStorage).filter(x => x.startsWith('planory_skonto_frage_')).forEach(x => localStorage.removeItem(x)); } catch (e) {}
+        showPage('kosten'); _skontoNachfrage(null, false); });
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: `${dir}/${n}-skonto.png` });
+      await p.evaluate(() => closeModal('modal-skonto')); await p.waitForTimeout(400);
+      await p.screenshot({ path: `${dir}/${n}-skonto-liste.png` });
     } finally { await d.ctx.close(); }
   }
   return '';
