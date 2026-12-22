@@ -773,6 +773,32 @@ try {
   .bg-zahl { display:flex; gap:8px; align-items:flex-start; min-width:0; }
   .bg-punkt { width:10px; height:10px; border-radius:50%; margin-top:4px; flex-shrink:0; }
   .bg-zl { font-size:0.72rem; color:var(--text3); font-weight:700; }
+  .bg-zsub { font-size:0.7rem; color:var(--text3); margin-top:2px; overflow-wrap:anywhere; }
+  .foe-bereich { margin-top:24px; }
+  .foe-bereich .table-header { gap:12px; }
+  .foe-summe { font-size:0.74rem; color:var(--text3); margin-top:3px; }
+  .foe-zeile { display:flow-root; padding:12px 16px; border-top:1px solid var(--border); cursor:pointer; }
+  .foe-zeile:hover { background:var(--surface2); }
+  .foe-name { font-weight:700; color:var(--text); }
+  .foe-zeile-sub { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:5px; font-size:0.8rem; color:var(--text2); }
+  .foe-betrag { font-family:'JetBrains Mono',monospace; font-weight:800; color:var(--text); }
+  .foe-frist { margin-top:6px; font-size:0.78rem; font-weight:600; color:var(--text2); }
+  .foe-frist.bald { color:#b45309; } .foe-frist.ueber { color:var(--danger); }
+  .foe-notiz { margin-top:5px; font-size:0.8rem; color:var(--text3); white-space:pre-line; }
+  .foe-anh { margin-top:6px; background:none; border:0; padding:0; color:var(--accent); font:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; text-align:left; max-width:100%; overflow-wrap:anywhere; }
+  .foe-leer { padding:22px 16px; }
+  .foe-leer p { max-width:460px; margin:6px auto 12px; }
+  .foe-2sp { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:600px) { .foe-2sp.foe-frist-zeile { grid-template-columns:1fr; gap:0; } }
+  .foe-hinweis { font-size:0.76rem; color:var(--text3); margin:-4px 0 12px; line-height:1.45; }
+  .foe-anhang { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .foe-anhang #foe-anhang-info { font-size:0.82rem; color:var(--text2); overflow-wrap:anywhere; min-width:0; }
+  .foe-anhang .foe-weg { background:none; border:0; color:var(--danger); font:inherit; font-size:0.8rem; cursor:pointer; padding:0 2px; }
+  .foe-zw { display:inline-flex; flex-direction:column; align-items:flex-end; }
+  td:not([data-label]) .foe-zw, .foe-zw.links { align-items:flex-start; }
+  .foe-zw small { white-space:nowrap; font-size:0.68rem; color:#16a34a; font-weight:600; font-family:'Hanken Grotesk',sans-serif; }
+  @media (min-width:601px) { .budget-detail-table .foe-zw { align-items:flex-start; } }
+  .fl-ic.t-foerderung { background: rgba(22,163,74,.14); }
   .bg-zw { font-size:1.02rem; font-weight:800; color:var(--text); font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere; }
   .bg-zw.red { color:var(--danger); } .bg-zw.green { color:var(--success); }
   .bg-zs { font-size:0.7rem; color:var(--text3); }
@@ -3641,6 +3667,8 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <div class="bg-zahl"><span class="bg-punkt" style="background:#ff9f1c"></span><div><div class="bg-zl">Ausgegeben</div><div class="bg-zw red" id="bg-total-spent" data-private>€ 0</div></div></div>
           <div class="bg-zahl"><span class="bg-punkt" style="background:var(--success)"></span><div><div class="bg-zl">Verbleibend</div><div class="bg-zw green" id="bg-total-rest" data-private>€ 0</div><div class="bg-zs" id="bg-total-pct">0% verbraucht</div></div></div>
           <div class="bg-zahl"><span class="bg-punkt" style="background:var(--warning)"></span><div><div class="bg-zl">Nicht verplant</div><div class="bg-zw" id="bg-unassigned" data-private>€ 0</div><div class="bg-zs">Ausgaben ohne Kategorie</div></div></div>
+          <div class="bg-zahl" id="bg-foe-box" style="display:none"><span class="bg-punkt" style="background:#16a34a"></span><div><div class="bg-zl">Förderungen</div><div class="bg-zw green" id="bg-foe" data-private>€ 0</div><div class="bg-zsub" id="bg-foe-sub" data-noi18n data-private></div></div></div>
+          <div class="bg-zahl" id="bg-eigen-box" style="display:none"><span class="bg-punkt" style="background:var(--accent)"></span><div><div class="bg-zl">Eigenanteil bisher</div><div class="bg-zw" id="bg-eigen" data-private>€ 0</div><div class="bg-zsub" id="bg-eigen-sub" data-noi18n data-private></div></div></div>
         </div>
       </div>
       <div class="bg-kat-grafik" id="bg-kat-grafik">
@@ -3673,6 +3701,15 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
         <thead><tr><th style="width:28px"></th><th>Kategorie</th><th>Geplant</th><th class="hide-mobile">% Gesamt</th><th>Ausgegeben</th><th>Rest</th><th class="hide-mobile">Auslastung</th><th style="width:90px"></th></tr></thead>
         <tbody id="budget-table"></tbody>
       </table>
+    </div>
+
+    <!-- Förderungen: Zuschüsse senken den Eigenanteil, Förderkredite stehen zur Übersicht dabei -->
+    <div class="table-wrap foe-bereich" id="foe-bereich">
+      <div class="table-header">
+        <div><div class="table-title">🏛️ Förderungen</div><div class="foe-summe" id="foe-summe" data-noi18n data-private></div></div>
+        <button class="btn btn-ghost btn-sm" onclick="neueFoerderung()">+ Förderung</button>
+      </div>
+      <div id="foe-liste" data-noi18n></div>
     </div>
   </div>
 
@@ -5275,6 +5312,61 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
 </div>
 
 <!-- Wartung Modal -->
+<div class="modal-overlay" id="modal-foerderung">
+  <div class="modal" style="width:520px">
+    <h3 id="foe-titel">🏛️ Förderung erfassen</h3>
+    <input type="hidden" id="foe-edit-id">
+    <div class="form-row"><label>Bezeichnung</label><input type="text" id="foe-name" placeholder="z.B. Wohnbauförderung, KfW-Kredit, Heizungstausch"></div>
+    <div class="foe-2sp">
+      <div class="form-row"><label>Art</label>
+        <select id="foe-art" onchange="_foeArtHinweis()"><option value="zuschuss">Zuschuss</option><option value="kredit">Förderkredit</option></select>
+      </div>
+      <div class="form-row"><label>Betrag (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="foe-betrag" placeholder="0"></div>
+    </div>
+    <p class="foe-hinweis" id="foe-art-hinweis" data-noi18n></p>
+    <div class="foe-2sp">
+      <div class="form-row"><label>Status</label>
+        <select id="foe-status">
+          <option value="geplant">Geplant</option><option value="beantragt">Beantragt</option><option value="bewilligt">Bewilligt</option>
+          <option value="ausbezahlt">Ausbezahlt</option><option value="abgelehnt">Abgelehnt</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Für Kategorie</label><select id="foe-kat" data-noi18n></select></div>
+    </div>
+    <div class="foe-2sp foe-frist-zeile">
+      <div class="form-row"><label>Nächste Frist</label>
+        <select id="foe-frist-art">
+          <option value="antrag">Antrag einreichen</option><option value="nachweis">Nachweise einreichen</option>
+          <option value="auszahlung">Auszahlung erwartet</option><option value="sonst">Sonstige Frist</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Datum</label><input type="date" id="foe-frist" data-leer></div>
+    </div>
+    <div class="form-row"><label>Erinnerung (Push-Mitteilung)</label>
+      <select id="foe-erinnerung">
+        <option value="aus">Keine Erinnerung</option>
+        <option value="0">Nur am Fälligkeitstag</option>
+        <option value="1">1 Tag vorher (+ am Tag)</option>
+        <option value="3">3 Tage vorher (+ am Tag)</option>
+        <option value="7" selected>1 Woche vorher (+ am Tag)</option>
+        <option value="14">2 Wochen vorher (+ am Tag)</option>
+      </select>
+    </div>
+    <div class="form-row"><label>Bescheid / Unterlagen</label>
+      <div class="foe-anhang">
+        <span id="foe-anhang-info" data-noi18n></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="foe-datei-btn" onclick="document.getElementById('foe-datei').click()">📎 Datei wählen</button>
+        <input type="file" id="foe-datei" accept="application/pdf,image/*" style="display:none" onchange="_foeDateiGewaehlt(this)">
+      </div>
+    </div>
+    <div class="form-row"><label>Notiz</label><textarea id="foe-notiz" placeholder="z.B. Förderstelle, Aktenzeichen, Bedingungen"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-foerderung')">Abbrechen</button>
+      <button class="btn btn-primary" id="foe-speichern" onclick="saveFoerderung()">Speichern</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-wartung">
   <div class="modal">
     <h3 id="wt-modal-title">🔧 Wartungsaufgabe anlegen</h3>
@@ -5433,7 +5525,7 @@ const EMPTY_PROJECT = () => ({
   kosten: [], eigenleistungen: [], budgetKat: [],
   meilensteine: [], aufgaben: [], tagebuch: [],
   notizen: [], kontakte: [], gantt: [], fotos: [], fotoAlben: [],
-  dokumentation: [], wartungen: [], abhaengigkeiten: [],
+  dokumentation: [], wartungen: [], abhaengigkeiten: [], foerderungen: [],
   angebote: [], zahlungen: [], maengel: [], gescannteRechnungen: [], zahlungspersonen: [],
   dateien: [], grundrisse: [],
   helfer: [], helfereinsaetze: [], aufgabenKat: [],
@@ -5475,7 +5567,7 @@ const ITEM_TYPES = [
   'tagebuch','notizen','kontakte','gantt','fotos','fotoAlben',
   'dokumentation','angebote','zahlungen','zahlungsplan','zahlungspersonen',
   'maengel','wartungen','gewerke','personen','abhaengigkeiten',
-  'gescannteRechnungen','dateien','grundrisse','helfer','helfereinsaetze','aufgabenKat'
+  'gescannteRechnungen','dateien','grundrisse','helfer','helfereinsaetze','aufgabenKat','foerderungen'
 ];
 
 // Record a deletion — immediately removes from Supabase so realtime can't resurrect it
@@ -5582,7 +5674,7 @@ function saveAll() {
   // (_budgetKatTs) mehr noetig – das war nur fuer die alte Snapshot-Speicherung.
   const STAMP_FIELDS = ['kosten','aufgaben','notizen','maengel','angebote','zahlungen',
                         'kontakte','dokumentation','meilensteine','wartungen','tagebuch','budgetKat',
-                        'helfer','helfereinsaetze','aufgabenKat'];
+                        'helfer','helfereinsaetze','aufgabenKat','foerderungen'];
   STAMP_FIELDS.forEach(f => { if (Array.isArray(state[f])) state[f] = _stampUpdatedAt(state[f]); });
 
   // _order auf budgetKat stempeln, damit die vom Nutzer gewaehlte Reihenfolge
@@ -5748,7 +5840,7 @@ function updateProjectHeader() {
 const PAGE_HINTS = {
   dashboard: 'Dein Projektüberblick – Budget, Fortschritt, offene Aufgaben und „Demnächst fällig“. Ganz oben der Schnellzugriff (über „Anpassen“ stellst du ihn selbst zusammen). Mit der Lupe oben – am Computer Strg/⌘ + K – findest du jeden Eintrag. Beträge kannst du mit einem Tipp verbergen, wenn jemand mitschaut.',
   kosten: 'Erfasse Ausgaben manuell oder fotografiere die Rechnung – Betrag, Firma und Datum werden automatisch erkannt. Gleiche Rechnungen erkennt Planory. Mit „Filter“ suchst du nach Zeitraum, „Bezahlt von“, offenen Rechnungen, fehlenden Belegen oder Ausgaben außerhalb des Budgets. „Mappe“ macht aus einer Kategorie ein PDF mit allen Belegen. Gelöscht? Einfach „Rückgängig“.',
-  budget:         'Teile dein Budget auf Gewerke auf und sieh auf einen Blick, wo du über- oder unterschreitest. Tippe auf eine Kategorie für Details und die PDF-Mappe.',
+  budget:         'Teile dein Budget auf Gewerke auf und sieh auf einen Blick, wo du über- oder unterschreitest. Tippe auf eine Kategorie für Details und die PDF-Mappe. Unten erfasst du Förderungen – bewilligte Zuschüsse senken deinen Eigenanteil.',
   meilensteine:   'Definiere wichtige Bauphasen mit Terminen. Überfällige Meilensteine werden automatisch rot markiert.',
   aufgaben: 'Links „Heute“, „Kommende Tage“ und deine Kategorien. Kreis antippen = erledigt (wiederkehrende Aufgaben springen zum nächsten Datum). Unteraufgaben über „⑂+“, mit der Person siehst du, wer zuständig ist. Auf Wunsch gleichst du Aufgaben mit Todoist ab (Einstellungen).',
   tagebuch: 'Tagesberichte mit Arbeitern, Stunden, Wetter und Fotos. Stunden einfach eintippen (z. B. 7,5) – „Gleiche Stunden für alle“ füllt alle Zeilen. Das Wetter wird automatisch geladen (Adresse in den Einstellungen). Über „Buch“ wird dein Tagebuch ein Fotobuch als PDF.',
@@ -5774,7 +5866,7 @@ const PAGE_HINTS = {
 const PAGE_HINTS_EN = {
   dashboard: 'Your project at a glance – budget, progress, open tasks and "Due soon". At the top is Quick Access (build your own with "Customise"). Use the magnifier at the top – Ctrl/⌘ + K on a computer – to find any entry. Hide amounts with one tap when someone is looking.',
   kosten: 'Record expenses manually or take a photo of the invoice – amount, company and date are recognised automatically. Planory spots duplicate invoices. Use "Filter" to narrow by period, "Paid by", open invoices, missing receipts or expenses outside the budget. "Folder" turns a category into one PDF with all receipts. Deleted by mistake? Just tap "Undo".',
-  budget:         'Split your budget across trades and see at a glance where you are over or under. Tap a category for details and the PDF folder.',
+  budget:         'Split your budget across trades and see at a glance where you are over or under. Tap a category for details and the PDF folder. Below you can add funding – approved grants lower your own share.',
   meilensteine:   'Define key construction phases with dates. Overdue milestones are highlighted in red automatically.',
   aufgaben: 'On the left: "Today", "Next days" and your categories. Tap the circle to complete (recurring tasks move to their next date). Add subtasks with "⑂+" and assign a person to see who is responsible. You can also sync tasks with Todoist (settings).',
   tagebuch: 'Daily reports with workers, hours, weather and photos. Just type the hours (e.g. 7.5) – "Same hours for everyone" fills every row. The weather is loaded automatically (address in settings). With "Book" your diary becomes a photo book as PDF.',
@@ -7773,6 +7865,31 @@ const TEXTE = {
   "⚠️ Datei zu groß für den Anhang (max ~1 MB) – Angebot wurde ohne Anhang gespeichert": { en: "⚠️ File too large for attachment (max ~1 MB) – quote saved without attachment" },
   "⚠️ Anhang konnte nicht verarbeitet werden – Angebot ohne Anhang gespeichert": { en: "⚠️ Attachment could not be processed – quote saved without attachment" },
   "⚠️ PDF wird für die KI noch nicht unterstützt – bitte den Angebotstext einfügen oder ein Foto verwenden": { en: "⚠️ PDF is not supported by the AI yet – please paste the quote text or use a photo" },
+  "Förderungen": { en: "Funding" },
+  "Eigenanteil bisher": { en: "Own share so far" },
+  "+ Förderung": { en: "+ Funding" },
+  "🏛️ Förderungen": { en: "🏛️ Funding" },
+  "🏛️ Förderung erfassen": { en: "🏛️ Add funding" },
+  "z.B. Wohnbauförderung, KfW-Kredit, Heizungstausch": { en: "e.g. housing subsidy, KfW loan, heating replacement" },
+  "Art": { en: "Type" },
+  "Zuschuss": { en: "Grant" },
+  "Förderkredit": { en: "Funding loan" },
+  "Beantragt": { en: "Applied" },
+  "Bewilligt": { en: "Approved" },
+  "Ausbezahlt": { en: "Paid out" },
+  "Abgelehnt": { en: "Rejected" },
+  "Für Kategorie": { en: "For category" },
+  "Nächste Frist": { en: "Next deadline" },
+  "Antrag einreichen": { en: "Submit application" },
+  "Nachweise einreichen": { en: "Submit proof" },
+  "Auszahlung erwartet": { en: "Payout expected" },
+  "Sonstige Frist": { en: "Other deadline" },
+  "Bescheid / Unterlagen": { en: "Notice / documents" },
+  "📎 Datei wählen": { en: "📎 Choose file" },
+  "z.B. Förderstelle, Aktenzeichen, Bedingungen": { en: "e.g. funding body, reference number, conditions" },
+  "✏️ Förderung aktualisiert": { en: "✏️ Funding updated" },
+  "✅ Förderung gespeichert": { en: "✅ Funding saved" },
+  "🗑 Förderung gelöscht": { en: "🗑 Funding deleted" },
 };
 // Auswahl-/Dropdown-Werte. WICHTIG: der gespeicherte Wert bleibt IMMER deutsch,
 // nur die Anzeige wird uebersetzt (sonst brechen bereits gespeicherte Daten).
@@ -9695,6 +9812,7 @@ const SUCHE_TYPEN = [
   { t: 'maengel',       seite: 'maengel',       edit: 'editMangel',    icon: '⚠️', name: 'Mangel' },
   { t: 'meilensteine',  seite: 'planung',       edit: 'editMilestone', icon: '🏁', name: 'Meilenstein' },
   { t: 'wartungen',     seite: 'wartung',       edit: 'editWartung',   icon: '🔧', name: 'Wartung' },
+  { t: 'foerderungen',  seite: 'budget',        edit: 'editFoerderung', icon: '🏛️', name: 'Förderung' },
   { t: 'dokumentation', seite: 'dokumentation', edit: 'editDoku',      icon: '🏠', name: 'Gebäude-Doku' },
   { t: 'gescannteRechnungen', seite: 'rechnungen', edit: '',          icon: '🧾', name: 'Rechnung' },
 ];
@@ -9821,6 +9939,7 @@ const _FL_TYP = {
   zahlung:     { seite: 'zahlungsplan', edit: 'editZahlung',   icon: '💶', de: 'Zahlung',     en: 'Payment' },
   wartung:     { seite: 'wartung',      edit: 'editWartung',   icon: '🔧', de: 'Wartung',     en: 'Maintenance' },
   skonto:      { seite: 'kosten',       edit: 'editKosten',    icon: '💰', de: 'Skonto',      en: 'Cash discount' },
+  foerderung:  { seite: 'budget',       edit: 'editFoerderung', icon: '🏛️', de: 'Förderung',  en: 'Funding' },
 };
 function _flOeffnen(typ, id) {
   const T = _FL_TYP[typ]; if (!T) return;
@@ -9866,6 +9985,8 @@ function renderDashReminders() {
   const ms = (state.meilensteine || []).filter(m => !m.done && String(m.status || '').toLowerCase() !== 'erledigt' && m.datum)
     .sort((a,b) => new Date(a.datum) - new Date(b.datum))[0];
   if (ms) items.push({ typ:'meilenstein', id:ms.id, name:ms.name || ms.title || ms.titel || (_en?'Milestone':'Meilenstein'), datum:ms.datum });
+  const fo = (state.foerderungen || []).filter(_foeFristOffen).sort((a,b) => String(a.frist).localeCompare(String(b.frist)))[0];
+  if (fo) items.push({ typ:'foerderung', id:fo.id, name:fo.name || (_en?'Funding':'Förderung'), extra:_foeL(FOE_FRIST[fo.fristArt] || FOE_FRIST.sonst), datum:fo.frist });
   items.forEach(i => { i.diff = _daysUntilDateStr(i.datum); });
   items.sort((a, b) => a.diff - b.diff);
   if (!items.length) { el.innerHTML = ''; return; }
@@ -10792,6 +10913,7 @@ function renderBudget() {
   document.getElementById('bg-unassigned').textContent   = fmt(unassigned);
   document.getElementById('bg-pct-label').textContent    = `${fmt(totalBudget)} ${tt('Gesamtbudget')}`;
   document.getElementById('bg-kat-count').textContent    = `${state.budgetKat.length} ${tt(state.budgetKat.length === 1 ? 'Kategorie' : 'Kategorien')}`;
+  try { _foeBlick(totalBudget, totalSpent); renderFoerderungen(); } catch (e) { console.warn('[foerderungen]', e?.message); }
 
   if (state.budgetKat.length === 0) {
     document.getElementById('bg-segment-bar').innerHTML = '<div style="width:100%;background:var(--surface3);height:100%"></div>';
@@ -10861,7 +10983,7 @@ function renderBudget() {
         </td>
         <td data-label="${tt('Geplant')}" style="font-family:'JetBrains Mono',monospace">${fmt(kat.budget)}</td>
         <td class="hide-mobile"><span class="badge badge-gray">${share}%</span></td>
-        <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace">${fmt(spent)}</td>
+        <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace">${_foeZelle(spent, _foeSummen(kat.name).zugesagt)}</td>
         <td data-label="${tt('Rest')}" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${rest>=0?'var(--success)':'var(--danger)'}">${fmt(rest)}</td>
         <td class="hide-mobile">
           <div style="display:flex;align-items:center;gap:8px">
@@ -10883,12 +11005,234 @@ function renderBudget() {
       <td style="font-weight:800">∑ Gesamt</td>
       <td data-label="${tt('Geplant')}" style="font-family:'JetBrains Mono',monospace;font-weight:800">${fmt(totalBudget)}</td>
       <td class="hide-mobile"><span class="badge badge-blue">100%</span></td>
-      <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace;color:var(--danger);font-weight:800">${fmt(totalSpent)}</td>
+      <td data-label="${tt('Ausgegeben')}" style="font-family:'JetBrains Mono',monospace;color:var(--danger);font-weight:800">${_foeZelle(totalSpent, _foeSummen().zugesagt)}</td>
       <td data-label="${tt('Rest')}" style="font-family:'JetBrains Mono',monospace;font-weight:800;color:${totalRest>=0?'var(--success)':'var(--danger)'}">${fmt(totalRest)}</td>
       <td colspan="2" class="hide-mobile"><span class="badge ${totalPct>90?'badge-red':totalPct>70?'badge-yellow':'badge-green'}">${totalPct}%</span></td>
     </tr>`
   ].join('');
 }
+
+// ──────────────── FÖRDERUNGEN (Kundenwunsch 22.12.2026) ────────────────
+// Zuschüsse zählen ab „bewilligt“ (bewilligt + ausbezahlt) und senken den Eigenanteil.
+// Förderkredite werden zurückgezahlt – sie stehen zur Übersicht in der Liste, senken den Eigenanteil aber nicht.
+const FOE_STATUS = {
+  geplant:    { de: 'Geplant',    en: 'Planned',  badge: 'badge-gray' },
+  beantragt:  { de: 'Beantragt',  en: 'Applied',  badge: 'badge-yellow' },
+  bewilligt:  { de: 'Bewilligt',  en: 'Approved', badge: 'badge-purple' },
+  ausbezahlt: { de: 'Ausbezahlt', en: 'Paid out', badge: 'badge-green' },
+  abgelehnt:  { de: 'Abgelehnt',  en: 'Rejected', badge: 'badge-red' },
+};
+const FOE_FRIST = {
+  antrag:     { de: 'Antrag einreichen',    en: 'Submit application' },
+  nachweis:   { de: 'Nachweise einreichen', en: 'Submit proof' },
+  auszahlung: { de: 'Auszahlung erwartet',  en: 'Payout expected' },
+  sonst:      { de: 'Frist',                en: 'Deadline' },
+};
+const _foeL = o => o ? (_lang === 'en' ? o.en : o.de) : '';
+const _foeT = (de, en) => _lang === 'en' ? en : de;
+function _foeZuschuss(f) { return !!f && f.art !== 'kredit' && (f.status === 'bewilligt' || f.status === 'ausbezahlt'); }
+function _foeFristOffen(f) { return !!f && /^\d{4}-\d{2}-\d{2}$/.test(String(f.frist || '')) && f.status !== 'ausbezahlt' && f.status !== 'abgelehnt'; }
+function _foeSummen(kat) {
+  const L = (state.foerderungen || []).filter(f => kat == null || f.kat === kat);
+  const sum = arr => arr.reduce((a, f) => a + (parseFloat(f.betrag) || 0), 0);
+  return {
+    anzahl:     L.length,
+    zugesagt:   sum(L.filter(_foeZuschuss)),
+    ausbezahlt: sum(L.filter(f => _foeZuschuss(f) && f.status === 'ausbezahlt')),
+    offen:      sum(L.filter(f => f.art !== 'kredit' && (f.status === 'geplant' || f.status === 'beantragt'))),
+    kredit:     sum(L.filter(f => f.art === 'kredit' && f.status !== 'abgelehnt')),
+  };
+}
+// Betrag mit Förder-Abzug darunter (Budget-Tabelle)
+function _foeZelle(betrag, foe) {
+  if (!(foe > 0)) return fmt(betrag);
+  return `<span class="foe-zw">${fmt(betrag)}<small>− ${_foeT('Förderung', 'Funding')} ${fmt(foe)}</small></span>`;
+}
+// „Budget auf einen Blick“: Förderungen + Eigenanteil (nur wenn Förderungen erfasst sind)
+function _foeBlick(totalBudget, totalSpent) {
+  const s = _foeSummen(), da = s.anzahl > 0;
+  ['bg-foe-box', 'bg-eigen-box'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = da ? '' : 'none'; });
+  if (!da) return;
+  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set('bg-foe', (s.zugesagt > 0 ? '− ' : '') + fmt(s.zugesagt));
+  set('bg-foe-sub', [
+    s.zugesagt > 0 ? (s.ausbezahlt > 0 ? _foeT(`bewilligt · davon ${fmt(s.ausbezahlt)} ausbezahlt`, `approved · ${fmt(s.ausbezahlt)} paid out`) : _foeT('bewilligt', 'approved')) : '',
+    s.offen > 0 ? _foeT(`${fmt(s.offen)} beantragt/geplant`, `${fmt(s.offen)} applied/planned`) : '',
+    s.kredit > 0 ? _foeT(`Förderkredite ${fmt(s.kredit)}`, `Funding loans ${fmt(s.kredit)}`) : ''
+  ].filter(Boolean).join(' · '));
+  set('bg-eigen', fmt(Math.max(0, totalSpent - s.zugesagt)));
+  set('bg-eigen-sub', _foeT('Ausgaben minus Zuschüsse · geplant: ', 'spent minus grants · planned: ') + fmt(Math.max(0, totalBudget - s.zugesagt)));
+}
+function renderFoerderungen() {
+  const el = document.getElementById('foe-liste');
+  if (!el) return;
+  const L = (state.foerderungen || []).slice();
+  const rang = f => _foeFristOffen(f) ? 0 : ({ beantragt: 1, geplant: 2, bewilligt: 3, ausbezahlt: 4, abgelehnt: 5 }[f.status] ?? 6);
+  L.sort((a, b) => rang(a) - rang(b) || (rang(a) === 0 ? String(a.frist).localeCompare(String(b.frist)) : 0) || String(a.name || '').localeCompare(String(b.name || '')));
+  const s = _foeSummen();
+  const kopf = document.getElementById('foe-summe');
+  if (kopf) kopf.textContent = L.length ? [
+    _foeT(`Zuschüsse bewilligt ${fmt(s.zugesagt)}`, `Grants approved ${fmt(s.zugesagt)}`),
+    s.offen > 0 ? _foeT(`beantragt/geplant ${fmt(s.offen)}`, `applied/planned ${fmt(s.offen)}`) : '',
+    s.kredit > 0 ? _foeT(`Förderkredite ${fmt(s.kredit)}`, `funding loans ${fmt(s.kredit)}`) : ''
+  ].filter(Boolean).join(' · ') : '';
+  if (!L.length) {
+    el.innerHTML = `<div class="empty foe-leer"><div class="icon">🏛️</div>
+      <p>${_foeT('Noch keine Förderungen. Trag z. B. die Wohnbauförderung, einen KfW-Kredit oder den Zuschuss für den Heizungstausch ein – Planory zeigt dir dann deinen Eigenanteil nach Abzug der Zuschüsse.',
+                 'No funding yet. Add e.g. a housing subsidy, a KfW loan or a grant for your new heating – Planory then shows your own share after grants.')}</p>
+      <button class="btn btn-primary" onclick="neueFoerderung()">+ ${_foeT('Förderung erfassen', 'Add funding')}</button></div>`;
+    return;
+  }
+  const dat = new Set((state.dateien || []).map(d => String(d.id)));
+  el.innerHTML = L.map(f => {
+    const id = esc(String(f.id));
+    const st = FOE_STATUS[f.status] || FOE_STATUS.geplant;
+    const art = f.art === 'kredit' ? _foeT('Förderkredit', 'Funding loan') : _foeT('Zuschuss', 'Grant');
+    let frist = '';
+    if (_foeFristOffen(f)) {
+      const d = _daysUntilDateStr(f.frist);
+      frist = `<div class="foe-frist ${d < 0 ? 'ueber' : d <= 7 ? 'bald' : ''}">⏰ ${esc(_foeL(FOE_FRIST[f.fristArt] || FOE_FRIST.sonst))}: ${fmtDate(f.frist)} · ${_flWannText(d)}</div>`;
+    }
+    const doc = f.dateiId != null && dat.has(String(f.dateiId)) ? (state.dateien || []).find(d => String(d.id) === String(f.dateiId)) : null;
+    return `<div class="foe-zeile" onclick="editFoerderung('${id}')">
+      <div class="karte-knoepfe" onclick="event.stopPropagation()">
+        <button class="action-btn ic" onclick="editFoerderung('${id}')" title="${_foeT('Bearbeiten', 'Edit')}">${_icStift()}</button>
+        <button class="action-btn ic del" onclick="deleteFoerderung('${id}')" title="${_foeT('Löschen', 'Delete')}">${_icMuell()}</button>
+      </div>
+      <div class="foe-name">${esc(f.name || _foeT('Förderung', 'Funding'))}</div>
+      <div class="foe-zeile-sub"><span class="foe-betrag" data-private>${fmt(parseFloat(f.betrag) || 0)}</span>
+        <span class="badge ${st.badge}">${esc(_foeL(st))}</span><span>${esc(art)}${f.kat ? ' · ' + esc(_katName(f.kat)) : ''}</span></div>
+      ${frist}
+      ${f.notiz ? `<div class="foe-notiz">${esc(f.notiz)}</div>` : ''}
+      ${doc ? `<button type="button" class="foe-anh" onclick="event.stopPropagation();openDokument('${esc(String(doc.id))}')">📎 ${esc(doc.name || _foeT('Bescheid', 'Notice'))}</button>` : ''}
+    </div>`;
+  }).join('');
+}
+let _foeModal = { dateiId: null, datei: null };
+function _foeArtHinweis() {
+  const el = document.getElementById('foe-art-hinweis'); if (!el) return;
+  el.textContent = document.getElementById('foe-art')?.value === 'kredit'
+    ? _foeT('Förderkredite werden zurückgezahlt und senken den Eigenanteil nicht – sie stehen hier zur Übersicht.', 'Funding loans are repaid and do not lower your own share – they are listed here for an overview.')
+    : _foeT('Zuschüsse senken deinen Eigenanteil, sobald sie bewilligt sind.', 'Grants lower your own share as soon as they are approved.');
+}
+function _foeAnhangZeigen() {
+  const info = document.getElementById('foe-anhang-info'), btn = document.getElementById('foe-datei-btn');
+  if (!info) return;
+  const doc = _foeModal.dateiId != null ? (state.dateien || []).find(d => String(d.id) === String(_foeModal.dateiId)) : null;
+  const name = _foeModal.datei ? _foeModal.datei.name : (doc ? doc.name : '');
+  info.innerHTML = name ? `📎 ${esc(name)} <button type="button" class="foe-weg" onclick="_foeAnhangWeg()">${_foeT('Entfernen', 'Remove')}</button>` : '';
+  if (btn) btn.textContent = name ? _foeT('📎 Andere Datei', '📎 Other file') : _foeT('📎 Datei wählen', '📎 Choose file');
+}
+function _foeDateiGewaehlt(input) {
+  const f = input?.files?.[0];
+  if (!f) return;
+  if (f.size > 50 * 1024 * 1024) { showToast(_foeT('⚠️ Datei zu groß (max. 50 MB)', '⚠️ File too large (max. 50 MB)'), 'error'); input.value = ''; return; }
+  _foeModal.datei = f;
+  input.value = '';
+  _foeAnhangZeigen();
+}
+function _foeAnhangWeg() { _foeModal = { dateiId: null, datei: null }; _foeAnhangZeigen(); }
+function _foeFormular(f) {
+  const v = (id, x) => { const el = document.getElementById(id); if (el) el.value = x ?? ''; };
+  v('foe-edit-id', f ? String(f.id) : '');
+  v('foe-name', f?.name);
+  v('foe-art', f?.art === 'kredit' ? 'kredit' : 'zuschuss');
+  v('foe-betrag', f ? _betragText(f.betrag || '') : '');
+  v('foe-status', FOE_STATUS[f?.status] ? f.status : 'geplant');
+  v('foe-frist-art', FOE_FRIST[f?.fristArt] ? f.fristArt : 'antrag');
+  v('foe-frist', f?.frist);
+  v('foe-erinnerung', f?.remind == null ? '7' : String(f.remind));
+  v('foe-notiz', f?.notiz);
+  const sel = document.getElementById('foe-kat');
+  if (sel) {
+    const namen = (state.budgetKat || []).map(k => k.name);
+    if (f?.kat && !namen.includes(f.kat)) namen.push(f.kat);
+    sel.innerHTML = `<option value="">${_foeT('– keine –', '– none –')}</option>` + namen.map(n => `<option value="${esc(n)}">${esc(_katName(n))}</option>`).join('');
+    sel.value = f?.kat || '';
+  }
+  const t = document.getElementById('foe-titel');
+  if (t) t.textContent = f ? _foeT('🏛️ Förderung bearbeiten', '🏛️ Edit funding') : _foeT('🏛️ Förderung erfassen', '🏛️ Add funding');
+  _foeModal = { dateiId: f?.dateiId ?? null, datei: null };
+  _foeArtHinweis();
+  _foeAnhangZeigen();
+}
+function neueFoerderung() { _foeFormular(null); openModal('modal-foerderung'); }
+function editFoerderung(id) {
+  const f = (state.foerderungen || []).find(x => String(x.id) === String(id));
+  if (!f) return;
+  _foeFormular(f);
+  openModal('modal-foerderung');
+}
+// Bescheid unter „Dokumente“ ablegen (Kategorie „Förderung“) – so ist er auch dort und im Export
+async function _foeDateiAblegen(file) {
+  try {
+    let blob = file;
+    if (String(file.type || '').startsWith('image/')) {
+      const c = await compressImage(file, 1600, 0.82);
+      if (c && c.dataUrl) blob = await (await fetch(c.dataUrl)).blob();
+    }
+    const path = `${currentUser.id}/${Date.now()}_${String(file.name || 'Bescheid').replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+    const { error } = await supa.storage.from('dokumente').upload(path, blob, { contentType: file.type || 'application/octet-stream', upsert: false });
+    if (error) throw error;
+    const id = _neueId();
+    state.dateien = state.dateien || [];
+    state.dateien.push({ id, name: file.name, type: file.type, size: blob.size, kat: 'Förderung', datum: today(), storage: path });
+    return id;
+  } catch (e) {
+    showToast(_foeT('⚠️ Datei konnte nicht hochgeladen werden – bitte Verbindung prüfen', '⚠️ File could not be uploaded – please check your connection'), 'error', 5000);
+    return null;
+  }
+}
+async function saveFoerderung() {
+  if (!requireSub()) return;
+  const btn = document.getElementById('foe-speichern');
+  if (btn?.disabled) return;
+  const editId = document.getElementById('foe-edit-id')?.value || '';
+  const name = (document.getElementById('foe-name')?.value || '').trim();
+  let dateiId = _foeModal.dateiId;
+  if (_foeModal.datei) {
+    if (!currentUser || _demoMode) {
+      showToast(_foeT('⚠️ Dateien lassen sich nur mit Anmeldung ablegen', '⚠️ Files can only be stored when signed in'), 'warning');
+    } else {
+      if (btn) btn.disabled = true;
+      try { dateiId = await _mitLade(_foeT('Datei wird hochgeladen', 'Uploading file'), () => _foeDateiAblegen(_foeModal.datei)); }
+      finally { if (btn) btn.disabled = false; }
+      if (dateiId == null) return;   // Fehler gemeldet – Fenster bleibt offen
+      _foeModal = { dateiId, datei: null };
+    }
+  }
+  state.foerderungen = state.foerderungen || [];
+  const alt = editId ? state.foerderungen.find(f => String(f.id) === String(editId)) : null;
+  const item = {
+    id: alt ? alt.id : _neueId(),
+    _updatedAt: Date.now(),
+    name: name || _foeT('Förderung', 'Funding'),
+    art: document.getElementById('foe-art')?.value === 'kredit' ? 'kredit' : 'zuschuss',
+    betrag: _betragFeld('foe-betrag') || 0,
+    status: document.getElementById('foe-status')?.value || 'geplant',
+    kat: document.getElementById('foe-kat')?.value || '',
+    fristArt: document.getElementById('foe-frist-art')?.value || 'antrag',
+    frist: document.getElementById('foe-frist')?.value || '',
+    remind: document.getElementById('foe-erinnerung')?.value || '7',
+    notiz: (document.getElementById('foe-notiz')?.value || '').trim(),
+    dateiId: dateiId ?? null
+  };
+  if (alt) Object.assign(alt, item); else state.foerderungen.push(item);
+  save(); closeModal('modal-foerderung');
+  showToast(alt ? '✏️ Förderung aktualisiert' : '✅ Förderung gespeichert', 'success');
+  renderBudget();
+}
+async function deleteFoerderung(id) {
+  if (!requireSub()) return;
+  if (!(await showConfirm(_foeT('Förderung löschen? Ein angehängter Bescheid bleibt unter „Dokumente“.', 'Delete funding? An attached notice stays under “Documents”.')))) return;
+  const _rg = _rueckgaengigStart();
+  _trackDeletion(id, 'foerderungen');
+  state.foerderungen = (state.foerderungen || []).filter(f => String(f.id) !== String(id));
+  save(); renderBudget();
+  showToast('🗑 Förderung gelöscht', 'success');
+  _rueckgaengigAnbieten(_rg);
+}
+// ──────────────── END FÖRDERUNGEN ────────────────
 
 // ──────────────── BUDGET DRAG & DROP ────────────────
 let _budgDragIdx = null;
@@ -11036,6 +11380,10 @@ function checkAllDeadlines() {
     const diff = _daysUntilDateStr(k.skontoBis);
     if (diff >= 0 && diff <= 3) items.push({ typ: 'skonto', id: k.id, datum: k.skontoBis, art: en ? 'Cash discount' : 'Skonto', name: k.beschr || k.anbieter || '',
       extra: (en ? 'save ' : '') + fmt(k.betrag * k.skontoProz / 100) + (en ? '' : ' sparen'), diff, seite: 'kosten' });
+  });
+  (state.foerderungen||[]).filter(_foeFristOffen).forEach(f => {
+    const diff = _daysUntilDateStr(f.frist);
+    if (diff <= 3) items.push({ typ: 'foerderung', id: f.id, datum: f.frist, art: en ? 'Funding' : 'Förderung', name: f.name || '', extra: _foeL(FOE_FRIST[f.fristArt] || FOE_FRIST.sonst), diff, seite: 'budget' });
   });
   const ok = items.filter(i => !isNaN(i.diff)).sort((a, b) => a.diff - b.diff);
   if (!ok.length) return;
@@ -18210,7 +18558,7 @@ function _mergeProjects(localProjects, cloudProjects) {
   if (!Array.isArray(localProjects) || localProjects.length === 0) return cloudProjects;
   const ARRS = ['kosten','aufgaben','dokumentation','budgetKat','notizen','maengel',
                 'angebote','zahlungsplan','kontakte','gewerke','personen','dokumente','fotos',
-                'meilensteine','gantt','abhaengigkeiten','wartungen','tagebuch','helfer','helfereinsaetze','aufgabenKat'];
+                'meilensteine','gantt','abhaengigkeiten','wartungen','tagebuch','helfer','helfereinsaetze','aufgabenKat','foerderungen'];
   const result = cloudProjects.map(cp => {
     const lp = localProjects.find(p => p.id === cp.id);
     if (!lp) return cp;
@@ -21882,6 +22230,18 @@ async function scheduleAllReminders() {
     }
   }
 
+  // ── Förder-Fristen (Antrag, Nachweise, Auszahlung) – pro Förderung einstellbar
+  for (const f of (state.foerderungen || [])) {
+    if (!_foeFristOffen(f)) continue;
+    const remind = (f.remind == null) ? '7' : String(f.remind);
+    if (remind === 'aus') continue;
+    const was = (FOE_FRIST[f.fristArt] || FOE_FRIST.sonst).de, name = f.name || 'Förderung';
+    sched('foerderung-0-' + f.id, f.frist, defT, '🏛️ Förderung heute: ' + was, name);
+    const lead = parseInt(remind, 10) || 0;
+    if (lead > 0) sched('foerderung-pre-' + f.id, daysBefore(f.frist, lead), defT,
+      `🏛️ Förderung in ${lead} Tag${lead === 1 ? '' : 'en'}: ${was}`, `${name} – am ${fmtDate(f.frist)}`);
+  }
+
   // ── Helfer-Einsätze: Vorlauf-Erinnerung NUR wenn noch Plätze offen sind
   for (const e of (state.helfereinsaetze || [])) {
     if (!e.datum) continue;
@@ -23145,6 +23505,9 @@ function _exDaten(opts = {}) {
     ...(state.tagebuch || []).slice().sort((a, b) => String(a.datum || '').localeCompare(String(b.datum || ''))).map(e => [dat(e.datum), dat(e.datumBis), e.title || '', e.text || '', e.weather || '', e.temp ?? '', (e.workers || []).map(w => w && (w.name + (w.hours ? ' (' + w.hours + ' h)' : ''))).filter(Boolean).join(', ')])];
   T[L('Kontakte', 'Contacts')] = [['Name', L('Gewerk', 'Trade'), L('Telefon', 'Phone'), 'E-Mail', 'Status', L('Notiz', 'Note')],
     ...(state.kontakte || []).map(c => [c.name || '', _katName(c.gewerk || ''), c.tel || '', c.mail || '', c.status || '', c.notiz || ''])];
+  T[L('Förderungen', 'Funding')] = [[L('Förderung', 'Funding'), L('Art', 'Type'), L('Betrag', 'Amount'), 'Status', L('Kategorie', 'Category'), L('Nächste Frist', 'Next deadline'), L('Datum', 'Date'), L('Notiz', 'Note')],
+    ...(state.foerderungen || []).map(f => [f.name || '', f.art === 'kredit' ? L('Förderkredit', 'Funding loan') : L('Zuschuss', 'Grant'), zahl(f.betrag),
+      (FOE_STATUS[f.status] || FOE_STATUS.geplant)[en ? 'en' : 'de'], _katName(f.kat || ''), f.frist ? (FOE_FRIST[f.fristArt] || FOE_FRIST.sonst)[en ? 'en' : 'de'] : '', dat(f.frist), f.notiz || ''])];
   T[L('Notizen', 'Notes')] = [[L('Datum', 'Date'), L('Titel', 'Title'), L('Text', 'Text')],
     ...(state.notizen || []).map(n => [dat(n.datum || n.date), n.title || n.titel || '', n.text || n.inhalt || ''])];
   Object.keys(T).forEach(k => { if (T[k].length < 2) delete T[k]; });
@@ -23211,6 +23574,7 @@ function _exUebersichtPDF(d) {
   abschnitt(L('Ausgaben', 'Expenses'), nimm(L('Ausgaben', 'Expenses'), [4, 5, 9, 10]), { 0: { cellWidth: 19 }, 4: { halign: 'right', cellWidth: 22 } });
   abschnitt(L('Angebote', 'Quotes'), nimm(L('Angebote', 'Quotes'), [7]), { 0: { cellWidth: 19 }, 4: { halign: 'right', cellWidth: 22 } });
   abschnitt(L('Zahlungstermine', 'Payment dates'), nimm(L('Zahlungstermine', 'Payment dates'), [7]), { 0: { cellWidth: 19 }, 4: { halign: 'right', cellWidth: 22 } });
+  abschnitt(L('Förderungen', 'Funding'), nimm(L('Förderungen', 'Funding'), [7]), { 2: { halign: 'right', cellWidth: 24 } });
   abschnitt(L('Zeitplan', 'Schedule'), tab[L('Zeitplan', 'Schedule')]);
   abschnitt(L('Aufgaben', 'Tasks'), nimm(L('Aufgaben', 'Tasks'), [5]));
   abschnitt(L('Mängel', 'Defects'), tab[L('Mängel', 'Defects')], { 0: { cellWidth: 19 } });

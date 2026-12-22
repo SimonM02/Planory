@@ -33,7 +33,7 @@ Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweilig
 11. [ ] **OÖN**: `marketing/oen-2027/TEXTE.md` durchlesen, eigenes Foto (300 dpi). Abgabe online bis **23.02.**, Print bis **01.03., 12 Uhr**.
 12. [ ] **Erste kleine Werbung**: einen guten Instagram-Beitrag mit 5 €/Tag für 1 Woche bewerben (Österreich, 25–45, Interessen Hausbau/Eigenheim).
 
-**Später (Claude meldet sich):** Update 1.5 (Apple/Google-Anmeldung in der App, Profile „Wer bin ich?“) · Belege/Fotos privat speichern ·
+**Später (Claude meldet sich):** Update 1.5 (Apple/Google-Anmeldung in der App, Profile „Wer bin ich?“, Förderungen) · Belege/Fotos privat speichern ·
 Android · neue Ratgeber-Seite alle 1–2 Monate · Apple-Schlüssel für die Anmeldung alle 6 Monate erneuern.
 
 **Claude erledigt ohne dich:** Cockpit im Blick (neue Konten/Abos), Serie „Planory erklärt“ (Folgen 3+), Motion-Graphics-Tests,
@@ -332,9 +332,9 @@ abo-api 10/10).
 - [ ] **Idee (24.11.2026) – Löschregel für alte Konten:** Daten 3 Jahre nach dem letzten Login löschen,
       vorher 2 Erinnerungs-E-Mails (mit Hinweis auf den PDF-Export). Regel in AGB + Datenschutz aufnehmen.
       Erst nötig bei einigen hundert inaktiven Konten (Stand 24.11.: 0,12 GB von 100 GB im Supabase-Pro-Abo).
-- [ ] **Idee (Kundenwunsch 22.12.2026) – Fördermittel erfassen:** eigene Liste für Förderungen (Betrag,
-      Antragsfrist, Status beantragt/bewilligt/ausbezahlt, Bescheid als Anhang), im Budget als Einnahme sichtbar.
-      Bis dahin: als Zahlungsperson in der Kostenaufteilung eintragen.
+- [x] **Förderungen (Kundenwunsch 22.12.2026) – gebaut:** Budget › „🏛️ Förderungen“ (Zuschuss/Förderkredit, Status,
+      Frist + Erinnerung, Kategorie, Bescheid unter Dokumente). Bewilligte Zuschüsse senken den Eigenanteil. Web: siehe
+      Handbuch; iPhone mit Update 1.5.
 - [ ] **Projekt teilen** (Info, nach „Profile“; Kundenwunsch auch 22.12.2026): eigenes Login je Person, Besitzer lädt per E-Mail
       ein (Bearbeiten/Ansehen), ein Abo fürs Projekt (Apple-Familienfreigabe fürs Abo möglich).
       Großer Umbau von Datenbank-Rechten, Abgleich und Abo.

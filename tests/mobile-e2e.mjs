@@ -4058,6 +4058,82 @@ await scenario('Bauzeitplan einlesen: Knopf „📄 Einlesen“ im Zeitplan und 
   } finally { await zpZurueck(); }
 });
 
+// ── Förderungen (Kundenwunsch 22.12.2026): eigene Liste im Budget, Zuschüsse senken den Eigenanteil ──
+await scenario('Förderungen: erfassen, Eigenanteil im Budget (gesamt + je Kategorie), Frist bei „Demnächst fällig“, Suche, Export, Löschen + Rückgängig', async () => {
+  const p = [];
+  await page.evaluate(() => { window.__foeAlt = JSON.stringify({ f: state.foerderungen || [], b: state.budgetKat, k: state.kosten, d: state.dateien || [] }); window.showConfirm = async () => true; });
+  try {
+    const r = await page.evaluate(async () => {
+      state.budgetKat = [{ id: 9950001, name: 'Heizung', budget: 30000, _updatedAt: 1 }, { id: 9950002, name: 'Rohbau', budget: 100000, _updatedAt: 1 }];
+      state.kosten = [{ id: 9950011, datum: today(), beschr: 'Wärmepumpe', kat: 'Heizung', betrag: 20000, status: 'Bezahlt', _updatedAt: 1 },
+                      { id: 9950012, datum: today(), beschr: 'Ziegel', kat: 'Rohbau', betrag: 40000, status: 'Bezahlt', _updatedAt: 1 }];
+      state.foerderungen = [];
+      showPage('budget');
+      const vorher = getComputedStyle(document.getElementById('bg-foe-box')).display;
+      const leer = document.getElementById('foe-liste').innerText;
+      const v = (id, x) => { document.getElementById(id).value = x; };
+      neueFoerderung();
+      const katOpt = [...document.getElementById('foe-kat').options].map(o => o.value);
+      v('foe-name', 'Heizungstausch'); v('foe-art', 'zuschuss'); v('foe-betrag', '7.500'); v('foe-status', 'bewilligt');
+      v('foe-kat', 'Heizung'); v('foe-frist-art', 'auszahlung'); v('foe-frist', _lokalTag(2));
+      _foeDateiGewaehlt({ files: [new File([new Uint8Array([37, 80, 68, 70])], 'Bescheid Heizung.pdf', { type: 'application/pdf' })], value: '' });
+      const anhangInfo = document.getElementById('foe-anhang-info').innerText;
+      _foeAnhangWeg();
+      await saveFoerderung();
+      neueFoerderung(); v('foe-name', 'KfW-Kredit'); v('foe-art', 'kredit'); v('foe-betrag', '50000'); v('foe-status', 'beantragt'); _foeArtHinweis();
+      const kreditHinweis = document.getElementById('foe-art-hinweis').innerText;
+      await saveFoerderung();
+      neueFoerderung(); v('foe-name', 'Landesförderung'); v('foe-betrag', '3000'); v('foe-status', 'beantragt');
+      await saveFoerderung();
+      const t = id => document.getElementById(id)?.textContent || '';
+      const erg = { vorher, leer, katOpt, anhangInfo, kreditHinweis, n: state.foerderungen.length,
+        box: getComputedStyle(document.getElementById('bg-foe-box')).display, foe: t('bg-foe'), foeSub: t('bg-foe-sub'), eigen: t('bg-eigen'), eigenSub: t('bg-eigen-sub'),
+        zeilen: [...document.querySelectorAll('#foe-liste .foe-zeile')].map(z => z.innerText), summe: t('foe-summe'),
+        heiz: [...document.querySelectorAll('#budget-table tr')].find(tr => /Heizung/.test(tr.innerText))?.innerText || '',
+        f1: JSON.parse(JSON.stringify(state.foerderungen.find(f => f.name === 'Heizungstausch') || {})),
+        treffer: _sucheTreffer('Heizungstausch').map(x => x.titel + '|' + x.T?.t).join(' / '),
+        tab: (_exDaten().tabellen['Förderungen'] || []).length };
+      showPage('dashboard'); renderDashReminders();
+      erg.faellig = document.getElementById('dash-reminders')?.innerText || '';
+      // ausbezahlt: Frist verschwindet, Eigenanteil bleibt gleich
+      showPage('budget'); editFoerderung(erg.f1.id); v('foe-status', 'ausbezahlt'); await saveFoerderung();
+      erg.ausbez = { eigen: t('bg-eigen'), sub: t('bg-foe-sub'), zeile: [...document.querySelectorAll('#foe-liste .foe-zeile')].find(z => /Heizungstausch/.test(z.innerText))?.innerText || '' };
+      await deleteFoerderung(erg.f1.id);
+      erg.geloescht = { n: state.foerderungen.length, eigen: t('bg-eigen'), knopf: !!document.getElementById('rg-knopf') };
+      document.getElementById('rg-knopf')?.click();
+      await new Promise(r => setTimeout(r, 300));
+      renderBudget();
+      erg.zurueck = { n: (state.foerderungen || []).length, eigen: t('bg-eigen') };
+      return erg;
+    });
+    if (r.vorher !== 'none') p.push('Förder-Kennzahlen sichtbar, obwohl keine Förderung erfasst ist');
+    if (!/Noch keine Förderungen/.test(r.leer)) p.push('Leerer Zustand fehlt: ' + r.leer.slice(0, 80));
+    if (!r.katOpt.includes('Heizung') || r.katOpt[0] !== '') p.push('Kategorie-Auswahl falsch: ' + r.katOpt.join(','));
+    if (!/Bescheid Heizung\.pdf/.test(r.anhangInfo)) p.push('gewählte Datei wird nicht angezeigt');
+    if (!/zurückgezahlt/.test(r.kreditHinweis)) p.push('Hinweis bei Förderkredit fehlt');
+    if (r.n !== 3) p.push(`${r.n} Förderungen statt 3`);
+    if (r.box === 'none') p.push('Förder-Kennzahlen bleiben versteckt');
+    if (!/^−\s?.*7[.\s\u202f\u00a0]500/.test(r.foe)) p.push('Förderungen-Kennzahl: ' + r.foe);
+    if (!/3[.\s\u202f\u00a0]000/.test(r.foeSub) || !/Förderkredite.*50[.\s\u202f\u00a0]000/.test(r.foeSub)) p.push('Förder-Unterzeile: ' + r.foeSub);
+    if (!/52[.\s\u202f\u00a0]500/.test(r.eigen)) p.push('Eigenanteil (60.000 − 7.500) falsch: ' + r.eigen);
+    if (!/122[.\s\u202f\u00a0]500/.test(r.eigenSub)) p.push('Eigenanteil geplant (130.000 − 7.500) falsch: ' + r.eigenSub);
+    if (!/Heizungstausch/.test(r.zeilen[0] || '') || !/Auszahlung erwartet/.test(r.zeilen[0]) || !/in 2 Tagen/.test(r.zeilen[0])) p.push('Liste: Förderung mit Frist nicht oben / Frist fehlt: ' + (r.zeilen[0] || '').replace(/\n/g, ' '));
+    if (!/Zuschüsse bewilligt.*7[.\s\u202f\u00a0]500/.test(r.summe)) p.push('Summenzeile: ' + r.summe);
+    if (!/Förderung.*7[.\s\u202f\u00a0]500/s.test(r.heiz)) p.push('Abzug in der Kategorie Heizung fehlt: ' + r.heiz.replace(/\n/g, ' '));
+    if (r.f1.betrag !== 7500 || r.f1.kat !== 'Heizung' || r.f1.art !== 'zuschuss' || r.f1.status !== 'bewilligt' || r.f1.remind !== '7' || !r.f1._updatedAt || r.f1.dateiId != null) p.push('gespeicherte Förderung: ' + JSON.stringify(r.f1));
+    if (!/Heizungstausch\|foerderungen/.test(r.treffer)) p.push('Suche findet die Förderung nicht: ' + r.treffer);
+    if (r.tab !== 4) p.push(`Export-Tabelle: ${r.tab} Zeilen statt 4`);
+    if (!/Heizungstausch/.test(r.faellig) || !/Förderung/.test(r.faellig)) p.push('„Demnächst fällig“ ohne Förder-Frist: ' + r.faellig.replace(/\n/g, ' '));
+    if (!/52[.\s\u202f\u00a0]500/.test(r.ausbez.eigen) || !/ausbezahlt/.test(r.ausbez.sub) || /Auszahlung erwartet/.test(r.ausbez.zeile)) p.push('nach „ausbezahlt“: ' + JSON.stringify(r.ausbez));
+    if (r.geloescht.n !== 2 || !/60[.\s\u202f\u00a0]000/.test(r.geloescht.eigen) || !r.geloescht.knopf) p.push('Löschen: ' + JSON.stringify(r.geloescht));
+    if (r.zurueck.n !== 3 || !/52[.\s\u202f\u00a0]500/.test(r.zurueck.eigen)) p.push('Rückgängig: ' + JSON.stringify(r.zurueck));
+  } finally {
+    await page.evaluate(() => { const a = JSON.parse(window.__foeAlt); state.foerderungen = a.f; state.budgetKat = a.b; state.kosten = a.k; state.dateien = a.d;
+      closeModal('modal-foerderung'); document.getElementById('rg-balken')?.remove(); showConfirm = window.__echtesConfirm; save(); showPage('dashboard'); });
+  }
+  return p.join(' · ');
+});
+
 // ── Lange Texte (Simon, 20.12.2026: im Bautagebuch schrieb ein langer Titel über die Knöpfe) ──
 await scenario('Lange Texte: nichts ragt aus Karten, nichts überdeckt Knöpfe oder andere Texte (Handy + Computer)', async () => {
   const HILFE = readFileSync(path.join(here, 'lange-texte.js'), 'utf8');
@@ -4916,6 +4992,37 @@ await scenario('Angebote-Filter: Status (offen, angenommen, abgelaufen), Kategor
     if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
     return f.join(' · ');
   } finally { await d.ctx.close(); }
+});
+
+if (process.env.SHOT_FOE) await scenario('Förderungen-Screenshots (nur bei SHOT_FOE)', async () => {
+  const dir = process.env.SHOT_FOE;
+  for (const [n, geraet] of [['handy', {}], ['computer', { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, isMobile: false, hasTouch: false }]]) {
+    const d = await boot(geraet);
+    try {
+      const p = d.page;
+      await p.waitForFunction(() => typeof showPage === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+      await p.evaluate(() => {
+        const k = state.budgetKat.find(x => /Heiz|Sanit/i.test(x.name)) || state.budgetKat[0];
+        state.foerderungen = [
+          { id: 9940001, name: 'Heizungstausch-Förderung', art: 'zuschuss', betrag: 7500, status: 'bewilligt', kat: k.name, fristArt: 'auszahlung', frist: _lokalTag(12), remind: '7', notiz: 'Rechnung + Inbetriebnahmeprotokoll hochladen', _updatedAt: 1 },
+          { id: 9940002, name: 'Wohnbauförderung Land', art: 'zuschuss', betrag: 12000, status: 'ausbezahlt', kat: '', fristArt: 'antrag', frist: '', remind: '7', notiz: '', _updatedAt: 1 },
+          { id: 9940003, name: 'Förderkredit Bank', art: 'kredit', betrag: 80000, status: 'beantragt', kat: '', fristArt: 'nachweis', frist: _lokalTag(30), remind: '7', notiz: '', _updatedAt: 1 }];
+        showPage('budget');
+      });
+      await p.waitForTimeout(700);
+      await p.screenshot({ path: `${dir}/${n}-blick.png` });
+      await p.evaluate(() => document.getElementById('foe-bereich').scrollIntoView({ block: 'start' }));
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: `${dir}/${n}-liste.png` });
+      await p.evaluate(() => editFoerderung(9940001));
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${dir}/${n}-fenster.png` });
+      await p.evaluate(() => { closeModal('modal-foerderung'); document.body.classList.add('dark-mode'); document.getElementById('foe-bereich').scrollIntoView({ block: 'start' }); });
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${dir}/${n}-dunkel.png` });
+    } finally { await d.ctx.close(); }
+  }
+  return '';
 });
 
 if (process.env.SHOT_STIL) await scenario('Stil-Screenshots (nur bei SHOT_STIL)', async () => {

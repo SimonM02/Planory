@@ -17,6 +17,7 @@ window.__langFuellen = function (kurz) {
   state.notizen = state.notizen || []; state.notizen.push({ id: id(), title: L, text: L, datum: h, _updatedAt: 1 });
   state.dateien = state.dateien || []; state.dateien.push({ id: id(), name: L + '.pdf', kat: 'Bauplan', datum: h, size: 123456, type: 'application/pdf' });
   state.dokumentation = state.dokumentation || []; state.dokumentation.push({ id: id(), title: L, raum: L, typ: 'elektro', text: L, hinweis: L, datum: h, tags: [L], _updatedAt: 1 });
+  state.foerderungen = state.foerderungen || []; state.foerderungen.push({ id: id(), name: L, art: 'zuschuss', betrag: 7500, status: 'bewilligt', kat: 'Kategorie ' + W, fristArt: 'nachweis', frist: h, notiz: L, _updatedAt: 1 });
   state.wartungen = state.wartungen || []; state.wartungen.push({ id: id(), name: L, desc: L, intervall: 12, einheit: 'Monate', last: h, kat: L, who: L, kosten: 100, _updatedAt: 1 });
   const hid = id(); state.helfer = state.helfer || []; state.helfer.push({ id: hid, name: L, tel: '0664 123', notiz: L, _updatedAt: 1 });
   state.helfereinsaetze = state.helfereinsaetze || []; state.helfereinsaetze.push({ id: id(), datum: h, bedarf: 3, stunden: 8, umfang: 'ganz', notiz: L, zugewiesen: [hid], _updatedAt: 1 });

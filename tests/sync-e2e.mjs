@@ -826,6 +826,36 @@ await scenario('E17: Aufgaben-Kategorie und Unteraufgabe überleben den Neustart
   } finally { await ctx.close(); }
 });
 
+// E21) Förderungen (neu 22.12.2026): eigene Zeilen in der Cloud, überleben den Neustart, gelöscht bleibt gelöscht
+await scenario('E21: Förderung landet in der Cloud, überlebt den Neustart, gelöschte bleibt weg', async () => {
+  const { ctx, page } = await boot(browser, { read: 200, rtDelay: 99999, persist: true });
+  try {
+    await waitFor(page, BEREIT);
+    const id = await page.evaluate(() => {
+      const f = { id: _neueId(), name: 'Heizungstausch E21', art: 'zuschuss', betrag: 7500, status: 'bewilligt', kat: '', fristArt: 'auszahlung', frist: '', remind: '7', notiz: '', dateiId: null, _updatedAt: Date.now() };
+      state.foerderungen = state.foerderungen || []; state.foerderungen.push(f); save();
+      return f.id;
+    });
+    await waitFor(page, i => window.__fakeDb.projekt_items.some(r => r.item_type === 'foerderungen' && String(r.payload.id) === String(i)), id, 10000);
+    await waitFor(page, () => (sessionStorage.getItem('__fakeDbState') || '').includes('E21'), null, 5000);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitFor(page, BEREIT);
+    await settle(page, 2500);
+    const p = [];
+    const nach = await page.evaluate(i => (state.foerderungen || []).find(f => String(f.id) === String(i)) || null, id);
+    if (!nach || nach.betrag !== 7500 || nach.status !== 'bewilligt') p.push('Förderung nach Neustart: ' + JSON.stringify(nach));
+    await page.evaluate(async i => { window.showConfirm = async () => true; await deleteFoerderung(i); }, id);
+    await waitFor(page, i => !window.__fakeDb.projekt_items.some(r => r.item_type === 'foerderungen' && String(r.payload.id) === String(i)), id, 10000);
+    await page.waitForTimeout(1500);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitFor(page, BEREIT);
+    await settle(page, 2500);
+    const ende = await page.evaluate(i => (state.foerderungen || []).some(f => String(f.id) === String(i)), id);
+    if (ende) p.push('gelöschte Förderung kam zurück');
+    return p.join(' · ');
+  } finally { await ctx.close(); }
+});
+
 // E18) Gelöschter Plan (Leitungen einzeichnen), gelöschtes Foto und Album kamen nach dem Neustart
 // aus der Cloud zurück, weil keine Lösch-Markierung gesetzt wurde.
 await scenario('E18: Gelöschter Plan, Foto und Album bleiben nach dem Neustart weg', async () => {
