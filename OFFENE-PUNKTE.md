@@ -332,7 +332,10 @@ abo-api 10/10).
 - [ ] **Idee (24.11.2026) – Löschregel für alte Konten:** Daten 3 Jahre nach dem letzten Login löschen,
       vorher 2 Erinnerungs-E-Mails (mit Hinweis auf den PDF-Export). Regel in AGB + Datenschutz aufnehmen.
       Erst nötig bei einigen hundert inaktiven Konten (Stand 24.11.: 0,12 GB von 100 GB im Supabase-Pro-Abo).
-- [ ] **Projekt teilen** (Info, nach „Profile“): eigenes Login je Person, Besitzer lädt per E-Mail
+- [ ] **Idee (Kundenwunsch 22.12.2026) – Fördermittel erfassen:** eigene Liste für Förderungen (Betrag,
+      Antragsfrist, Status beantragt/bewilligt/ausbezahlt, Bescheid als Anhang), im Budget als Einnahme sichtbar.
+      Bis dahin: als Zahlungsperson in der Kostenaufteilung eintragen.
+- [ ] **Projekt teilen** (Info, nach „Profile“; Kundenwunsch auch 22.12.2026): eigenes Login je Person, Besitzer lädt per E-Mail
       ein (Bearbeiten/Ansehen), ein Abo fürs Projekt (Apple-Familienfreigabe fürs Abo möglich).
       Großer Umbau von Datenbank-Rechten, Abgleich und Abo.
 - [x] (21.10.2026 erledigt) **App Store Connect – Vertrag:** Apple verlangt die Zustimmung zum aktualisierten „Paid Applications
