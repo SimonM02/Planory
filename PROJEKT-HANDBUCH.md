@@ -61,17 +61,17 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   Zahlen) · keine eigene Erinnerungs-Mail der App (Stripe-Mail optional).
 
 ## 4. Wichtige Entscheidungen & Regeln (Verlauf)
-- **Startseite + Zeitplan aufgeräumt (Simon, 23.12.2026):** Startseite „Letzte Ausgaben“/„Offene Aufgaben“ als kompakte
+- **Startseite + Zeitplan aufgeräumt (Simon, 23.12.2026; live im Web seit 25.12.2026, iPhone mit 1.5):** Startseite „Letzte Ausgaben“/„Offene Aufgaben“ als kompakte
   Listen (eine Zeile, Antippen öffnet den Eintrag, Kreis hakt Aufgaben ab; `_dashAusgaben`/`_dashAufgaben`). Zeitplan:
   oben **Zeitleiste** (`_plZeitleiste`: Balken je Abschnitt, Heute-Linie, Termine als Punkte, Antippen → Abschnitt),
   darunter ruhige Liste ohne Eingabefelder – Termin antippen öffnet das Fenster „Termin“ (`_plTerminOeffnen`: Name,
   Datum, Status, Abschnitt, Erinnerung, Notiz, Löschen + Rückgängig), „⋯“/Zeitraum öffnet „Abschnitt“
   (`_plAbschnittOeffnen`: Name, von/bis, Löschen). Kein Ziehen der Balken (bewusst).
-- **Fenster liegen immer oben (Simon, 25.12.2026):** `openModal` schließt am Handy das Seitenmenü und entfernt das
+- **Fenster liegen immer oben (Simon, 25.12.2026; live im Web seit 25.12.2026):** `openModal` schließt am Handy das Seitenmenü und entfernt das
   „Demnächst fällig“-Kärtchen – gilt für alle Fenster. „Teilen an Planory“: sofort Ladeanzeige („Datei wird
   geöffnet…“), Datei wird schnell über `Capacitor.convertFileSrc` gelesen (Rückfall: Filesystem + Data-URL),
   „Abbrechen“ in der normalen Knopfleiste. Wirkt in der iPhone-App erst mit dem nächsten Build.
-- **Ladeanzeigen (Simon, 25.12.2026):** Regel: Alles, was spürbar dauern kann, zeigt eine Anzeige (`_lade`/`_mitLade`,
+- **Ladeanzeigen (Simon, 25.12.2026; live im Web seit 25.12.2026):** Regel: Alles, was spürbar dauern kann, zeigt eine Anzeige (`_lade`/`_mitLade`,
   bei Bildern ein Lade-Kreis). Nachgerüstet: Bild groß ansehen (Lightbox, allgemein über `_lbLadeKreis`), Plan
   vergrößern, Abo in der App kaufen/wiederherstellen, PDF in der App speichern/teilen (ab 0,4 s), Apple/Google-Anmeldung
   („Weiterleitung…“). Neue Funktionen mit Wartezeit bekommen das von Anfang an.

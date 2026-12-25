@@ -33,7 +33,7 @@ Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweilig
 11. [ ] **OÖN**: `marketing/oen-2027/TEXTE.md` durchlesen, eigenes Foto (300 dpi). Abgabe online bis **23.02.**, Print bis **01.03., 12 Uhr**.
 12. [ ] **Erste kleine Werbung**: einen guten Instagram-Beitrag mit 5 €/Tag für 1 Woche bewerben (Österreich, 25–45, Interessen Hausbau/Eigenheim).
 
-**Später (Claude meldet sich):** Update 1.5 (Apple/Google-Anmeldung in der App, Profile „Wer bin ich?“, Förderungen, Skonto-Nachfrage) · Belege/Fotos privat speichern ·
+**Später (Claude meldet sich):** Update 1.5 (Apple/Google-Anmeldung in der App, Profile „Wer bin ich?“, Förderungen, Skonto-Nachfrage, neue Startseite/Zeitplan, Ladeanzeigen, Teilen-Fix) · Belege/Fotos privat speichern ·
 Android · neue Ratgeber-Seite alle 1–2 Monate · Apple-Schlüssel für die Anmeldung alle 6 Monate erneuern.
 
 **Claude erledigt ohne dich:** Cockpit im Blick (neue Konten/Abos), Serie „Planory erklärt“ (Folgen 3+), Motion-Graphics-Tests,
