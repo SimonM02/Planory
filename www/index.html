@@ -406,7 +406,11 @@ try {
   .pl-sectop { display:flex; align-items:center; gap:8px; }
   .pl-chev { font-size:0.7rem; color:var(--text3); transition:transform .15s; width:16px; flex-shrink:0; cursor:pointer; text-align:center; }
   .pl-sec.pl-collapsed .pl-chev { transform:rotate(-90deg); }
-  .pl-secname { font-weight:800; font-size:0.98rem; flex:1; min-width:0; color:var(--text); font-family:inherit; outline:none; padding:2px 0; }
+  .pl-secname { font-weight:800; font-size:0.98rem; flex:1; min-width:0; color:var(--text); font-family:inherit; outline:none; padding:2px 0;
+    background:none; border:0; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+  .pl-secmenu { background:none; border:0; cursor:pointer; color:var(--text2); font-size:1.15rem; font-weight:800; line-height:1; padding:4px 8px; border-radius:8px; font-family:inherit; }
+  .pl-secmenu:hover { background:var(--surface2); color:var(--text); }
+  .pl-chev { background:none; border:0; padding:4px 0; font-family:inherit; }
   .pl-count { font-size:0.7rem; font-weight:700; color:var(--text3); background:var(--surface2); border-radius:99px; padding:2px 8px; white-space:nowrap; }
   .pl-secdel { background:none; border:none; cursor:pointer; color:var(--text3); font-size:0.9rem; opacity:.45; padding:4px; transition:opacity .15s; }
   .pl-sechead:hover .pl-secdel, .pl-secdel:focus { opacity:.9; }
@@ -425,9 +429,45 @@ try {
   .pl-span input { border:1px solid var(--border); background:var(--surface2); border-radius:7px; padding:5px 8px; font-size:0.8rem; color:var(--text2); font-family:inherit; width:140px; }
   .pl-secbody { border-top:1px solid var(--border); }
   .pl-sec.pl-collapsed .pl-secbody { display:none; }
-  .pl-item { display:flex; align-items:center; gap:10px; padding:7px 14px; border-bottom:1px solid var(--surface2); min-height:44px; }
-  .pl-item:hover { background:var(--surface2); }
-  .pl-imain { flex:1; min-width:0; }
+  .pl-item { display:flex; align-items:center; gap:10px; padding:4px 10px 4px 14px; border-bottom:1px solid var(--surface2); min-height:46px; }
+  .pl-imain { flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:none; border:0; padding:6px 6px; margin:0; border-radius:8px;
+    color:inherit; font:inherit; text-align:left; cursor:pointer; }
+  .pl-imain:hover { background:var(--surface2); }
+  .pl-imain .pl-iname { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .pl-isub { display:inline-flex; align-items:center; gap:6px; flex-shrink:0; }
+  .pl-idate { font-size:0.8rem; color:var(--text2); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .pl-idate-leer { color:var(--text3); font-style:italic; }
+  .pl-overdue .pl-idate { color:var(--danger); font-weight:700; }
+  .pl-bell { font-size:0.78rem; opacity:.75; }
+  @media (max-width:600px) {
+    .pl-imain { flex-direction:column; align-items:flex-start; gap:3px; }
+    .pl-imain .pl-iname { flex:none; width:100%; }
+    .pl-isub { flex-direction:row-reverse; justify-content:flex-end; }
+  }
+  .pl-2sp { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:420px) { .pl-2sp { grid-template-columns:1fr; gap:0; } }
+  .pl-check { display:flex; align-items:center; gap:10px; margin:2px 0 14px; font-size:0.88rem; color:var(--text2); cursor:pointer; }
+  .pl-check input { width:18px; height:18px; flex-shrink:0; }
+  .modal-actions .pl-loeschen { margin-right:auto; color:var(--danger); }
+  /* Zeitleiste */
+  .pl-zl { margin:10px 0 2px; display:flex; flex-direction:column; gap:4px; }
+  .pl-zl-zeile { display:grid; grid-template-columns:minmax(84px, 26%) 1fr; align-items:center; gap:10px; width:100%; background:none; border:0; padding:3px 0;
+    font:inherit; color:inherit; text-align:left; cursor:pointer; border-radius:6px; }
+  button.pl-zl-zeile:hover { background:var(--surface2); }
+  .pl-zl-achse { cursor:default; padding-bottom:2px; }
+  .pl-zl-name { font-size:0.76rem; font-weight:700; color:var(--text2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-left:2px; }
+  .pl-zl-spur { position:relative; height:18px; border-radius:99px; background:var(--surface2); }
+  .pl-zl-achse .pl-zl-spur { background:none; height:16px; }
+  .pl-zl-tick { position:absolute; top:0; transform:translateX(-50%); font-size:0.62rem; color:var(--text3); white-space:nowrap; font-weight:600; }
+  .pl-zl-heute { position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; background:var(--danger); opacity:.7; border-radius:2px; z-index:2; }
+  .pl-zl-heute-txt { position:absolute; bottom:-4px; transform:translateX(-50%); font-size:0.58rem; font-weight:800; color:var(--danger); background:var(--surface); padding:0 3px; border-radius:4px; z-index:3; }
+  .pl-zl-balken { position:absolute; top:3px; bottom:3px; border-radius:99px; background:var(--accent); opacity:.9; }
+  .pl-zl-balken.spaeter { background:var(--accent); opacity:.4; }
+  .pl-zl-balken.fertig { background:var(--success); opacity:.75; }
+  .pl-zl-balken.verzug { background:var(--danger); opacity:.65; }
+  .pl-zl-punkt { position:absolute; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--surface); border:2px solid var(--text); z-index:1; box-sizing:border-box; }
+  .pl-zl-punkt.ok { background:var(--success); border-color:var(--success); }
+  .pl-zl-punkt.ueber { border-color:var(--danger); }
   .pl-irow { display:flex; align-items:center; gap:8px; min-width:0; }
   .pl-iname { font-size:0.9rem; font-weight:600; color:var(--text); font-family:inherit; outline:none; flex:1; min-width:0; padding:3px 0; }
   .pl-item.pl-erledigt .pl-iname { text-decoration:line-through; color:var(--text3); }
@@ -467,7 +507,14 @@ try {
   .pl-sec.pl-neu { animation:plNeu 1.8s ease; }
   @keyframes plNeu { 0%,45% { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light, rgba(255,159,28,.25)); } 100% { box-shadow:none; } }
   .pl-addrow { display:flex; align-items:center; gap:10px; padding:6px 14px 8px; }
-  .pl-addrow .pl-plus { width:22px; text-align:center; color:var(--accent); font-weight:800; font-size:1rem; flex-shrink:0; }
+  .pl-addrow .pl-plus { width:26px; height:26px; text-align:center; color:var(--accent); font-weight:800; font-size:1.1rem; flex-shrink:0; background:none; border:0; border-radius:50%; cursor:pointer; padding:0; font-family:inherit; }
+  .pl-addrow .pl-plus:hover { background:var(--surface2); }
+  /* ruhige Zeilen: Datum/Glocke sind jetzt Text (keine Eingabefelder mehr) */
+  #plan-timeline .pl-idate { padding:0 !important; border:0 !important; cursor:inherit; }
+  #plan-timeline .pl-bell { padding:0; cursor:inherit; }
+  #plan-timeline .pl-imain .pl-iname { padding:0; line-height:1.3; }
+  @media (max-width:600px) { #plan-timeline .pl-imain { padding:7px 6px; gap:4px; } }
+  .modal-actions .btn.pl-loeschen { color:var(--danger) !important; }
   .pl-addrow input { flex:1; font-size:0.86rem; color:var(--text); font-family:inherit; outline:none; padding:4px 0; }
   .pl-addsec { width:100%; border:1.5px dashed var(--border); background:transparent; border-radius:12px; padding:12px; color:var(--text3); font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit; }
   .pl-addsec:hover { border-color:var(--accent); color:var(--accent); }
@@ -774,6 +821,29 @@ try {
   .bg-punkt { width:10px; height:10px; border-radius:50%; margin-top:4px; flex-shrink:0; }
   .bg-zl { font-size:0.72rem; color:var(--text3); font-weight:700; }
   .bg-zsub { font-size:0.7rem; color:var(--text3); margin-top:2px; overflow-wrap:anywhere; }
+  /* Startseite: kompakte Listen (Letzte Ausgaben / Offene Aufgaben) */
+  .dl-box .table-header { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .dl-alle { background:none; border:0; color:var(--accent-deep, #c96f00); font:inherit; font-size:0.8rem; font-weight:700; cursor:pointer; padding:4px 2px; }
+  .dl-liste { display:flex; flex-direction:column; }
+  .dl-zeile { display:flex; align-items:center; gap:10px; width:100%; padding:10px 16px; border:0; border-top:1px solid var(--border);
+    background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; min-width:0; }
+  .dl-zeile:first-child { border-top:0; }
+  .dl-zeile:hover, .dl-aufgabe .dl-text:hover { background:var(--surface2); }
+  .dl-aufgabe { cursor:default; padding:0 16px 0 12px; }
+  .dl-aufgabe:hover { background:none; }
+  .dl-text { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; background:none; border:0; color:inherit; font:inherit;
+    text-align:left; padding:0; cursor:pointer; }
+  .dl-aufgabe .dl-text { padding:10px 6px; border-radius:8px; }
+  .dl-titel { display:block; font-weight:600; font-size:0.9rem; color:var(--text); min-width:0;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dl-sub { font-size:0.74rem; color:var(--text3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dl-wert { flex-shrink:0; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:0.86rem; color:var(--text); }
+  .dl-prio { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; vertical-align:1px; background:#f5a524; }
+  .dl-prio.hoch { background:var(--danger); } .dl-prio.niedrig { background:var(--text3); }
+  .dl-haken { flex-shrink:0; width:22px; height:22px; border-radius:50%; border:2px solid var(--border2, var(--text3)); background:none; cursor:pointer; padding:0; }
+  .dl-haken:hover { border-color:var(--success); background:rgba(22,163,74,.1); }
+  .dl-rot { color:var(--danger); font-weight:600; } .dl-orange { color:#d97706; font-weight:600; }
+  .dl-leer { padding:18px 16px; color:var(--text3); font-size:0.85rem; text-align:center; }
   .foe-bereich { margin-top:24px; }
   .foe-bereich .table-header { gap:12px; }
   .foe-summe { font-size:0.74rem; color:var(--text3); margin-top:3px; }
@@ -2540,6 +2610,9 @@ try {
   .lightbox img { max-width: 90vw; max-height: 80vh; border-radius: 12px; object-fit: contain; box-shadow: 0 24px 80px rgba(0,0,0,0.5); }
   /* Foto-Zoom */
   .lightbox.open { overflow: hidden; }
+  /* Lade-Kreis, solange ein großes Bild aus der Cloud lädt (Lightbox, Plan vergrößern) */
+  .lightbox.lb-laedt::after, #gr-zoom-overlay.gr-laedt::after { content:''; position:fixed; left:50%; top:50%; width:38px; height:38px; margin:-19px 0 0 -19px;
+    border:3px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; z-index:10002; pointer-events:none; }
   .lightbox #lightbox-img { touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in; transition: transform .12s ease-out; will-change: transform; }
   .lightbox.lb-zoomed #lightbox-img { cursor: grab; }
   .lightbox.lb-dragging #lightbox-img { transition: none; cursor: grabbing; }
@@ -3476,19 +3549,14 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
 
     <div class="two-col">
-      <div class="table-wrap mobile-cards no-actions">
-        <div class="table-header"><div class="table-title">Letzte Ausgaben</div></div>
-        <table>
-          <thead><tr><th>Datum</th><th>Beschreibung</th><th>Betrag</th></tr></thead>
-          <tbody id="dash-recent-costs"></tbody>
-        </table>
+      <!-- Kompakte Listen (Simon 23.12.2026: die Karten mit „Datum/Betrag“ bzw. „Priorität/Status“ waren am Handy zu groß) -->
+      <div class="table-wrap dl-box">
+        <div class="table-header"><div class="table-title">Letzte Ausgaben</div><button type="button" class="dl-alle" onclick="showPage('kosten')">Alle ›</button></div>
+        <div class="dl-liste" id="dash-recent-costs" data-noi18n></div>
       </div>
-      <div class="table-wrap mobile-cards no-actions">
-        <div class="table-header"><div class="table-title">Offene Aufgaben</div></div>
-        <table>
-          <thead><tr><th>Aufgabe</th><th>Prio</th><th>Status</th></tr></thead>
-          <tbody id="dash-tasks"></tbody>
-        </table>
+      <div class="table-wrap dl-box">
+        <div class="table-header"><div class="table-title">Offene Aufgaben</div><button type="button" class="dl-alle" onclick="showPage('aufgaben')">Alle ›</button></div>
+        <div class="dl-liste" id="dash-tasks" data-noi18n></div>
       </div>
     </div>
 
@@ -5297,6 +5365,43 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
 </div>
 
 <!-- Wartung Modal -->
+<div class="modal-overlay" id="modal-pl-termin">
+  <div class="modal" style="width:480px">
+    <h3>📌 Termin</h3>
+    <input type="hidden" id="plt-edit-id">
+    <div class="form-row"><label>Bezeichnung</label><input type="text" id="plt-name" placeholder="z.B. Estrich verlegen"></div>
+    <div class="pl-2sp">
+      <div class="form-row"><label>Datum</label><input type="date" id="plt-datum" data-leer></div>
+      <div class="form-row"><label>Status</label><select id="plt-status"><option value="offen">Offen</option><option value="arbeit">In Arbeit</option><option value="erledigt">Erledigt</option></select></div>
+    </div>
+    <div class="form-row"><label>Abschnitt</label><select id="plt-abschnitt" data-noi18n></select></div>
+    <label class="pl-check"><input type="checkbox" id="plt-erinnerung"> <span>Erinnerung am Termin (Push-Mitteilung)</span></label>
+    <div class="form-row"><label>Notiz</label><textarea id="plt-text" placeholder="z.B. Firma, Uhrzeit, was vorzubereiten ist"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost pl-loeschen" onclick="_plTerminLoeschen()">Löschen</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-pl-termin')">Abbrechen</button>
+      <button class="btn btn-primary" onclick="_plTerminSpeichern()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-pl-abschnitt">
+  <div class="modal" style="width:460px">
+    <h3 id="pla-titel">🗓️ Abschnitt</h3>
+    <input type="hidden" id="pla-edit-id">
+    <div class="form-row"><label>Name</label><input type="text" id="pla-name" placeholder="z.B. Rohbau, Dach, Innenausbau"></div>
+    <div class="pl-2sp">
+      <div class="form-row"><label>Von</label><input type="date" id="pla-von" data-leer></div>
+      <div class="form-row"><label>Bis</label><input type="date" id="pla-bis" data-leer></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost pl-loeschen" id="pla-loeschen" onclick="_plAbschnittLoeschen()">Löschen</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-pl-abschnitt')">Abbrechen</button>
+      <button class="btn btn-primary" onclick="_plAbschnittSpeichern()">Speichern</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-skonto">
   <div class="modal" style="width:520px">
     <h3>💰 Skonto genutzt?</h3>
@@ -5852,7 +5957,7 @@ const PAGE_HINTS = {
   dokumentation:  'Halte fest, wo Leitungen und Rohre verlaufen und was versteckt verbaut ist – mit Raum, Fotos und Warnhinweis. Hilfreich, bevor später gebohrt oder umgebaut wird.',
   wartung:        'Wartungskalender für regelmäßige Prüfungen (Heizung, Aufzug, etc.) mit Intervallen und Erinnerungen.',
   settings: 'Projektdaten und Adresse, Sprache, Mitteilungen, Zahlungspersonen, hell/dunkel, Todoist und welche Bereiche angezeigt werden. Unter „Mein Plan“ verwaltest du dein Abo. Zwischen mehreren Projekten wechselst du über das Logo oben links.',
-  planung:        'Dein Zeitplan: Bauphasen mit Zeitraum und darin die einzelnen Termine. Status antippen (Offen → In Arbeit → Erledigt), mit 🔔 an einen Termin erinnern lassen. „KI-Zeitplan“ schlägt dir Phasen und Termine für dein Projekt vor, „📄 Einlesen“ übernimmt den Bauzeitplan deiner Baufirma (PDF, Foto, Excel).',
+  planung:        'Dein Zeitplan: Bauphasen mit Zeitraum und darin die einzelnen Termine. Oben siehst du alles als Zeitleiste. Kreis antippen = Status (Offen → In Arbeit → Erledigt), Termin antippen = Datum, Erinnerung oder Abschnitt ändern. „KI-Zeitplan“ schlägt dir Phasen und Termine für dein Projekt vor, „📄 Einlesen“ übernimmt den Bauzeitplan deiner Baufirma (PDF, Foto, Excel).',
   helfer:         'Plane Helfer-Tage: wann du wie viele Helfer brauchst und wer kommt. Offene Plätze und Stunden siehst du auf einen Blick; eingeteilte Helfer landen automatisch im Bautagebuch.',
   fotos:          'Lade mehrere Fotos auf einmal hoch – sie werden als Album mit Datum und Kategorie abgelegt. Ansicht nach Alben oder alle Fotos, mit Suche.',
   grundrisse: 'Lade deine Pläne als Bild oder PDF hoch (am iPhone auch direkt über Teilen → Planory) und tippe auf eine Stelle, um sie zu markieren – z. B. wo eine Leitung, ein Rohr oder ein Anschluss liegt, mit Notiz und Fotos.',
@@ -5878,7 +5983,7 @@ const PAGE_HINTS_EN = {
   dokumentation:  'Record where cables and pipes run and what is hidden in the walls – with room, photos and a warning note. Useful before drilling or renovating later.',
   wartung:        'Maintenance calendar for regular checks (heating, lift, etc.) with intervals and reminders.',
   settings: 'Project details and address, language, notifications, payment people, light/dark, Todoist and which areas are shown. Manage your subscription under "My plan". Switch between projects via the logo at the top left.',
-  planung:        'Your schedule: building phases with a time span and the individual dates inside. Tap the status (Open → In progress → Done) and use 🔔 to get reminded of a date. "AI schedule" suggests phases and dates for your project, "📄 Import" takes over your contractor’s schedule (PDF, photo, Excel).',
+  planung:        'Your schedule: building phases with a time span and the individual dates inside. At the top you see everything as a timeline. Tap the circle for the status (Open → In progress → Done), tap a date to change it, its reminder or section. "AI schedule" suggests phases and dates for your project, "📄 Import" takes over your contractor’s schedule (PDF, photo, Excel).',
   helfer:         'Plan helper days: when you need how many helpers and who is coming. Open spots and hours at a glance; assigned helpers are added to the site diary automatically.',
   fotos:          'Upload several photos at once – they are stored as an album with date and category. View by albums or all photos, with search.',
   grundrisse: 'Upload your plans as an image or PDF (on iPhone also via Share → Planory) and tap a spot to mark it – e.g. where a cable, pipe or connection is, with a note and photos.',
@@ -6031,35 +6136,25 @@ function renderZeitplan() {
     const stTxt = tt(PL_ST_LABEL[st]);
     return `<div class="pl-item ${st==='erledigt'?'pl-erledigt':''} ${overdue?'pl-overdue':''}" data-item="${m.id}">
       <button type="button" class="pl-stbtn pl-st-${st}" onclick="planCycle(${m.id})" aria-label="${escA(tt('Status') + ': ' + stTxt)}" title="${escA(stTxt + ' – ' + tt('Tippen: Status weiterschalten'))}">${st==='erledigt'?'✓':''}</button>
-      <div class="pl-imain">
-        <div class="pl-irow">
-          <input class="pl-iname" value="${escA(m.name)}" onchange="planRenameItem(${m.id},this.value)" aria-label="${escA(tt('Name'))}">
+      <button type="button" class="pl-imain" data-plopen onclick="_plTerminOeffnen(${m.id})" title="${escA(tt('Termin bearbeiten'))}">
+        <span class="pl-iname">${escA(m.name || tt('Termin'))}</span>
+        <span class="pl-isub">
           ${st==='arbeit'?`<span class="pl-tag-arbeit">${tt('In Arbeit')}</span>`:''}
           ${overdue?`<span class="pl-overdue-tag">${tt('überfällig')}</span>`:''}
-        </div>
-        ${ohneAbschnitt && sortedSecs.length ? `<select class="pl-assign" data-noi18n onchange="planAssign(${m.id},this.value)">
-          <option value="">${tt('Abschnitt wählen…')}</option>
-          ${sortedSecs.map(s => `<option value="${s.id}">${escA(s.name)}</option>`).join('')}
-        </select>` : ''}
-      </div>
-      <div class="pl-imeta">
-        <input class="pl-idate" type="date" value="${m.datum||''}" onchange="planSetItemDate(${m.id},this.value)" onblur="_plNachDatum()" aria-label="${escA(tt('Termin'))}">
-        <span class="pl-bellbox">${m.datum?`<button type="button" class="pl-bell ${remOn?'on':''}" onclick="planToggleRemind(${m.id})" title="${escA(tt(remOn?'Erinnerung an – tippen zum Ausschalten':'Erinnerung aus – tippen zum Einschalten'))}">${remOn?'🔔':'🔕'}</button>`:''}</span>
-        <span class="pl-iact">
-          ${!ohneAbschnitt && sortedSecs.length ? `<select class="pl-move" data-noi18n onchange="planAssign(${m.id},this.value)" title="${escA(tt('In anderen Abschnitt verschieben'))}" aria-label="${escA(tt('In anderen Abschnitt verschieben'))}">
-            <option value="" selected disabled>⇄</option>
-            ${sortedSecs.map(s => `<option value="${s.id}" ${String(s.id)===_plAbschnittVon(m, zu)?'disabled':''}>${escA(s.name)}${String(s.id)===_plAbschnittVon(m, zu)?' ✓':''}</option>`).join('')}
-            <option value="${PL_OHNE}">${escA(tt('Ohne Abschnitt'))}</option>
-          </select>` : ''}
-          <button class="pl-idel" onclick="planDelItem(${m.id})" title="${escA(tt('Löschen'))}">🗑</button>
+          ${remOn?`<span class="pl-bell on" title="${escA(tt('Erinnerung an'))}" aria-label="${escA(tt('Erinnerung an'))}">🔔</span>`:''}
+          <span class="pl-idate ${m.datum?'':'pl-idate-leer'}">${m.datum ? fmtDate(m.datum) : tt('ohne Datum')}</span>
         </span>
-      </div>
+      </button>
+      ${ohneAbschnitt && sortedSecs.length ? `<select class="pl-assign" data-noi18n onchange="planAssign(${m.id},this.value)" aria-label="${escA(tt('Abschnitt wählen…'))}">
+        <option value="">${tt('Abschnitt wählen…')}</option>
+        ${sortedSecs.map(s => `<option value="${s.id}">${escA(s.name)}</option>`).join('')}
+      </select>` : ''}
     </div>`;
   };
 
   const addRow = (secId) => `<div class="pl-addrow">
-      <span class="pl-plus">+</span>
-      <input placeholder="${escA(tt('Punkt hinzufügen…'))}" onkeydown="if(event.key==='Enter'){planAddItem('${secId}',this.value);this.value=''}">
+      <button type="button" class="pl-plus" aria-label="${escA(tt('Punkt hinzufügen…'))}" onclick="const i=this.nextElementSibling; if(i.value.trim()){planAddItem('${secId}',i.value); i.value=''} else i.focus()">+</button>
+      <input placeholder="${escA(tt('Punkt hinzufügen…'))}" enterkeyhint="done" onkeydown="if(event.key==='Enter'){planAddItem('${secId}',this.value);this.value=''}">
     </div>`;
 
   const sectionCard = (s) => {
@@ -6067,20 +6162,15 @@ function renderZeitplan() {
     const total = items.length;
     const done  = items.filter(m => _plItemStatus(m)==='erledigt').length;
     const pct   = total ? Math.round(done/total*100) : 0;
-    const offen = _plZeitraumOffen.has(String(s.id));
     return `<div class="pl-sec ${s.collapsed?'pl-collapsed':''}" data-sec="${s.id}">
       <div class="pl-sechead">
         <div class="pl-sectop">
-          <span class="pl-chev" onclick="planToggleSection(${s.id})">▼</span>
-          <input class="pl-secname" value="${escA(s.name)}" onchange="planRenameSection(${s.id},this.value)" aria-label="${escA(tt('Name des Abschnitts'))}">
+          <button type="button" class="pl-chev" onclick="planToggleSection(${s.id})" aria-label="${escA(tt('Auf- oder zuklappen'))}">▼</button>
+          <button type="button" class="pl-secname" onclick="planToggleSection(${s.id})">${escA(s.name || tt('Abschnitt'))}</button>
           <span class="pl-count" title="${done}/${total} ${_lang==='en'?'done':'erledigt'}">${done}/${total} ✓</span>
-          <button class="pl-secdel" onclick="planDelSection(${s.id})" title="${escA(tt('Abschnitt löschen'))}">🗑</button>
+          <button type="button" class="pl-secmenu" onclick="_plAbschnittOeffnen(${s.id})" title="${escA(tt('Abschnitt bearbeiten'))}" aria-label="${escA(tt('Abschnitt bearbeiten'))}">⋯</button>
         </div>
-        <button type="button" class="pl-range ${s.start||s.end?'':'pl-range-leer'}" onclick="planToggleZeitraum(${s.id})">📅 ${_plZeitraumText(s)} <span class="pl-range-edit">· ${tt(offen?'Zeitraum schließen':'Zeitraum ändern')}</span></button>
-        ${offen ? `<div class="pl-span">
-          <label><span class="pl-span-lbl">${_lang==='en'?'from':'von'}</span><input type="date" value="${s.start||''}" onchange="planSetSecStart(${s.id},this.value)" onblur="_plNachDatum()"></label>
-          <label><span class="pl-span-lbl">${_lang==='en'?'to':'bis'}</span><input type="date" value="${s.end||''}" onchange="planSetSecEnd(${s.id},this.value)" onblur="_plNachDatum()"></label>
-        </div>` : ''}
+        <button type="button" class="pl-range ${s.start||s.end?'':'pl-range-leer'}" onclick="_plAbschnittOeffnen(${s.id})">${s.start||s.end ? '📅 ' + _plZeitraumText(s) : '📅 ' + tt('Zeitraum festlegen')}</button>
         ${total ? `<div class="pl-progress"><div class="pl-progress-bar" style="width:${pct}%"></div></div>` : ''}
       </div>
       <div class="pl-secbody">
@@ -6108,13 +6198,15 @@ function renderZeitplan() {
   const allPct   = allTotal ? Math.round(allDone/allTotal*100) : 0;
 
   let html = '';
-  if (allTotal) {
+  const zl = _plZeitleiste(sortedSecs, miles, zu, _today);
+  if (zl || allTotal) {
     html += `<div class="pl-overview">
-      <div class="pl-overview-top"><span>${tt('Gesamt-Fortschritt')}</span><strong>${allDone}/${allTotal} ${_lang==='en'?'done':'erledigt'}</strong></div>
-      <div class="pl-progress pl-progress-lg"><div class="pl-progress-bar" style="width:${allPct}%"></div></div>
+      <div class="pl-overview-top"><span>${zl ? tt('Zeitleiste') : tt('Gesamt-Fortschritt')}</span><strong>${allDone}/${allTotal} ${_lang==='en'?'done':'erledigt'}</strong></div>
+      ${zl}
+      ${allTotal ? `<div class="pl-progress pl-progress-lg"><div class="pl-progress-bar" style="width:${allPct}%"></div></div>` : ''}
     </div>`;
-    html += `<div class="pl-hint">${tt('Kreis antippen: Offen → In Arbeit → Erledigt · 🔔 = Erinnerung am Termin')}</div>`;
   }
+  if (allTotal) html += `<div class="pl-hint">${tt('Kreis antippen: Offen → In Arbeit → Erledigt · Termin antippen: bearbeiten · 🔔 = Erinnerung')}</div>`;
   html += sortedSecs.map(sectionCard).join('');
   if (ungrouped.length) {
     const done = ungrouped.filter(m => _plItemStatus(m)==='erledigt').length;
@@ -6131,21 +6223,170 @@ function renderZeitplan() {
   el.innerHTML = html;
 }
 
+// Zeitleiste (Simon 23.12.2026): ein Balken je Abschnitt, Heute-Linie, Termine als Punkte. Antippen → Abschnitt.
+function _plZeitleiste(secs, miles, zu, heute) {
+  const en = _lang === 'en', ok = _plDatumOk;
+  const esc2 = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const zeilen = secs.map(s => {
+    const items = miles.filter(m => _plAbschnittVon(m, zu) === String(s.id));
+    const daten = items.map(m => m.datum).filter(ok).sort();
+    const von = ok(s.start) ? s.start : (daten[0] || (ok(s.end) ? s.end : ''));
+    let bis = ok(s.end) ? s.end : (daten[daten.length - 1] || von);
+    if (!von) return null;
+    if (bis < von) bis = von;
+    const offen = items.filter(m => _plItemStatus(m) !== 'erledigt').length;
+    const st = (items.length && !offen) ? 'fertig' : (bis < heute ? (offen ? 'verzug' : 'fertig') : (von <= heute ? 'laeuft' : 'spaeter'));
+    return { s, von, bis, st, items: items.filter(m => ok(m.datum)) };
+  }).filter(Boolean);
+  if (!zeilen.length) return '';
+  const tag = d => Date.parse(d + 'T12:00:00Z') / 864e5;
+  let a = Math.min(...zeilen.map(z => tag(z.von))), b = Math.max(...zeilen.map(z => tag(z.bis)));
+  zeilen.forEach(z => z.items.forEach(m => { a = Math.min(a, tag(m.datum)); b = Math.max(b, tag(m.datum)); }));
+  const pad = Math.max(3, Math.round((b - a) * 0.03));
+  a -= pad; b += pad;
+  const span = Math.max(1, b - a), pos = d => Math.max(0, Math.min(100, (tag(d) - a) / span * 100));
+  // Monats-Striche (bei langen Plänen nur jedes Quartal)
+  const ticks = [];
+  const start = new Date((a) * 864e5); start.setUTCDate(1); start.setUTCMonth(start.getUTCMonth() + 1);
+  const monate = span / 30.4, schritt = monate > 14 ? 3 : 1;
+  for (let d = new Date(start); d.getTime() / 864e5 <= b; d.setUTCMonth(d.getUTCMonth() + schritt)) {
+    const iso = d.toISOString().slice(0, 10);
+    const m = d.getUTCMonth();
+    const label = d.toLocaleDateString(en ? 'en-GB' : 'de-AT', { month: 'short', timeZone: 'UTC' }).replace('.', '') + (m === 0 || ticks.length === 0 ? ' ' + String(d.getUTCFullYear()).slice(2) : '');
+    ticks.push(`<span class="pl-zl-tick" style="left:${pos(iso)}%">${esc2(label)}</span>`);
+  }
+  const heuteIn = tag(heute) >= a && tag(heute) <= b;
+  const heuteLinie = heuteIn ? `<span class="pl-zl-heute" style="left:${pos(heute)}%"></span>` : '';
+  const stText = { fertig: en ? 'done' : 'erledigt', verzug: en ? 'behind' : 'im Verzug', laeuft: en ? 'in progress' : 'läuft', spaeter: en ? 'upcoming' : 'geplant' };
+  return `<div class="pl-zl" role="list">
+    <div class="pl-zl-zeile pl-zl-achse" aria-hidden="true"><span></span><span class="pl-zl-spur">${ticks.join('')}${heuteIn ? `<span class="pl-zl-heute-txt" style="left:${pos(heute)}%">${en ? 'today' : 'heute'}</span>` : ''}</span></div>
+    ${zeilen.map(z => {
+      const l = pos(z.von), w = Math.max(1.5, pos(z.bis) - l);
+      const punkte = z.items.map(m => {
+        const st = _plItemStatus(m), kl = st === 'erledigt' ? 'ok' : (m.datum < heute ? 'ueber' : '');
+        return `<span class="pl-zl-punkt ${kl}" style="left:${pos(m.datum)}%" title="${esc2(m.name)} · ${fmtDate(m.datum)}"></span>`;
+      }).join('');
+      return `<button type="button" class="pl-zl-zeile" role="listitem" onclick="_plZuAbschnitt(${z.s.id})" title="${esc2(z.s.name)} · ${_plZeitraumText(z.s)} · ${stText[z.st]}">
+        <span class="pl-zl-name">${esc2(z.s.name)}</span>
+        <span class="pl-zl-spur">${heuteLinie}<span class="pl-zl-balken ${z.st}" style="left:${l}%;width:${w}%"></span>${punkte}</span>
+      </button>`;
+    }).join('')}
+  </div>`;
+}
+function _plZuAbschnitt(id) {
+  const s = _plSec(id); if (!s) return;
+  if (s.collapsed) { s.collapsed = false; s._updatedAt = Date.now(); save(); }
+  renderZeitplan();
+  const el = document.querySelector(`#plan-timeline .pl-sec[data-sec="${id}"]`);
+  if (!el) return;
+  try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+  el.classList.add('pl-neu'); setTimeout(() => el.classList.remove('pl-neu'), 1800);
+}
+
+// Fenster „Termin“: alles zu einem Punkt an einer Stelle (statt Datumsfeld, Glocke, ⇄ und 🗑 in jeder Zeile)
+function _plTerminOeffnen(id) {
+  const m = _plItem(id); if (!m) return;
+  const v = (k, x) => { const el = document.getElementById(k); if (el) el.value = x ?? ''; };
+  v('plt-edit-id', String(m.id));
+  v('plt-name', m.name);
+  v('plt-datum', _plDatumOk(m.datum) ? m.datum : '');
+  v('plt-status', _plItemStatus(m));
+  v('plt-text', m.text || m.beschr || '');
+  const cb = document.getElementById('plt-erinnerung'); if (cb) cb.checked = m.remind !== false;
+  const sel = document.getElementById('plt-abschnitt');
+  if (sel) {
+    const zu = _plZuordnen(), akt = _plAbschnittVon(m, zu);
+    const secs = [...(state.gantt || [])].sort((x, y) => String(x.start || '9999').localeCompare(String(y.start || '9999')));
+    const e = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    sel.innerHTML = secs.map(s => `<option value="${s.id}">${e(s.name)}</option>`).join('') + `<option value="${PL_OHNE}">${e(tt('Ohne Abschnitt'))}</option>`;
+    sel.value = akt && secs.some(s => String(s.id) === akt) ? akt : PL_OHNE;
+  }
+  openModal('modal-pl-termin');
+}
+function _plTerminSpeichern() {
+  if (!requireSub()) return;
+  const m = _plItem(document.getElementById('plt-edit-id')?.value); if (!m) { closeModal('modal-pl-termin'); return; }
+  const g = k => document.getElementById(k);
+  const name = (g('plt-name')?.value || '').trim();
+  const datum = g('plt-datum')?.value || '';
+  if (datum && !_plDatumOk(datum)) { showToast(_lang === 'en' ? '⚠️ Please enter a valid date' : '⚠️ Bitte ein gültiges Datum eingeben', 'error'); return; }
+  const st = PL_STATES.includes(g('plt-status')?.value) ? g('plt-status').value : 'offen';
+  const ab = g('plt-abschnitt')?.value || PL_OHNE;
+  if (name) m.name = name;
+  m.datum = datum;
+  m.status = st; m.done = st === 'erledigt';
+  m.remind = !!g('plt-erinnerung')?.checked;
+  m.text = (g('plt-text')?.value || '').trim();
+  const zu = _plZuordnen();
+  if (ab === PL_OHNE) { if (_plAbschnittVon(m, zu)) m.ganttId = PL_OHNE; }
+  else if (_plSec(ab)) m.ganttId = _plSec(ab).id;
+  m._updatedAt = Date.now();
+  save(); try { scheduleAllReminders(); } catch (e) {}
+  closeModal('modal-pl-termin');
+  renderZeitplan();
+  showToast(_lang === 'en' ? '✏️ Date updated' : '✏️ Termin gespeichert', 'success');
+}
+async function _plTerminLoeschen() {
+  const id = document.getElementById('plt-edit-id')?.value; if (!id) return;
+  if (!requireSub()) return;
+  if (!(await showConfirm(tt('Diesen Punkt löschen?')))) return;
+  const _rg = _rueckgaengigStart();
+  _trackDeletion(id, 'meilensteine');
+  state.meilensteine = (state.meilensteine || []).filter(m => String(m.id) !== String(id));
+  closeModal('modal-pl-termin');
+  save(); renderZeitplan();
+  showToast('🗑 Punkt gelöscht', 'success');
+  _rueckgaengigAnbieten(_rg);
+}
+
+// Fenster „Abschnitt“: Name und Zeitraum (neu oder bearbeiten), Löschen
+function _plAbschnittOeffnen(id) {
+  const s = id != null ? _plSec(id) : null;
+  const v = (k, x) => { const el = document.getElementById(k); if (el) el.value = x ?? ''; };
+  v('pla-edit-id', s ? String(s.id) : '');
+  v('pla-name', s ? s.name : '');
+  v('pla-von', s && _plDatumOk(s.start) ? s.start : '');
+  v('pla-bis', s && _plDatumOk(s.end) ? s.end : '');
+  const t = document.getElementById('pla-titel'); if (t) t.textContent = s ? tt('🗓️ Abschnitt bearbeiten') : tt('🗓️ Neuer Abschnitt');
+  const del = document.getElementById('pla-loeschen'); if (del) del.style.display = s ? '' : 'none';
+  openModal('modal-pl-abschnitt');
+  if (!s) setTimeout(() => { const n = document.getElementById('pla-name'); try { n?.focus({ preventScroll: true }); } catch (e) {} }, 150);
+}
+function _plAbschnittSpeichern() {
+  if (!requireSub()) return;
+  const g = k => document.getElementById(k)?.value || '';
+  const editId = g('pla-edit-id');
+  const name = g('pla-name').trim() || tt('Neuer Abschnitt');
+  const von = g('pla-von'), bis = g('pla-bis');
+  if ((von && !_plDatumOk(von)) || (bis && !_plDatumOk(bis))) { showToast(_lang === 'en' ? '⚠️ Please enter a valid date' : '⚠️ Bitte ein gültiges Datum eingeben', 'error'); return; }
+  if (von && bis && bis < von) { showToast(_lang === 'en' ? '⚠️ The end is before the start' : '⚠️ Das Ende liegt vor dem Beginn', 'error'); return; }
+  state.gantt = state.gantt || [];
+  let s = editId ? _plSec(editId) : null, neu = false;
+  if (!s) { s = { id: _plNewId(), status: 'Offen', collapsed: false }; state.gantt.push(s); neu = true; }
+  s.name = name; s.start = von; s.end = bis; s._updatedAt = Date.now();
+  save(); closeModal('modal-pl-abschnitt'); renderZeitplan();
+  if (neu) {
+    // erst nach dem Schließen des Fensters scrollen (beim Schließen wird die alte Scroll-Position wiederhergestellt)
+    setTimeout(() => {
+      const el = document.querySelector(`#plan-timeline .pl-sec[data-sec="${s.id}"]`);
+      if (!el) return;
+      el.classList.add('pl-neu'); setTimeout(() => el.classList.remove('pl-neu'), 1800);
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
+      const inp = el.querySelector('.pl-addrow input');
+      if (inp && window.matchMedia && window.matchMedia('(hover: hover)').matches) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+    }, 260);
+  }
+  showToast(neu ? (_lang === 'en' ? '✅ Section added' : '✅ Abschnitt angelegt') : (_lang === 'en' ? '✏️ Section updated' : '✏️ Abschnitt gespeichert'), 'success');
+}
+async function _plAbschnittLoeschen() {
+  const id = document.getElementById('pla-edit-id')?.value; if (!id) return;
+  closeModal('modal-pl-abschnitt');
+  await planDelSection(id);
+}
+
 function planAddSection() {
   if (!requireSub()) return;
-  state.gantt = state.gantt || [];
-  const id = _plNewId();
-  state.gantt.push({ id, name:tt('Neuer Abschnitt'), start:'', end:'', status:'Offen', collapsed:false, _updatedAt:Date.now() });
-  _plZeitraumOffen.add(String(id));
-  save(); renderZeitplan();
-  // Neuer Abschnitt (noch ohne Datum) landet unten – ins Bild holen, kurz hervorheben, Namen markieren
-  const sec = document.querySelector(`#plan-timeline .pl-sec[data-sec="${id}"]`);
-  if (!sec) return;
-  sec.classList.add('pl-neu');
-  try { sec.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e) { sec.scrollIntoView(); }
-  const inp = sec.querySelector('input.pl-secname');
-  if (inp) { try { inp.focus({ preventScroll:true }); } catch (e) { inp.focus(); } inp.select(); }
-  setTimeout(() => sec.classList.remove('pl-neu'), 1800);
+  _plAbschnittOeffnen(null);
 }
 async function planDelSection(id) {
   if (!requireSub()) return;
@@ -7893,6 +8134,26 @@ const TEXTE = {
   "Skonto offen": { en: "Discount open" },
   "Skonto genutzt": { en: "Discount used" },
   "Skonto nicht genutzt": { en: "Discount not used" },
+  "Kreis antippen: Offen → In Arbeit → Erledigt · Termin antippen: bearbeiten · 🔔 = Erinnerung": { en: "Tap the circle: Open → In progress → Done · tap a date to edit · 🔔 = reminder" },
+  "Zeitleiste": { en: "Timeline" },
+  "Termin bearbeiten": { en: "Edit date" },
+  "Erinnerung an": { en: "Reminder on" },
+  "ohne Datum": { en: "no date" },
+  "Auf- oder zuklappen": { en: "Expand or collapse" },
+  "Abschnitt": { en: "Section" },
+  "Abschnitt bearbeiten": { en: "Edit section" },
+  "Zeitraum festlegen": { en: "Set time span" },
+  "🗓️ Abschnitt bearbeiten": { en: "🗓️ Edit section" },
+  "🗓️ Neuer Abschnitt": { en: "🗓️ New section" },
+  "📌 Termin": { en: "📌 Date" },
+  "z.B. Estrich verlegen": { en: "e.g. lay screed" },
+  "Erinnerung am Termin (Push-Mitteilung)": { en: "Reminder on the date (push notification)" },
+  "z.B. Firma, Uhrzeit, was vorzubereiten ist": { en: "e.g. company, time, what to prepare" },
+  "z.B. Rohbau, Dach, Innenausbau": { en: "e.g. shell, roof, interior" },
+  "Von": { en: "From" },
+  "Bis": { en: "To" },
+  "🗑 Punkt gelöscht": { en: "🗑 Item deleted" },
+  "Alle ›": { en: "All ›" },
 };
 // Auswahl-/Dropdown-Werte. WICHTIG: der gespeicherte Wert bleibt IMMER deutsch,
 // nur die Anzeige wird uebersetzt (sonst brechen bereits gespeicherte Daten).
@@ -8113,6 +8374,10 @@ function openModal(id) {
   // Merker "etwas eingetippt" (fuer ☰ bei offenem Fenster) – nur bei neu geoeffnetem Fenster zuruecksetzen
   if (_m && !(_m.classList.contains('open') && !_m.classList.contains('closing'))) _m._dirty = false;
   if (_m) { clearTimeout(_m._closeT); _m.classList.remove('closing'); }
+  // Allgemein (Simon 25.12.2026): ein Fenster liegt immer ganz oben – das Seitenmenü am Handy schließt sich
+  // (sonst blieb es z. B. bei „Projekt wechseln“ davor stehen) und das Erinnerungs-Kärtchen verschwindet.
+  try { if (window.innerWidth <= 1024 && document.querySelector('.sidebar.mobile-open')) closeMobileSidebar(); } catch (e) {}
+  try { if (id !== 'modal-app-confirm') document.getElementById('erinnerung-karte')?.remove(); } catch (e) {}
   document.getElementById(id).classList.add('open');
   _erstesFeldFokus(_m);
   if (typeof _lang !== 'undefined' && _lang !== 'de') { setTimeout(() => { try { const el = document.getElementById(id); translateOptions(el); _sweepPhrases(el); } catch(e){} }, 0); }
@@ -8597,21 +8862,26 @@ async function rcPurchase(which) {
   const P = _rcPlugin();
   const pkg = _rcPkg(which === 'annual' ? 'annual' : 'monthly');
   if (!P || !pkg) { showToast('Abo gerade nicht verfügbar – bitte später erneut versuchen', 'error'); return; }
+  const lade = _lade(_lang === 'en' ? 'Preparing purchase' : 'Kauf wird vorbereitet', 0, { verzoegert: 0, maxMs: 180000 });
   try {
     await P.purchasePackage({ aPackage: pkg });
+    lade.text(_lang === 'en' ? 'Checking subscription' : 'Abo wird geprüft');
     await _rcRefresh();
     if (_subActive()) { closeModal('modal-paywall'); _probeaboSchliessen(); showAboSuccess(); }
   } catch(e) { if (!/cancel/i.test(e?.message || '')) showToast('Kauf nicht abgeschlossen', 'error'); }
+  finally { lade.ende(); }
 }
 async function rcRestore() {
   const P = _rcPlugin();
   if (!P) return;
+  const lade = _lade(_lang === 'en' ? 'Checking purchases' : 'Käufe werden geprüft', 0, { verzoegert: 0, maxMs: 120000 });
   try {
     await P.restorePurchases();
     await _rcRefresh();
     if (_subActive()) { closeModal('modal-paywall'); _probeaboSchliessen(); showToast('✅ Käufe wiederhergestellt', 'success'); }
     else showToast('Keine aktiven Käufe gefunden', 'warning');
   } catch(e) { showToast('Wiederherstellen fehlgeschlagen', 'error'); }
+  finally { lade.ende(); }
 }
 
 function requireSub() {
@@ -9671,37 +9941,54 @@ function _widgetAusfuehren(art, ziel, aktion) {
 // (nur im Arbeitsspeicher) und dann gefragt, wohin sie soll – danach laeuft der normale Ablauf.
 let _geteilt = null, _geteiltT = null;
 const _GETEILT_TYP = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp', gif: 'image/gif' };
+let _geteiltLade = null;   // Ladeanzeige vom Teilen bis zum Auswahl-Fenster
 function _dateiGeteilt(url) {
   if (!/^(file|content):\/\//i.test(String(url || ''))) return false;
+  // Sofort Rückmeldung (Simon 25.12.2026: man merkte nicht, dass etwas lädt)
+  try { _geteiltLade?.ende(); } catch (e) {}
+  _geteiltLade = _lade(_lang === 'en' ? 'Opening file' : 'Datei wird geöffnet', 0, { verzoegert: 0, maxMs: 125000 });
   (async () => {
     try {
-      const FS = window.Capacitor?.Plugins?.Filesystem;
-      if (!FS?.readFile) throw new Error('Filesystem fehlt');
       let name = 'Datei'; try { name = decodeURIComponent(String(url).split('?')[0].split('/').pop()) || name; } catch (e) {}
       const endung = (name.split('.').pop() || '').toLowerCase();
-      const r = await FS.readFile({ path: url });
-      const b64 = typeof r?.data === 'string' ? r.data : '';
-      const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      let blob = null;
+      // schnell: direkt über die App-Adresse lesen (ohne Umweg über Base64)
+      try {
+        const C = window.Capacitor, src = typeof C?.convertFileSrc === 'function' ? C.convertFileSrc(url) : '';
+        if (src && src !== url) { const r = await fetch(src); if (r.ok) blob = await r.blob(); }
+      } catch (e) { blob = null; }
+      if (!blob || !blob.size) {
+        const FS = window.Capacitor?.Plugins?.Filesystem;
+        if (!FS?.readFile) throw new Error('Filesystem fehlt');
+        const r = await FS.readFile({ path: url });
+        const b64 = typeof r?.data === 'string' ? r.data : '';
+        blob = await (await fetch('data:application/octet-stream;base64,' + b64)).blob();   // vom Browser selbst umgewandelt (schnell)
+      }
+      const kopf = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
       // Typ aus der Endung, sonst aus den ersten Bytes (Android liefert oft keinen Dateinamen)
       let typ = _GETEILT_TYP[endung] || '';
       if (!typ) {
-        const k = String.fromCharCode(...bytes.slice(0, 4));
-        typ = k === '%PDF' ? 'application/pdf' : (bytes[0] === 0xFF && bytes[1] === 0xD8) ? 'image/jpeg' : (bytes[0] === 0x89 && k.slice(1) === 'PNG') ? 'image/png' : '';
+        const k = String.fromCharCode(...kopf);
+        typ = k === '%PDF' ? 'application/pdf' : (kopf[0] === 0xFF && kopf[1] === 0xD8) ? 'image/jpeg' : (kopf[0] === 0x89 && k.slice(1) === 'PNG') ? 'image/png' : '';
         if (typ && !/\.[a-z0-9]{2,5}$/i.test(name)) name = (typ === 'application/pdf' ? 'Dokument.pdf' : typ === 'image/png' ? 'Bild.png' : 'Bild.jpg');
       }
-      if (!/^(application\/pdf|image\/)/.test(typ)) { showToast('⚠️ Planory kann PDFs und Bilder übernehmen – diese Datei leider nicht.', 'warning', 5000); return; }
-      _geteilt = new File([bytes], name, { type: typ });
+      if (!/^(application\/pdf|image\/)/.test(typ)) { _geteiltLade?.ende(); showToast('⚠️ Planory kann PDFs und Bilder übernehmen – diese Datei leider nicht.', 'warning', 5000); return; }
+      _geteilt = new File([blob], name, { type: typ });
       _geteiltWarte();
-    } catch (e) { console.warn('[Teilen]', e?.message || e); showToast('⚠️ Datei konnte nicht übernommen werden. Bitte in Planory über „Hochladen“ wählen.', 'warning', 5000); }
+    } catch (e) { _geteiltLade?.ende(); console.warn('[Teilen]', e?.message || e); showToast('⚠️ Datei konnte nicht übernommen werden. Bitte in Planory über „Hochladen“ wählen.', 'warning', 5000); }
   })();
   return true;
 }
 function _geteiltWarte(n = 0) {
   clearTimeout(_geteiltT);
-  if (!_geteilt) return;
+  if (!_geteilt) { _geteiltLade?.ende(); return; }
   const zu = el => el && getComputedStyle(el).display !== 'none';
-  if (currentUser && !_initialCloudLoad && !zu(document.getElementById('onboarding-overlay')) && !zu(document.getElementById('auth-overlay'))) { _geteiltZeigen(); return; }
+  const anmelden = zu(document.getElementById('onboarding-overlay')) || zu(document.getElementById('auth-overlay'));
+  if (currentUser && !_initialCloudLoad && !anmelden) { _geteiltZeigen(); return; }
+  if (anmelden) _geteiltLade?.ende();   // erst anmelden – die Ladeanzeige würde dort nur stören
+  else _geteiltLade?.text(_lang === 'en' ? 'Planory is loading' : 'Planory wird geladen');
   if (n < 240) _geteiltT = setTimeout(() => _geteiltWarte(n + 1), 500);   // bis zu 2 Min. (z. B. erst anmelden)
+  else _geteiltLade?.ende();
 }
 function _geteiltZeigen() {
   const f = _geteilt; if (!f) return;
@@ -9722,8 +10009,9 @@ function _geteiltZeigen() {
       ${knopf('zeitplan', '🗓️', 'Als Bauzeitplan einlesen', 'Import as construction schedule')}
       ${bild ? knopf('foto', '📷', 'Zu den Fotos', 'Add to photos') : ''}
     </div>
-    <div class="modal-footer"><button class="btn btn-ghost" onclick="_geteilt=null;closeModal('modal-geteilt')">${en ? 'Cancel' : 'Abbrechen'}</button></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="_geteilt=null;closeModal('modal-geteilt')">${en ? 'Cancel' : 'Abbrechen'}</button></div>
   </div>`;
+  try { _geteiltLade?.ende(); } catch (e) {}
   openModal('modal-geteilt');
 }
 // Datei in das passende Datei-Feld legen und dessen normalen Ablauf starten
@@ -9793,7 +10081,7 @@ const SUCHE_TYPEN = [
   { t: 'kontakte',      seite: 'kontakte',      edit: 'editKontakt',   icon: '👷', name: 'Kontakt' },
   { t: 'tagebuch',      seite: 'tagebuch',      edit: 'editDiary',     icon: '📓', name: 'Bautagebuch' },
   { t: 'maengel',       seite: 'maengel',       edit: 'editMangel',    icon: '⚠️', name: 'Mangel' },
-  { t: 'meilensteine',  seite: 'planung',       edit: 'editMilestone', icon: '🏁', name: 'Meilenstein' },
+  { t: 'meilensteine',  seite: 'planung',       edit: '_plTerminOeffnen', icon: '🏁', name: 'Meilenstein' },
   { t: 'wartungen',     seite: 'wartung',       edit: 'editWartung',   icon: '🔧', name: 'Wartung' },
   { t: 'foerderungen',  seite: 'budget',        edit: 'editFoerderung', icon: '🏛️', name: 'Förderung' },
   { t: 'dokumentation', seite: 'dokumentation', edit: 'editDoku',      icon: '🏠', name: 'Gebäude-Doku' },
@@ -9992,39 +10280,49 @@ function renderDashboard() {
 
   if (state.settings.name) document.getElementById('dashboard-subtitle').textContent = state.settings.name + (state.settings.address ? ' · ' + state.settings.address : '');
 
-  // recent costs
-  const recent = [...state.kosten].reverse().slice(0, 5);
-  const tbody = document.getElementById('dash-recent-costs');
-  if (recent.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text3);text-align:center;padding:20px">Noch keine Ausgaben</td></tr>';
-  } else {
-    tbody.innerHTML = recent.map(k => `
-      <tr>
-        <td data-label="${tt('Datum')}" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">${fmtDate(k.datum)}</td>
-        <td data-title>${esc(k.beschr)}</td>
-        <td data-label="${tt('Betrag')}" style="font-family:'JetBrains Mono',monospace">${fmt(k.betrag)}</td>
-      </tr>`).join('');
-  }
+  _dashAusgaben();
+  _dashAufgaben();
+}
 
-  // open tasks
-  // Dringende zuerst (Prioritaet, dann Faelligkeit) – frueher die 5 aeltesten, neue dringende fehlten
+// Startseite: kompakte Listen – eine Zeile je Eintrag, Antippen öffnet den Eintrag
+const _dlE = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function _dashAusgaben() {
+  const el = document.getElementById('dash-recent-costs'); if (!el) return;
+  const en = _lang === 'en';
+  const recent = [...(state.kosten || [])].reverse().slice(0, 5);
+  if (!recent.length) { el.innerHTML = `<div class="dl-leer">${en ? 'No expenses yet' : 'Noch keine Ausgaben'}</div>`; return; }
+  el.innerHTML = recent.map(k => {
+    const sub = [fmtDate(k.datum), k.kat ? _katName(k.kat) : '', k.status === 'Ausstehend' ? (en ? 'open' : 'offen') : ''].filter(Boolean).join(' · ');
+    return `<button type="button" class="dl-zeile" onclick="editKosten('${_dlE(String(k.id))}')">
+      <span class="dl-text"><span class="dl-titel">${_dlE(k.beschr || (en ? 'Expense' : 'Ausgabe'))}</span><span class="dl-sub">${_dlE(sub)}</span></span>
+      <span class="dl-wert" data-private>${fmt(k.betrag)}</span></button>`;
+  }).join('');
+}
+function _dashAufgaben() {
+  const el = document.getElementById('dash-tasks'); if (!el) return;
+  const en = _lang === 'en';
+  // Dringende zuerst (heute/überfällig, dann Priorität, dann Fälligkeit) – Unteraufgaben nicht einzeln
   const _po = { Hoch: 0, Mittel: 1, Niedrig: 2 };
-  const openTasks = state.aufgaben.filter(t => t.status !== 'Erledigt' && !(t.parentId && state.aufgaben.some(p => String(p.id) === String(t.parentId))))
-    .sort((a, b) => { const f = t => (t.datum && t.datum <= _tkHeute()) ? 0 : 1;   // heute/ueberfaellig zuerst
+  const heute = _tkHeute();
+  const offen = (state.aufgaben || []).filter(t => t.status !== 'Erledigt' && !(t.parentId && state.aufgaben.some(p => String(p.id) === String(t.parentId))))
+    .sort((a, b) => { const f = t => (t.datum && t.datum <= heute) ? 0 : 1;
       return (f(a) - f(b)) || ((_po[a.prio] ?? 1) - (_po[b.prio] ?? 1)) || String(a.datum || '9999').localeCompare(String(b.datum || '9999')); })
     .slice(0, 5);
-  const ttbody = document.getElementById('dash-tasks');
-  if (openTasks.length === 0) {
-    ttbody.innerHTML = '<tr><td colspan="3" style="color:var(--text3);text-align:center;padding:20px">Keine offenen Aufgaben</td></tr>';
-  } else {
-    ttbody.innerHTML = openTasks.map(t => `
-      <tr>
-        <td data-title>${esc(t.name)}${t.person?`<br><span style="font-size:0.7rem;color:var(--text3)">👤 ${esc(t.person)}</span>`:''}</td>
-        <td data-label="${tt('Priorität')}"><span class="badge ${t.prio==='Hoch'?'badge-red':t.prio==='Mittel'?'badge-yellow':'badge-gray'}">${esc(t.prio)}</span></td>
-        <td data-label="${tt('Status')}"><span class="badge badge-blue">${esc(t.status)}</span></td>
-      </tr>`).join('');
-  }
+  if (!offen.length) { el.innerHTML = `<div class="dl-leer">${en ? 'No open tasks' : 'Keine offenen Aufgaben'}</div>`; return; }
+  const prioKl = p => p === 'Hoch' ? 'hoch' : p === 'Niedrig' ? 'niedrig' : 'mittel';
+  el.innerHTML = offen.map(t => {
+    const id = _dlE(String(t.id));
+    const ueber = t.datum && t.datum < heute, heu = t.datum === heute;
+    const datum = t.datum ? `<span class="${ueber ? 'dl-rot' : heu ? 'dl-orange' : ''}">${ueber ? (en ? 'overdue ' : 'überfällig · ') : heu ? (en ? 'today · ' : 'heute · ') : ''}${fmtDate(t.datum)}</span>` : '';
+    const sub = [t.person ? '👤 ' + _dlE(t.person) : '', datum].filter(Boolean).join(' · ');
+    return `<div class="dl-zeile dl-aufgabe">
+      <button type="button" class="dl-haken" onclick="_dashAbhaken('${id}')" aria-label="${en ? 'Mark as done' : 'Als erledigt markieren'}"></button>
+      <button type="button" class="dl-text" onclick="editTask('${id}')">
+        <span class="dl-titel"><span class="dl-prio ${prioKl(t.prio)}" title="${_dlE(tt(t.prio || 'Mittel'))}"></span>${_dlE(t.name)}</span>
+        ${sub ? `<span class="dl-sub">${sub}</span>` : ''}</button></div>`;
+  }).join('');
 }
+function _dashAbhaken(id) { toggleTask(id); try { _dashAufgaben(); } catch (e) {} }
 
 // ──────────────── KOSTEN ────────────────
 // ──────────────── KOSTEN MwSt-Helpers ────────────────
@@ -13408,6 +13706,7 @@ function _tkDatumChip(t) {
 }
 
 function renderTasks() {
+  try { if (document.querySelector('.page.active')?.id === 'page-dashboard') _dashAufgaben(); } catch (e) {}   // Aufgabe von der Startseite aus bearbeitet
   try { renderTodoistSection(); } catch (e) { console.warn('[todoist]', e?.message); }
   state.aufgabenKat = state.aufgabenKat || [];
   const kats = [...state.aufgabenKat].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -15608,6 +15907,16 @@ async function deletePhoto(id) {
   save(); renderFotos();
 }
 
+// Lade-Kreis in der Lightbox: an, sobald ein neues Bild gesetzt wird, das noch nicht geladen ist; aus bei load/error
+(function _lbLadeKreis() {
+  const img = document.getElementById('lightbox-img'), lb = document.getElementById('lightbox');
+  if (!img || !lb) return;
+  const aus = () => lb.classList.remove('lb-laedt');
+  img.addEventListener('load', aus);
+  img.addEventListener('error', aus);
+  try { new MutationObserver(() => { const s = img.getAttribute('src') || ''; lb.classList.toggle('lb-laedt', !!s && !img.complete); })
+    .observe(img, { attributes: true, attributeFilter: ['src'] }); } catch (e) {}
+})();
 function openLightbox(id) {
   const f = state.fotos.find(f => String(f.id) === String(id));
   if (!f) return;
@@ -16263,7 +16572,8 @@ function openGrundrissZoom(grundrissId) {
     return `<div title="${(p.titel||p.typ)}${p.notiz ? ': '+p.notiz : ''}" style="position:absolute;left:calc(${p.x*100}% - 13px);top:calc(${p.y*100}% - 13px);width:26px;height:26px;border-radius:50%;border:2.5px solid #fff;background:${t.color};color:#fff;font-size:0.78rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.45);pointer-events:none">${t.icon}</div>`;
   }).join('');
   const stage = document.getElementById('gr-zoom-stage');
-  stage.innerHTML = `<img src="${g.bild}" draggable="false" style="display:block;max-width:92vw;max-height:80vh;user-select:none;pointer-events:none;border-radius:6px">${pins}`;
+  document.getElementById('gr-zoom-overlay')?.classList.add('gr-laedt');
+  stage.innerHTML = `<img src="${g.bild}" draggable="false" onload="document.getElementById('gr-zoom-overlay')?.classList.remove('gr-laedt')" onerror="document.getElementById('gr-zoom-overlay')?.classList.remove('gr-laedt')" style="display:block;max-width:92vw;max-height:80vh;user-select:none;pointer-events:none;border-radius:6px">${pins}`;
   _grZ = { s:1, x:0, y:0, lx:0, ly:0 };
   _grPtrs.clear(); _grPinchDist = 0;
   _grApply();
@@ -17533,7 +17843,7 @@ function _lade(text, gesamt, opt = {}) {
     if (n) fEl.style.width = Math.round(i / n * 100) + '%';
   };
   zeichne();
-  const zeig = setTimeout(() => { if (!weg) stapel.appendChild(karte); }, verz);
+  const zeig = verz > 0 ? setTimeout(() => { if (!weg) stapel.appendChild(karte); }, verz) : (stapel.appendChild(karte), null);
   const ende = () => { if (weg) return; weg = true; clearTimeout(zeig); clearTimeout(netz); karte.remove(); };
   const netz = setTimeout(ende, opt.maxMs || 180000);
   return {
@@ -22602,6 +22912,7 @@ async function _pdfAusgeben(doc, dateiname, titel) {
   const P = window.Capacitor?.Plugins;
   const FS = P?.Filesystem, SH = P?.Share;
   if (isNativeApp() && FS && SH) {
+    const lade = _lade(_lang === 'en' ? 'Preparing PDF' : 'PDF wird vorbereitet', 0, { verzoegert: 400 });   // nur sichtbar, wenn es dauert
     try {
       const b64 = doc.output('datauristring').split(',')[1];
       // in Stuecken schreiben (grosse Fotobuecher sprengen sonst die App-Bruecke); Vielfaches von 4
@@ -22609,9 +22920,11 @@ async function _pdfAusgeben(doc, dateiname, titel) {
       let res = await FS.writeFile({ path: dateiname, data: b64.slice(0, STK), directory: 'CACHE' });
       for (let i = STK; i < b64.length; i += STK) await FS.appendFile({ path: dateiname, data: b64.slice(i, i + STK), directory: 'CACHE' });
       if (!res || !res.uri) res = await FS.getUri({ path: dateiname, directory: 'CACHE' });
+      lade.ende();   // jetzt kommt das Teilen-Menü
       await SH.share({ title: titel || dateiname, url: res.uri, dialogTitle: titel || dateiname });
       return true;
     } catch (e) {
+      lade.ende();
       if (/cancel/i.test(e?.message || '')) return false;   // Teilen abgebrochen
       // Herunterladen klappt im App-WebView nicht -> ehrlich melden statt "gespeichert"
       console.warn('[PDF] Teilen fehlgeschlagen:', e?.message);
