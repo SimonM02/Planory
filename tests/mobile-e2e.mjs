@@ -5094,10 +5094,14 @@ await scenario('Teilen → Planory (App 1.4): PDF aus anderer App übernehmen un
       window._processScanFile = async file => log.push('rechnung:' + file.name + ':' + file.type);
       window.uploadDokument = inp => log.push('dokument:' + inp.files[0]?.name);
       const warte = () => new Promise(r => setTimeout(r, 700));
+      _erinnerungZeigen([{ typ: 'meilenstein', id: 1, datum: today(), art: 'Meilenstein', name: 'Test', extra: '', diff: 0, seite: 'planung' }]);
       const erkannt = _dateiGeteilt('file:///private/var/mobile/Inbox/Angebot%20Huber.pdf');
+      const ladeSofort = !!document.querySelector('#lade-stapel .lade-karte');
       await warte();
       const m = document.getElementById('modal-geteilt');
-      const zeigt = { offen: !!m?.classList.contains('open'), text: m?.textContent || '', foto: !!m?.querySelector('[data-geteilt="foto"]') };
+      const zeigt = { offen: !!m?.classList.contains('open'), text: m?.textContent || '', foto: !!m?.querySelector('[data-geteilt="foto"]'),
+        ladeSofort, ladeWeg: !document.querySelector('#lade-stapel .lade-karte'), kaertchenWeg: !document.getElementById('erinnerung-karte'),
+        abbrechen: !!m?.querySelector('.modal-actions button') && /Abbrechen/.test(m.querySelector('.modal-actions').textContent) };
       await _geteiltNach('angebot'); await warte();
       for (const z of ['rechnung', 'dokument', 'plan']) {
         document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id)); await new Promise(r => setTimeout(r, 250));
@@ -5110,11 +5114,36 @@ await scenario('Teilen → Planory (App 1.4): PDF aus anderer App übernehmen un
     if (!r.erkannt || r.fremd) f.push('Erkennung file:// falsch');
     if (!r.zeigt.offen || !/Angebot Huber\.pdf/.test(r.zeigt.text) || !/Wohin/.test(r.zeigt.text)) f.push('Auswahl-Fenster fehlt: ' + r.zeigt.text.slice(0, 80));
     if (r.zeigt.foto) f.push('Foto-Knopf bei PDF');
+    if (!r.zeigt.ladeSofort) f.push('keine Ladeanzeige direkt nach dem Teilen');
+    if (!r.zeigt.ladeWeg) f.push('Ladeanzeige bleibt über dem Auswahl-Fenster stehen');
+    if (!r.zeigt.kaertchenWeg) f.push('„Demnächst fällig“-Kärtchen liegt über dem Auswahl-Fenster');
+    if (!r.zeigt.abbrechen) f.push('„Abbrechen“ nicht in der Knopfleiste des Fensters');
     const soll = ['angebot:Angebot Huber.pdf', 'rechnung:Angebot Huber.pdf:application/pdf', 'dokument:Angebot Huber.pdf', 'plan:Angebot Huber.pdf:true'];
     for (const s of soll) if (!r.log.includes(s)) f.push('fehlt: ' + s + ' (' + r.log.join(' | ') + ')');
     if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
     return f.join(' · ');
   } finally { await d.ctx.close(); }
+});
+
+await scenario('Fenster schließen das Seitenmenü am Handy (z. B. „Projekt wechseln“)', async () => {
+  const r = await page.evaluate(async () => {
+    document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id));
+    await new Promise(res => setTimeout(res, 250));
+    await toggleMobileSidebar();
+    const offenVorher = document.querySelector('.sidebar').classList.contains('mobile-open');
+    document.querySelector('.sidebar .logo').click();   // „Projekt wechseln ▾“
+    await new Promise(res => setTimeout(res, 300));
+    const erg = { offenVorher, menueZu: !document.querySelector('.sidebar').classList.contains('mobile-open'),
+      hintergrundZu: !document.getElementById('mobile-backdrop')?.classList.contains('visible'),
+      fenster: document.getElementById('modal-project-switcher').classList.contains('open') };
+    closeModal('modal-project-switcher');
+    return erg;
+  });
+  const p = [];
+  if (!r.offenVorher) p.push('Menü ließ sich im Test nicht öffnen');
+  if (!r.fenster) p.push('„Projekt wechseln“ öffnet kein Fenster');
+  if (!r.menueZu || !r.hintergrundZu) p.push('Seitenmenü bleibt vor dem Fenster offen');
+  return p.join(' · ');
 });
 
 await scenario('Ausgaben-Filter: Art, Status, Bezahlt von, Zeitraum, Beleg – mit Summe, Chips zum Entfernen und gemerkt nach Neuladen', async () => {
@@ -5208,6 +5237,11 @@ if (process.env.SHOT_UI) await scenario('Startseite/Zeitplan-Screenshots (nur be
         await p.waitForTimeout(500);
         await p.screenshot({ path: `${dir}/${n}-zeitplan-termin-${m}.png` });
         await p.evaluate(() => document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id)));
+        await p.waitForTimeout(300);
+        await p.evaluate(() => { _geteilt = new File([new Uint8Array(5 * 1024 * 1024)], 'IMG_2078.jpeg', { type: 'image/jpeg' }); _geteiltZeigen(); });
+        await p.waitForTimeout(500);
+        await p.screenshot({ path: `${dir}/${n}-teilen-${m}.png` });
+        await p.evaluate(() => { _geteilt = null; document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id)); });
       }
     } finally { await d.ctx.close(); }
   }

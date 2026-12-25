@@ -67,6 +67,10 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   darunter ruhige Liste ohne Eingabefelder – Termin antippen öffnet das Fenster „Termin“ (`_plTerminOeffnen`: Name,
   Datum, Status, Abschnitt, Erinnerung, Notiz, Löschen + Rückgängig), „⋯“/Zeitraum öffnet „Abschnitt“
   (`_plAbschnittOeffnen`: Name, von/bis, Löschen). Kein Ziehen der Balken (bewusst).
+- **Fenster liegen immer oben (Simon, 25.12.2026):** `openModal` schließt am Handy das Seitenmenü und entfernt das
+  „Demnächst fällig“-Kärtchen – gilt für alle Fenster. „Teilen an Planory“: sofort Ladeanzeige („Datei wird
+  geöffnet…“), Datei wird schnell über `Capacitor.convertFileSrc` gelesen (Rückfall: Filesystem + Data-URL),
+  „Abbrechen“ in der normalen Knopfleiste. Wirkt in der iPhone-App erst mit dem nächsten Build.
 - **Kundenmails (Simon, 22.12.2026):** den Gratismonat bzw. „kostenlos testen“ **nicht hervorheben** – am Ende
   nur sachlich auf planory.at bzw. den App Store verweisen.
 - **Abmelden** meldet nur das eigene Gerät ab (`signOut({ scope: 'local' })`) – Konten werden
