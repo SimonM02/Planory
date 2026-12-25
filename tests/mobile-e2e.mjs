@@ -5195,6 +5195,40 @@ await scenario('Ladeanzeigen: Bild groß ansehen, Plan vergrößern, Abo in der 
   } finally { await d.ctx.close(); }
 });
 
+await scenario('Abo im Web: Jahresabo ist überall vorausgewählt (Standard, Einstellungen, Fenster „Pro-Funktion“), Monat als zweite Wahl', async () => {
+  const d = await boot();   // eigener, frischer Stand (andere Tests ändern den Abo-Bereich)
+  await d.page.waitForFunction(() => typeof startStripeCheckout === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+  const r = await d.page.evaluate(async () => {
+    const plaene = [];
+    const altFetch = window.fetch, altSess = supa.auth.getSession, altUser = currentUser;
+    const altHref = Object.getOwnPropertyDescriptor(window, 'location');
+    window.fetch = async (u, o) => { if (String(u).includes('/api/stripe-checkout')) { plaene.push(JSON.parse(o.body).plan); return { json: async () => ({ error: 'test' }) }; } return altFetch(u, o); };
+    supa.auth.getSession = async () => ({ data: { session: { access_token: 't' } } });
+    if (!currentUser) currentUser = { id: 'demo', email: 'demo@planory.at' };
+    const altToast = showToast; showToast = () => {};
+    try {
+      await startStripeCheckout();
+      const klick = async (...ids) => { const b = ids.map(i => document.getElementById(i)).find(Boolean); if (!b) return 'fehlt'; b.style.display = ''; b.click(); await new Promise(res => setTimeout(res, 150)); return 'ok'; };
+      // Einstellungen: je nach Abo-Stand der Kasten „Gratis“ oder die Abo-Box im Gratismonat
+      const k = [await klick('btn-stripe-upgrade', 'btn-sub-yearly'), await klick('btn-stripe-upgrade-monat', 'btn-sub-monthly')];
+      openModal('modal-upgrade');
+      const reihenfolge = [...document.querySelectorAll('#modal-upgrade button')].map(b => b.id).filter(Boolean);
+      k.push(await klick('btn-modal-stripe'));
+      openModal('modal-upgrade'); k.push(await klick('btn-modal-stripe-monat'));
+      return { plaene, k, reihenfolge };
+    } finally {
+      window.fetch = altFetch; supa.auth.getSession = altSess; currentUser = altUser; showToast = altToast;
+      document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id));
+    }
+  });
+  await d.ctx.close();
+  const p = [];
+  if (r.k.includes('fehlt')) p.push('Knopf fehlt: ' + r.k.join(','));
+  if (r.plaene.join(',') !== 'yearly,yearly,monthly,yearly,monthly') p.push('gewählte Pläne: ' + r.plaene.join(','));
+  if (r.reihenfolge.indexOf('btn-modal-stripe') > r.reihenfolge.indexOf('btn-modal-stripe-monat')) p.push('Monat steht im Fenster über dem Jahr');
+  return p.join(' · ');
+});
+
 await scenario('Fenster schließen das Seitenmenü am Handy (z. B. „Projekt wechseln“)', async () => {
   const r = await page.evaluate(async () => {
     document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id));
