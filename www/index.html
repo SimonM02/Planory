@@ -3964,11 +3964,12 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
                   ✓ Mit Abo: alles eintragen, Rechnungen scannen, Angebote vergleichen<br>
                   ✓ Mit Abo: Teilen → Planory, unbegrenzte Projekte
                 </div>
-                <button id="btn-stripe-upgrade" onclick="startStripeCheckout()"
+                <button id="btn-stripe-upgrade" onclick="startStripeCheckout('yearly')"
                   style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:9px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:white;cursor:pointer;transition:opacity 0.15s"
                   onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
-                  ⭐ Jetzt auf Pro upgraden
+                  ⭐ Pro: 28,99 € / Jahr · spare 40 %
                 </button>
+                <button id="btn-stripe-upgrade-monat" onclick="startStripeCheckout('monthly')" class="btn btn-ghost" style="width:100%;padding:10px;font-size:0.85rem">3,99 € / Monat</button>
               </div>
             </div>
 
@@ -8154,6 +8155,7 @@ const TEXTE = {
   "Bis": { en: "To" },
   "🗑 Punkt gelöscht": { en: "🗑 Item deleted" },
   "Alle ›": { en: "All ›" },
+  "⭐ Pro: 28,99 € / Jahr · spare 40 %": { en: "⭐ Pro: €28.99 / year · save 40%" },
 };
 // Auswahl-/Dropdown-Werte. WICHTIG: der gespeicherte Wert bleibt IMMER deutsch,
 // nur die Anzeige wird uebersetzt (sonst brechen bereits gespeicherte Daten).
@@ -9473,7 +9475,7 @@ function applyNativePaymentPolicy() {
   // ausblenden (wie bisher). MIT Abo: echten Plan-Status zulassen und den
   // Plan-Bereich SICHTBAR lassen, damit die native Abo-Karte erscheint.
   if (!RC_API_KEY) window._userPlan = 'pro';
-  const hideIds = ['btn-stripe-upgrade','btn-stripe-portal','btn-modal-stripe'];
+  const hideIds = ['btn-stripe-upgrade','btn-stripe-upgrade-monat','btn-stripe-portal','btn-modal-stripe','btn-modal-stripe-monat'];
   if (!RC_API_KEY) hideIds.push('plan-section-header','plan-section-body');
   hideIds.forEach(id => {
     const el = document.getElementById(id);
@@ -9606,7 +9608,7 @@ async function _loadUserPlanImpl() {
   }
 }
 
-async function startStripeCheckout(plan = 'monthly') {
+async function startStripeCheckout(plan = 'yearly') {   // Standard: Jahresabo (Simon 25.12.2026)
   if (isNativeApp()) return;
   if (!currentUser) return;
   const btn = event?.target?.closest?.('button') || null;
@@ -24435,11 +24437,12 @@ function exportRechnungenPDF() {
     </div>
 
     <div style="display:flex;flex-direction:column;gap:10px">
-      <button id="btn-modal-stripe" onclick="closeModal('modal-upgrade');startStripeCheckout()"
+      <button id="btn-modal-stripe" onclick="closeModal('modal-upgrade');startStripeCheckout('yearly')"
         style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:10px;padding:13px;font-family:'Hanken Grotesk',sans-serif;font-size:0.92rem;font-weight:700;color:white;cursor:pointer;transition:opacity 0.15s"
         onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
-        ⭐ Jetzt Pro werden
+        ⭐ Pro: 28,99 € / Jahr · spare 40 %
       </button>
+      <button id="btn-modal-stripe-monat" onclick="closeModal('modal-upgrade');startStripeCheckout('monthly')" class="btn btn-ghost" style="width:100%;padding:11px;font-size:0.86rem">3,99 € / Monat</button>
       <button id="btn-modal-later" onclick="closeModal('modal-upgrade')"
         style="width:100%;background:none;border:1.5px solid var(--border);border-radius:10px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.85rem;font-weight:600;color:var(--text3);cursor:pointer">
         Vielleicht später
