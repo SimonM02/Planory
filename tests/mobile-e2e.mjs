@@ -542,9 +542,41 @@ await scenario('Startseite: dringende offene Aufgaben stehen oben (nicht nur die
     for (let i = 0; i < 6; i++) state.aufgaben.push({ id: 9700020 + i, name: 'Alt ' + i, prio: 'Mittel', status: 'Offen', datum: '' });
     state.aufgaben.push({ id: 9700030, name: 'Dringend neu', prio: 'Hoch', status: 'Offen', datum: '2026-10-20' });
     showPage('dashboard');
-    return [...document.querySelectorAll('#dash-tasks tr')].map(tr => tr.textContent).join('|');
+    return [...document.querySelectorAll('#dash-tasks .dl-zeile')].map(z => z.textContent).join('|');
   });
   return r.includes('Dringend neu') ? '' : 'dringende neue Aufgabe fehlt auf der Startseite';
+});
+await scenario('Startseite: Letzte Ausgaben und Offene Aufgaben kompakt (eine Zeile je Eintrag), Antippen öffnet den Eintrag, Abhaken', async () => {
+  const r = await page.evaluate(async () => {
+    showPage('dashboard'); renderDashboard();
+    const kz = [...document.querySelectorAll('#dash-recent-costs .dl-zeile')], az = [...document.querySelectorAll('#dash-tasks .dl-zeile')];
+    const hoehe = z => Math.round(z.getBoundingClientRect().height);
+    const erg = { kosten: kz.length, aufgaben: az.length, maxHoehe: Math.max(...kz.map(hoehe), ...az.map(hoehe)),
+      statusText: /Status|Priorität/.test(document.getElementById('dash-tasks').innerText) };
+    kz[0].click();
+    await new Promise(res => setTimeout(res, 300));
+    erg.kostenFenster = (c => c.contains('open') && !c.contains('closing'))(document.getElementById('modal-kosten').classList);
+    closeModal('modal-kosten'); await new Promise(res => setTimeout(res, 300));
+    az[0].querySelector('.dl-text').click();
+    await new Promise(res => setTimeout(res, 300));
+    erg.aufgabeFenster = (c => c.contains('open') && !c.contains('closing'))(document.getElementById('modal-task').classList);
+    closeModal('modal-task'); await new Promise(res => setTimeout(res, 300));
+    const t = state.aufgaben.find(x => String(x.id) === az[0].querySelector('.dl-haken').getAttribute('onclick').match(/'([^']+)'/)[1]);
+    const vorher = t.status;
+    az[0].querySelector('.dl-haken').click();
+    erg.abgehakt = t.status === 'Erledigt' || (t.wdh && t.status === 'Offen');
+    erg.ausListe = ![...document.querySelectorAll('#dash-tasks .dl-zeile')].some(z => z.textContent.includes(t.name)) || !!t.wdh;
+    t.status = vorher; delete t.erledigtAm; renderDashboard();
+    return erg;
+  });
+  const p = [];
+  if (!r.kosten || !r.aufgaben) p.push(`Zeilen: ${r.kosten} Ausgaben, ${r.aufgaben} Aufgaben`);
+  if (r.maxHoehe > 72) p.push(`Zeilen zu hoch (${r.maxHoehe} px)`);
+  if (r.statusText) p.push('„Status/Priorität“-Beschriftungen noch da');
+  if (!r.kostenFenster) p.push('Ausgabe antippen öffnet nichts');
+  if (!r.aufgabeFenster) p.push('Aufgabe antippen öffnet nichts');
+  if (!r.abgehakt || !r.ausListe) p.push('Abhaken auf der Startseite klappt nicht');
+  return p.join(' · ');
 });
 await scenario('Zeitplan: Bearbeiten über den Meilenstein-Dialog behält Abschnitt und Status', async () => {
   const r = await page.evaluate(() => {
@@ -1604,26 +1636,90 @@ await scenario('Tagebuch-Fotos: Foto von anderem Gerät bleibt beim Speichern er
 });
 
 // ── Simons Liste: Zeitplan · Fotos · Wetter · Startseite · „nicht im Budget" · Budget-Grafik · Zahlungstermine ──
-await scenario('Zeitplan: „+ Abschnitt" holt den neuen Abschnitt ins Bild (hervorgehoben, Name markiert)', async () => {
+await scenario('Zeitplan: „+ Abschnitt" öffnet das Fenster (Name, Zeitraum), neuer Abschnitt kommt ins Bild', async () => {
   const r = await page.evaluate(async () => {
     showPage('planung'); window.scrollTo(0, 0);
+    const n0 = state.gantt.length;
     const knopf = [...document.querySelectorAll('#plan-header-btns button')].find(b => b.textContent.includes('Abschnitt'));
     knopf.click();
-    await new Promise(res => setTimeout(res, 900));
+    await new Promise(res => setTimeout(res, 400));
+    const offen = (c => c.contains('open') && !c.contains('closing'))(document.getElementById('modal-pl-abschnitt').classList);
+    const fokus = document.activeElement && document.activeElement.id === 'pla-name';
+    const leer = state.gantt.length === n0;   // erst beim Speichern anlegen
+    document.getElementById('pla-name').value = 'Fliesen Test';
+    document.getElementById('pla-von').value = '2027-02-01'; document.getElementById('pla-bis').value = '2027-02-20';
+    _plAbschnittSpeichern();
+    await new Promise(res => setTimeout(res, 1400));
     const neu = state.gantt[state.gantt.length - 1];
-    const sec = document.activeElement && document.activeElement.closest('.pl-sec');
+    const sec = document.querySelector(`#plan-timeline .pl-sec[data-sec="${neu.id}"]`);
     const rc = sec ? sec.getBoundingClientRect() : null;
-    const erg = { name: neu.name, fokus: !!sec && document.activeElement.classList.contains('pl-secname') && document.activeElement.value === neu.name,
+    const erg = { offen, fokus, leer, name: neu.name, start: neu.start, end: neu.end,
       imBild: !!rc && rc.top >= 0 && rc.top < innerHeight - 60, hervor: !!sec && sec.classList.contains('pl-neu'),
-      datum: !!sec && !!sec.querySelector('.pl-span input[type=date]') };
+      zeitleiste: [...document.querySelectorAll('#plan-timeline .pl-zl-name')].some(x => x.textContent === 'Fliesen Test') };
     _trackDeletion(neu.id, 'gantt'); state.gantt = state.gantt.filter(g => g !== neu); renderZeitplan();
     return erg;
   });
   const p = [];
-  if (!r.fokus) p.push('Namensfeld des neuen Abschnitts hat keinen Fokus');
+  if (!r.offen) p.push('Fenster „Neuer Abschnitt“ geht nicht auf');
+  if (!r.fokus) p.push('Namensfeld hat keinen Fokus');
+  if (!r.leer) p.push('Abschnitt schon vor dem Speichern angelegt');
+  if (r.name !== 'Fliesen Test' || r.start !== '2027-02-01' || r.end !== '2027-02-20') p.push('gespeichert: ' + JSON.stringify(r));
   if (!r.imBild) p.push('neuer Abschnitt nicht im Bild');
   if (!r.hervor) p.push('nicht hervorgehoben');
-  if (!r.datum) p.push('Zeitraum-Felder beim neuen Abschnitt nicht offen');
+  if (!r.zeitleiste) p.push('neuer Abschnitt fehlt in der Zeitleiste');
+  return p.join(' · ');
+});
+await scenario('Zeitplan: Zeitleiste (Balken je Abschnitt, Heute-Linie, Punkte) und Termin-Fenster (Datum, Status, Erinnerung, Abschnitt, Löschen + Rückgängig)', async () => {
+  const r = await page.evaluate(async () => {
+    showPage('planung');
+    const alt = JSON.stringify({ g: state.gantt, m: state.meilensteine });
+    const erg = {};
+    try {
+      const mitDatum = state.gantt.filter(s => _plDatumOk(s.start) || _plDatumOk(s.end)).length;
+      erg.balken = document.querySelectorAll('#plan-timeline .pl-zl .pl-zl-balken').length;
+      erg.mitDatum = mitDatum;
+      erg.punkte = document.querySelectorAll('#plan-timeline .pl-zl .pl-zl-punkt').length;
+      erg.keineEingaben = document.querySelectorAll('#plan-timeline .pl-item input').length;
+      // Balken antippen klappt den Abschnitt auf
+      const s = state.gantt.find(x => x.id === 4102); s.collapsed = true; renderZeitplan();
+      [...document.querySelectorAll('#plan-timeline .pl-zl-zeile')].find(b => /Dach/.test(b.textContent))?.click();
+      erg.aufgeklappt = !s.collapsed;
+      // Termin antippen → Fenster
+      document.querySelector('#plan-timeline .pl-item[data-item="4004"] [data-plopen]').click();
+      erg.fenster = (c => c.contains('open') && !c.contains('closing'))(document.getElementById('modal-pl-termin').classList);
+      erg.felder = [document.getElementById('plt-name').value, document.getElementById('plt-abschnitt').value].join('|');
+      document.getElementById('plt-datum').value = '2027-03-15';
+      document.getElementById('plt-status').value = 'arbeit';
+      document.getElementById('plt-erinnerung').checked = false;
+      document.getElementById('plt-text').value = 'Firma Huber, 8 Uhr';
+      document.getElementById('plt-abschnitt').value = '4104';
+      _plTerminSpeichern();
+      const m = state.meilensteine.find(x => x.id === 4004);
+      erg.gespeichert = [m.datum, m.status, m.done, m.remind, m.text, String(m.ganttId)].join('|');
+      erg.inNeuemAbschnitt = !!document.querySelector('#plan-timeline .pl-sec[data-sec="4104"] .pl-item[data-item="4004"]');
+      // Löschen + Rückgängig
+      window.showConfirm = async () => true;
+      _plTerminOeffnen(4004); await _plTerminLoeschen();
+      erg.weg = !state.meilensteine.some(x => x.id === 4004);
+      document.getElementById('rg-knopf')?.click();
+      await new Promise(res => setTimeout(res, 300));
+      erg.zurueck = state.meilensteine.some(x => x.id === 4004);
+    } finally {
+      const a = JSON.parse(alt); state.gantt = a.g; state.meilensteine = a.m; showConfirm = window.__echtesConfirm;
+      document.getElementById('rg-balken')?.remove(); document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id)); save(); renderZeitplan();
+    }
+    return erg;
+  });
+  const p = [];
+  if (!r.mitDatum || r.balken !== r.mitDatum) p.push(`Zeitleiste: ${r.balken} Balken für ${r.mitDatum} Abschnitte mit Datum`);
+  if (!r.punkte) p.push('keine Termine als Punkte in der Zeitleiste');
+  if (r.keineEingaben) p.push(`${r.keineEingaben} Eingabefelder noch in den Termin-Zeilen`);
+  if (!r.aufgeklappt) p.push('Balken antippen klappt den Abschnitt nicht auf');
+  if (!r.fenster) p.push('Termin antippen öffnet kein Fenster');
+  if (r.felder !== 'Rohinstallationen|4103') p.push('Fenster vorbelegt: ' + r.felder);
+  if (r.gespeichert !== '2027-03-15|arbeit|false|false|Firma Huber, 8 Uhr|4104') p.push('gespeichert: ' + r.gespeichert);
+  if (!r.inNeuemAbschnitt) p.push('Termin steht nicht im neuen Abschnitt');
+  if (!r.weg || !r.zurueck) p.push(`Löschen/Rückgängig: weg=${r.weg} zurück=${r.zurueck}`);
   return p.join(' · ');
 });
 await scenario('Zeitplan: Punkte stehen im passenden Abschnitt – nichts doppelt, kein Kreis-Rätsel', async () => {
@@ -1867,27 +1963,28 @@ await scenario('Zahlungstermine: verständlicher Text statt „Abschlagszahlunge
   return /Abschlagszahlung/.test(t) ? 'Text „Abschlagszahlungen" noch da' : '';
 });
 
-await scenario('Zeitplan: Datum tippen (Computer) – erst nach dem Verlassen speichern/zeichnen, kein halbes Datum', async () => {
+await scenario('Zeitplan: Datum tippen (Computer) im Abschnitt-Fenster – vollständiges Datum gespeichert, Zeitraum-Text aktuell', async () => {
   // Am Computer tippt man das Datum ein (am Handy kommt ein Kalender) -> eigenes Desktop-Fenster
   const d = await boot({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false });
   let r, waehrend;
   try {
-    const sid = await d.page.evaluate(() => { showPage('planung'); planAddSection(); return state.gantt[state.gantt.length - 1].id; });
+    await d.page.evaluate(() => { showPage('planung'); planAddSection(); document.getElementById('pla-name').value = 'Tipptest'; });
     await d.page.waitForTimeout(400);
-    const feld = d.page.locator(`#plan-timeline .pl-sec[data-sec="${sid}"] .pl-span input[type=date]`).first();
+    const feld = d.page.locator('#pla-von');
     await feld.focus();
-    await feld.pressSequentially('01012027', { delay: 40 });   // feuert schon nach der 1. Jahresziffer „change" (0002-01-01)
+    await feld.pressSequentially('01012027', { delay: 40 });
     waehrend = await d.page.evaluate(() => document.activeElement && document.activeElement.type);
-    await d.page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await d.page.evaluate(() => _plAbschnittSpeichern());
     await d.page.waitForTimeout(400);
-    r = await d.page.evaluate(id => { const s = state.gantt.find(g => g.id === id);
-      return { start: s.start, text: document.querySelector(`#plan-timeline .pl-sec[data-sec="${id}"] .pl-range`)?.textContent || '' }; }, sid);
+    r = await d.page.evaluate(() => { const s = state.gantt[state.gantt.length - 1];
+      const erg = { name: s.name, start: s.start, text: document.querySelector(`#plan-timeline .pl-sec[data-sec="${s.id}"] .pl-range`)?.textContent || '' };
+      state.gantt.pop(); renderZeitplan(); return erg; });
     if (d.errors.length) r.fehler = d.errors.join(' · ');
   } finally { await d.ctx.close(); }
   const p = [];
   if (r.fehler) p.push('JS-Fehler: ' + r.fehler);
   if (waehrend !== 'date') p.push('Fokus ging beim Tippen verloren');
-  if (r.start !== '2027-01-01') p.push(`gespeichert: ${r.start}`);
+  if (r.name !== 'Tipptest' || r.start !== '2027-01-01') p.push(`gespeichert: ${r.name} ${r.start}`);
   if (!/1\.1\.2027/.test(r.text)) p.push(`Zeitraum-Text nicht aktualisiert: ${r.text.trim()}`);
   return p.join(' · ');
 });
@@ -1895,9 +1992,11 @@ await scenario('Zeitplan: Punkt lässt sich verschieben (auch „Ohne Abschnitt"
   const r = await page.evaluate(async () => {
     showPage('planung');
     const m = state.meilensteine.find(x => x.id === 4003), alt = m.ganttId;
-    const sel = document.querySelector('#plan-timeline .pl-item[data-item="4003"] select.pl-move');
-    if (!sel) return { fehlt: true };
-    sel.value = 'ohne'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    // Verschieben geht jetzt über das Termin-Fenster (Auswahl „Abschnitt“)
+    _plTerminOeffnen(4003);
+    const sel = document.getElementById('plt-abschnitt');
+    if (!sel || ![...sel.options].some(o => o.value === 'ohne')) return { fehlt: true };
+    sel.value = 'ohne'; _plTerminSpeichern();
     renderZeitplan();   // darf NICHT automatisch zurueckgeordnet werden
     const ohne = !!document.querySelector('#plan-timeline .pl-ohne .pl-item[data-item="4003"]');
     const sel2 = document.querySelector('#plan-timeline .pl-ohne .pl-item[data-item="4003"] select.pl-assign');
@@ -5085,6 +5184,34 @@ await scenario('Angebote-Filter: Status (offen, angenommen, abgelaufen), Kategor
     if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
     return f.join(' · ');
   } finally { await d.ctx.close(); }
+});
+
+if (process.env.SHOT_UI) await scenario('Startseite/Zeitplan-Screenshots (nur bei SHOT_UI)', async () => {
+  const dir = process.env.SHOT_UI;
+  for (const [n, geraet] of [['handy', {}], ['computer', { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, isMobile: false, hasTouch: false }]]) {
+    const d = await boot(geraet);
+    try {
+      const p = d.page;
+      await p.waitForFunction(() => typeof showPage === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+      for (const dunkel of [false, true]) {
+        const m = dunkel ? 'dunkel' : 'hell';
+        await p.evaluate(dk => { document.body.classList.toggle('dark-mode', dk); showPage('dashboard'); renderDashboard(); document.getElementById('dash-recent-costs')?.closest('.two-col')?.scrollIntoView({ block: 'start' }); }, dunkel);
+        await p.waitForTimeout(500);
+        await p.screenshot({ path: `${dir}/${n}-start-${m}.png` });
+        await p.evaluate(() => { showPage('planung'); window.scrollTo(0, 0); });
+        await p.waitForTimeout(600);
+        await p.screenshot({ path: `${dir}/${n}-zeitplan-${m}.png` });
+        await p.evaluate(() => { const s = document.querySelector('.pl-sec'); if (s) s.scrollIntoView({ block: 'start' }); });
+        await p.waitForTimeout(300);
+        await p.screenshot({ path: `${dir}/${n}-zeitplan-liste-${m}.png` });
+        await p.evaluate(() => { const i = document.querySelector('.pl-item [data-plopen], .pl-item .pl-iname'); i?.click(); });
+        await p.waitForTimeout(500);
+        await p.screenshot({ path: `${dir}/${n}-zeitplan-termin-${m}.png` });
+        await p.evaluate(() => document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id)));
+      }
+    } finally { await d.ctx.close(); }
+  }
+  return '';
 });
 
 if (process.env.SHOT_FOE) await scenario('Förderungen-Screenshots (nur bei SHOT_FOE)', async () => {

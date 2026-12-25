@@ -61,6 +61,12 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   Zahlen) · keine eigene Erinnerungs-Mail der App (Stripe-Mail optional).
 
 ## 4. Wichtige Entscheidungen & Regeln (Verlauf)
+- **Startseite + Zeitplan aufgeräumt (Simon, 23.12.2026):** Startseite „Letzte Ausgaben“/„Offene Aufgaben“ als kompakte
+  Listen (eine Zeile, Antippen öffnet den Eintrag, Kreis hakt Aufgaben ab; `_dashAusgaben`/`_dashAufgaben`). Zeitplan:
+  oben **Zeitleiste** (`_plZeitleiste`: Balken je Abschnitt, Heute-Linie, Termine als Punkte, Antippen → Abschnitt),
+  darunter ruhige Liste ohne Eingabefelder – Termin antippen öffnet das Fenster „Termin“ (`_plTerminOeffnen`: Name,
+  Datum, Status, Abschnitt, Erinnerung, Notiz, Löschen + Rückgängig), „⋯“/Zeitraum öffnet „Abschnitt“
+  (`_plAbschnittOeffnen`: Name, von/bis, Löschen). Kein Ziehen der Balken (bewusst).
 - **Kundenmails (Simon, 22.12.2026):** den Gratismonat bzw. „kostenlos testen“ **nicht hervorheben** – am Ende
   nur sachlich auf planory.at bzw. den App Store verweisen.
 - **Abmelden** meldet nur das eigene Gerät ab (`signOut({ scope: 'local' })`) – Konten werden
