@@ -71,6 +71,10 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   „Demnächst fällig“-Kärtchen – gilt für alle Fenster. „Teilen an Planory“: sofort Ladeanzeige („Datei wird
   geöffnet…“), Datei wird schnell über `Capacitor.convertFileSrc` gelesen (Rückfall: Filesystem + Data-URL),
   „Abbrechen“ in der normalen Knopfleiste. Wirkt in der iPhone-App erst mit dem nächsten Build.
+- **Ladeanzeigen (Simon, 25.12.2026):** Regel: Alles, was spürbar dauern kann, zeigt eine Anzeige (`_lade`/`_mitLade`,
+  bei Bildern ein Lade-Kreis). Nachgerüstet: Bild groß ansehen (Lightbox, allgemein über `_lbLadeKreis`), Plan
+  vergrößern, Abo in der App kaufen/wiederherstellen, PDF in der App speichern/teilen (ab 0,4 s), Apple/Google-Anmeldung
+  („Weiterleitung…“). Neue Funktionen mit Wartezeit bekommen das von Anfang an.
 - **Kundenmails (Simon, 22.12.2026):** den Gratismonat bzw. „kostenlos testen“ **nicht hervorheben** – am Ende
   nur sachlich auf planory.at bzw. den App Store verweisen.
 - **Abmelden** meldet nur das eigene Gerät ab (`signOut({ scope: 'local' })`) – Konten werden

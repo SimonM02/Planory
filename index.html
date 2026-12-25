@@ -2629,6 +2629,9 @@ try {
   .lightbox img { max-width: 90vw; max-height: 80vh; border-radius: 12px; object-fit: contain; box-shadow: 0 24px 80px rgba(0,0,0,0.5); }
   /* Foto-Zoom */
   .lightbox.open { overflow: hidden; }
+  /* Lade-Kreis, solange ein großes Bild aus der Cloud lädt (Lightbox, Plan vergrößern) */
+  .lightbox.lb-laedt::after, #gr-zoom-overlay.gr-laedt::after { content:''; position:fixed; left:50%; top:50%; width:38px; height:38px; margin:-19px 0 0 -19px;
+    border:3px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; z-index:10002; pointer-events:none; }
   .lightbox #lightbox-img { touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in; transition: transform .12s ease-out; will-change: transform; }
   .lightbox.lb-zoomed #lightbox-img { cursor: grab; }
   .lightbox.lb-dragging #lightbox-img { transition: none; cursor: grabbing; }
@@ -8892,21 +8895,26 @@ async function rcPurchase(which) {
   const P = _rcPlugin();
   const pkg = _rcPkg(which === 'annual' ? 'annual' : 'monthly');
   if (!P || !pkg) { showToast('Abo gerade nicht verfügbar – bitte später erneut versuchen', 'error'); return; }
+  const lade = _lade(_lang === 'en' ? 'Preparing purchase' : 'Kauf wird vorbereitet', 0, { verzoegert: 0, maxMs: 180000 });
   try {
     await P.purchasePackage({ aPackage: pkg });
+    lade.text(_lang === 'en' ? 'Checking subscription' : 'Abo wird geprüft');
     await _rcRefresh();
     if (_subActive()) { closeModal('modal-paywall'); _probeaboSchliessen(); showAboSuccess(); }
   } catch(e) { if (!/cancel/i.test(e?.message || '')) showToast('Kauf nicht abgeschlossen', 'error'); }
+  finally { lade.ende(); }
 }
 async function rcRestore() {
   const P = _rcPlugin();
   if (!P) return;
+  const lade = _lade(_lang === 'en' ? 'Checking purchases' : 'Käufe werden geprüft', 0, { verzoegert: 0, maxMs: 120000 });
   try {
     await P.restorePurchases();
     await _rcRefresh();
     if (_subActive()) { closeModal('modal-paywall'); _probeaboSchliessen(); showToast('✅ Käufe wiederhergestellt', 'success'); }
     else showToast('Keine aktiven Käufe gefunden', 'warning');
   } catch(e) { showToast('Wiederherstellen fehlgeschlagen', 'error'); }
+  finally { lade.ende(); }
 }
 
 function requireSub() {
@@ -15984,6 +15992,16 @@ async function deletePhoto(id) {
   save(); renderFotos();
 }
 
+// Lade-Kreis in der Lightbox: an, sobald ein neues Bild gesetzt wird, das noch nicht geladen ist; aus bei load/error
+(function _lbLadeKreis() {
+  const img = document.getElementById('lightbox-img'), lb = document.getElementById('lightbox');
+  if (!img || !lb) return;
+  const aus = () => lb.classList.remove('lb-laedt');
+  img.addEventListener('load', aus);
+  img.addEventListener('error', aus);
+  try { new MutationObserver(() => { const s = img.getAttribute('src') || ''; lb.classList.toggle('lb-laedt', !!s && !img.complete); })
+    .observe(img, { attributes: true, attributeFilter: ['src'] }); } catch (e) {}
+})();
 function openLightbox(id) {
   const f = state.fotos.find(f => String(f.id) === String(id));
   if (!f) return;
@@ -16639,7 +16657,8 @@ function openGrundrissZoom(grundrissId) {
     return `<div title="${(p.titel||p.typ)}${p.notiz ? ': '+p.notiz : ''}" style="position:absolute;left:calc(${p.x*100}% - 13px);top:calc(${p.y*100}% - 13px);width:26px;height:26px;border-radius:50%;border:2.5px solid #fff;background:${t.color};color:#fff;font-size:0.78rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.45);pointer-events:none">${t.icon}</div>`;
   }).join('');
   const stage = document.getElementById('gr-zoom-stage');
-  stage.innerHTML = `<img src="${g.bild}" draggable="false" style="display:block;max-width:92vw;max-height:80vh;user-select:none;pointer-events:none;border-radius:6px">${pins}`;
+  document.getElementById('gr-zoom-overlay')?.classList.add('gr-laedt');
+  stage.innerHTML = `<img src="${g.bild}" draggable="false" onload="document.getElementById('gr-zoom-overlay')?.classList.remove('gr-laedt')" onerror="document.getElementById('gr-zoom-overlay')?.classList.remove('gr-laedt')" style="display:block;max-width:92vw;max-height:80vh;user-select:none;pointer-events:none;border-radius:6px">${pins}`;
   _grZ = { s:1, x:0, y:0, lx:0, ly:0 };
   _grPtrs.clear(); _grPinchDist = 0;
   _grApply();
@@ -18547,14 +18566,15 @@ async function _anbieterZeigen() {
 async function anmeldenMit(provider) {
   if (!['apple', 'google'].includes(provider)) return;
   const btn = document.getElementById('btn-anbieter-' + provider);
-  if (btn) btn.disabled = true;
+  const btnHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = _lang === 'en' ? 'Redirecting…' : 'Weiterleitung…'; }
   try { sessionStorage.setItem('planoryAnmeldungMit', provider); } catch (e) {}
   const { error } = await supa.auth.signInWithOAuth({ provider, options: {
     redirectTo: location.origin + '/',
     ...(provider === 'google' ? { queryParams: { prompt: 'select_account' } } : {})
   } });
   if (error) {
-    if (btn) btn.disabled = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
     setAuthMsg(_lang === 'en' ? 'Sign-in is not possible right now. Please try again or use your email.' : 'Anmeldung gerade nicht möglich. Bitte nochmal versuchen oder mit E-Mail anmelden.');
   }
 }
@@ -23048,6 +23068,7 @@ async function _pdfAusgeben(doc, dateiname, titel) {
   const P = window.Capacitor?.Plugins;
   const FS = P?.Filesystem, SH = P?.Share;
   if (isNativeApp() && FS && SH) {
+    const lade = _lade(_lang === 'en' ? 'Preparing PDF' : 'PDF wird vorbereitet', 0, { verzoegert: 400 });   // nur sichtbar, wenn es dauert
     try {
       const b64 = doc.output('datauristring').split(',')[1];
       // in Stuecken schreiben (grosse Fotobuecher sprengen sonst die App-Bruecke); Vielfaches von 4
@@ -23055,9 +23076,11 @@ async function _pdfAusgeben(doc, dateiname, titel) {
       let res = await FS.writeFile({ path: dateiname, data: b64.slice(0, STK), directory: 'CACHE' });
       for (let i = STK; i < b64.length; i += STK) await FS.appendFile({ path: dateiname, data: b64.slice(i, i + STK), directory: 'CACHE' });
       if (!res || !res.uri) res = await FS.getUri({ path: dateiname, directory: 'CACHE' });
+      lade.ende();   // jetzt kommt das Teilen-Menü
       await SH.share({ title: titel || dateiname, url: res.uri, dialogTitle: titel || dateiname });
       return true;
     } catch (e) {
+      lade.ende();
       if (/cancel/i.test(e?.message || '')) return false;   // Teilen abgebrochen
       // Herunterladen klappt im App-WebView nicht -> ehrlich melden statt "gespeichert"
       console.warn('[PDF] Teilen fehlgeschlagen:', e?.message);

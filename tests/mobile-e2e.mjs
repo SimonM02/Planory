@@ -5125,6 +5125,76 @@ await scenario('Teilen → Planory (App 1.4): PDF aus anderer App übernehmen un
   } finally { await d.ctx.close(); }
 });
 
+await scenario('Ladeanzeigen: Bild groß ansehen, Plan vergrößern, Abo in der App kaufen/wiederherstellen, PDF in der App, Apple/Google-Anmeldung', async () => {
+  const d = await boot();
+  try {
+    const p = d.page, f = [];
+    await p.waitForFunction(() => typeof openLightbox === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+    const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+    await p.route('**/__langsam-*.png', async r => { await new Promise(res => setTimeout(res, 900)); await r.fulfill({ status: 200, body: PNG, contentType: 'image/png' }); });
+    const r = await p.evaluate(async () => {
+      const warte = ms => new Promise(res => setTimeout(res, ms));
+      const erg = {};
+      // 1) Lightbox (Beleg groß ansehen)
+      _zeigeBeleg(location.origin + '/__langsam-1.png', 'Beleg', 'Test');
+      await warte(150);
+      erg.lbAn = document.getElementById('lightbox').classList.contains('lb-laedt');
+      await warte(1300);
+      erg.lbAus = !document.getElementById('lightbox').classList.contains('lb-laedt');
+      closeLightbox();
+      // 2) Plan vergrößern
+      state.grundrisse = state.grundrisse || [];
+      state.grundrisse.push({ id: 9920001, name: 'Testplan', bild: location.origin + '/__langsam-2.png', pins: [] });
+      openGrundrissZoom(9920001);
+      await warte(150);
+      erg.grAn = document.getElementById('gr-zoom-overlay').classList.contains('gr-laedt');
+      await warte(1300);
+      erg.grAus = !document.getElementById('gr-zoom-overlay').classList.contains('gr-laedt');
+      closeGrundrissZoom(); state.grundrisse = state.grundrisse.filter(g => g.id !== 9920001);
+      // 3) Abo in der App kaufen / wiederherstellen (Plugin gestellt)
+      const alt = { pl: window._rcPlugin, pkg: window._rcPkg, rf: window._rcRefresh };
+      window._rcPlugin = () => ({ purchasePackage: async () => { await warte(400); }, restorePurchases: async () => { await warte(400); } });
+      window._rcPkg = () => ({ identifier: 'monthly' });
+      window._rcRefresh = async () => {};
+      const kauf = rcPurchase('monthly'); await warte(100);
+      erg.kaufAn = /Kauf wird vorbereitet/.test(document.getElementById('lade-stapel')?.innerText || '');
+      await kauf; erg.kaufAus = !document.querySelector('#lade-stapel .lade-karte');
+      const wh = rcRestore(); await warte(100);
+      erg.whAn = /Käufe werden geprüft/.test(document.getElementById('lade-stapel')?.innerText || '');
+      await wh; erg.whAus = !document.querySelector('#lade-stapel .lade-karte');
+      window._rcPlugin = alt.pl; window._rcPkg = alt.pkg; window._rcRefresh = alt.rf;
+      // 4) PDF in der App (Schreiben dauert)
+      const altCap = window.Capacitor;
+      let geteilt = false;
+      window.Capacitor = { ...(altCap || {}), isNativePlatform: () => true, getPlatform: () => 'ios',
+        Plugins: { ...(altCap?.Plugins || {}), Filesystem: { writeFile: async () => { await warte(700); return { uri: 'file:///x.pdf' }; }, appendFile: async () => {}, getUri: async () => ({ uri: 'file:///x.pdf' }) },
+          Share: { share: async () => { geteilt = !document.querySelector('#lade-stapel .lade-karte'); } } } };
+      const fakeDoc = { output: t => t === 'datauristring' ? 'data:application/pdf;base64,JVBERi0=' : new Blob(['x']) };
+      const pdf = _pdfAusgeben(fakeDoc, 'Test.pdf', 'Test'); await warte(550);
+      erg.pdfAn = /PDF wird vorbereitet/.test(document.getElementById('lade-stapel')?.innerText || '');
+      await pdf; erg.pdfAusVorTeilen = geteilt;
+      window.Capacitor = altCap;
+      // 5) Apple/Google-Anmeldung: Knopf zeigt „Weiterleitung…“
+      const b = document.getElementById('btn-anbieter-google');
+      const altOAuth = supa.auth.signInWithOAuth;
+      supa.auth.signInWithOAuth = async () => { erg.knopf = b ? b.textContent : ''; return { error: { message: 'x' } }; };
+      try { await anmeldenMit('google'); } catch (e) {}
+      supa.auth.signInWithOAuth = altOAuth;
+      erg.knopfZurueck = b ? !b.disabled && !/Weiterleitung/.test(b.textContent) : true;
+      return erg;
+    });
+    if (!r.lbAn || !r.lbAus) f.push(`Lightbox: Lade-Kreis an=${r.lbAn} aus=${r.lbAus}`);
+    if (!r.grAn || !r.grAus) f.push(`Plan vergrößern: Lade-Kreis an=${r.grAn} aus=${r.grAus}`);
+    if (!r.kaufAn || !r.kaufAus) f.push(`Abo kaufen: Anzeige an=${r.kaufAn} aus=${r.kaufAus}`);
+    if (!r.whAn || !r.whAus) f.push(`Wiederherstellen: Anzeige an=${r.whAn} aus=${r.whAus}`);
+    if (!r.pdfAn || !r.pdfAusVorTeilen) f.push(`PDF in der App: Anzeige an=${r.pdfAn}, vor dem Teilen-Menü weg=${r.pdfAusVorTeilen}`);
+    if (r.knopf !== undefined && !/Weiterleitung/.test(r.knopf)) f.push('Apple/Google-Knopf zeigt keine Weiterleitung: ' + r.knopf);
+    if (!r.knopfZurueck) f.push('Apple/Google-Knopf nach Fehler nicht zurückgesetzt');
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
 await scenario('Fenster schließen das Seitenmenü am Handy (z. B. „Projekt wechseln“)', async () => {
   const r = await page.evaluate(async () => {
     document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id));
