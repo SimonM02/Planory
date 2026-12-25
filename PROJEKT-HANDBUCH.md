@@ -75,6 +75,8 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   bei Bildern ein Lade-Kreis). Nachgerüstet: Bild groß ansehen (Lightbox, allgemein über `_lbLadeKreis`), Plan
   vergrößern, Abo in der App kaufen/wiederherstellen, PDF in der App speichern/teilen (ab 0,4 s), Apple/Google-Anmeldung
   („Weiterleitung…“). Neue Funktionen mit Wartezeit bekommen das von Anfang an.
+- **Jahresabo vorausgewählt (Simon, 25.12.2026; live im Web):** Überall, wo man ein Abo abschließt, ist das Jahresabo
+  die erste/hervorgehobene Wahl; `startStripeCheckout()` ohne Angabe = Jahr. Monat nur als zweiter, schlichter Knopf.
 - **Kundenmails (Simon, 22.12.2026):** den Gratismonat bzw. „kostenlos testen“ **nicht hervorheben** – am Ende
   nur sachlich auf planory.at bzw. den App Store verweisen.
 - **Abmelden** meldet nur das eigene Gerät ab (`signOut({ scope: 'local' })`) – Konten werden
