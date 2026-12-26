@@ -75,6 +75,14 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   bei Bildern ein Lade-Kreis). Nachgerüstet: Bild groß ansehen (Lightbox, allgemein über `_lbLadeKreis`), Plan
   vergrößern, Abo in der App kaufen/wiederherstellen, PDF in der App speichern/teilen (ab 0,4 s), Apple/Google-Anmeldung
   („Weiterleitung…“). Neue Funktionen mit Wartezeit bekommen das von Anfang an.
+- **Ablauf „Tipps aus Videos“ (Simon, 26.12.2026 – künftig wieder so):** 1) Simon legt Videos am Windows-Laptop in den Ordner
+  „Icloud Videos APP“ und lässt sie dort in der Claude-App (Tab Code, Computer statt Cloud) auswerten; YouTube reicht als Link.
+  2) Er kopiert die Tipp-Liste in den Planory-Chat. 3) Claude prüft jeden Tipp gegen den echten Code (umgesetzt / teilweise /
+  fehlt / passt nicht) und legt nur die Entscheidungen zur Auswahl vor. 4) Simon wählt, Claude baut und testet, live nach OK.
+  Auftragstext für Schritt 1: „In diesem Ordner sind Videos mit Tipps für Apps. Werte jedes aus: Ton in Text umwandeln (z. B.
+  faster-whisper, vor dem Installieren fragen), Standbilder ansehen. Je Video: Dateiname, Thema, konkrete Tipps in
+  Stichpunkten (nichts dazuerfinden), was am Bildschirm zu sehen ist, und ob die Aufnahme abgeschnitten ist. Am Ende alle
+  Tipps ohne Doppelungen. Keine Videos ändern oder löschen.“
 - **App-Tipps aus TikToks (Simon, 26.12.2026):** 8 Videos „Tim Kater | Apps & KI“ geprüft. Umgesetzt: **Feedback-Knopf**,
   **Lila-Verlauf weg** (Pro-/KI-Knöpfe nur Orange bzw. normal), **flüssige Abläufe**. Bewusst NICHT (Simon): Login-/Start-
   Umbau, Demo offen zeigen, Gastmodus, Onboarding länger/Ziel+Warum, Erste-Schritte-Liste, „nach erstem Erfolg fragen“,
