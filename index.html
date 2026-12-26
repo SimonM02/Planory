@@ -2741,6 +2741,48 @@ try {
 <!-- jsPDF -->
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style id="fluessig">
+  /* ── Flüssige Abläufe (Simon 26.12.2026) ──
+     Übergänge statt fester Animationen: ein Fenster, das man mitten im Aufgehen schließt, dreht sofort um.
+     Am Handy kommen Fenster als Blatt von unten (oben anfassen und nach unten wischen schließt). */
+  .modal-overlay.open, .modal-overlay.closing, .modal-overlay.open > .modal, .modal-overlay.closing > .modal { animation: none !important; }
+  .modal-overlay { transition: opacity .22s ease; }
+  .modal-overlay > .modal { transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .2s ease; }
+  .modal-overlay.fl-start, .modal-overlay.closing { opacity: 0; }
+  .modal-overlay.fl-start > .modal, .modal-overlay.closing > .modal { opacity: 0; transform: translateY(12px) scale(.96); }
+  .modal-overlay.closing { pointer-events: none; }
+  @media (max-width: 600px) {
+    .modal-overlay:not(#modal-app-confirm) { align-items: flex-end; }
+    .modal-overlay:not(#modal-app-confirm) > .modal {
+      width: 100% !important; max-width: 100% !important; border-radius: 22px 22px 0 0 !important; border-bottom: none !important;
+      max-height: 92vh; max-height: 92dvh; padding-bottom: calc(22px + env(safe-area-inset-bottom));
+      transition: transform .34s cubic-bezier(.2,.9,.25,1); }
+    .modal-overlay:not(#modal-app-confirm) > .modal::before {
+      content: ''; display: block; width: 38px; height: 5px; border-radius: 3px; background: var(--border-strong, #cbd5e1); margin: -14px auto 14px; }
+    .modal-overlay.fl-start:not(#modal-app-confirm) > .modal, .modal-overlay.closing:not(#modal-app-confirm) > .modal { transform: translateY(100%); opacity: 1; }
+  }
+  .lightbox.open { animation: fadeIn .2s ease; }
+  @media (max-width: 767px) {   /* nur wo das Menü einfährt – ab 768 px (iPad) steht die Seitenleiste fest */
+    .sidebar, body.sidebar-collapsed .sidebar { left: 0 !important; transform: translateX(-105%); transition: transform .3s cubic-bezier(.2,.9,.3,1), box-shadow .3s ease !important; }
+    .sidebar.mobile-open, body.sidebar-collapsed .sidebar.mobile-open { transform: none; }
+    #mobile-backdrop { display: block; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+    #mobile-backdrop.visible { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+  }
+  button, .btn, .nav-item, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .btn { transition: transform .12s ease, background-color .15s ease, box-shadow .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  /* Feedback-Fenster */
+  .fb-intro { font-size: .84rem; color: var(--text2); line-height: 1.55; margin: -8px 0 14px; }
+  .fb-arten { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .fb-art { flex: 1 1 0; min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text2); font-family: inherit; font-weight: 700; font-size: .86rem; cursor: pointer; }
+  .fb-art.aktiv { border-color: var(--accent); background: var(--accent-light); color: var(--text); }
+  .fb-check { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--text2); margin: 4px 0 6px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    .modal-overlay, .modal-overlay > .modal, .sidebar, #mobile-backdrop, .btn { transition: none !important; }
+    .btn:active:not(:disabled) { transform: none; }
+  }
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" id="planory-symbole"><symbol id="i-start" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M9.5 20.5v-5.2a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3v5.2z"/><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.5 9v10a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 19V9"/></symbol><symbol id="i-budget" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2a8.8 8.8 0 0 1 8.8 8.8H12z"/><path d="M20.8 12A8.8 8.8 0 1 1 12 3.2"/></symbol><symbol id="i-ausgaben" viewBox="0 0 24 24"><rect x="2.8" y="5.8" width="18.4" height="13.4" rx="2.6"/><path d="M2.8 10h18.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="14" y="13" width="4.2" height="2.9" rx="1.2"/></symbol><symbol id="i-rechnung" viewBox="0 0 24 24"><path d="M6 3.2h12a.8.8 0 0 1 .8.8v16.6l-2.3-1.4-2.3 1.4-2.2-1.4-2.3 1.4-2.3-1.4-2.2 1.4V4a.8.8 0 0 1 .8-.8z"/><path d="M8.8 8h6.4M8.8 11.4h6.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.8" y="14.2" width="3.8" height="2.6" rx=".9"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8.2V6a2.5 2.5 0 0 1 2.5-2.5h2.2M15.8 3.5H18A2.5 2.5 0 0 1 20.5 6v2.2M20.5 15.8V18a2.5 2.5 0 0 1-2.5 2.5h-2.2M8.2 20.5H6A2.5 2.5 0 0 1 3.5 18v-2.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="7" y="7.5" width="10" height="9" rx="1.6"/><path d="M5.5 12h13"/></symbol><symbol id="i-angebote" viewBox="0 0 24 24"><rect x="4.8" y="4.5" width="14.4" height="16.3" rx="2.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.6" y="2.6" width="6.8" height="3.8" rx="1.3"/><path d="M8.4 11h7.2M8.4 14.6h4.6"/></symbol><symbol id="i-zahlungen" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="14.8" r="3"/></symbol><symbol id="i-zeitplan" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="6.6" y="12.4" width="6.6" height="2.6" rx="1.3"/><path d="M10.8 17.4h6.6"/></symbol><symbol id="i-aufgaben" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4"/><path d="m8 12.3 2.7 2.7 5.3-6"/></symbol><symbol id="i-helfer" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.2"/><path d="M3 19.6c.5-3.4 2.9-5.4 6-5.4s5.5 2 6 5.4"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="16.8" cy="9.2" r="2.6"/><path d="M16.6 14.6c2.4.1 4 1.7 4.4 4.6"/></symbol><symbol id="i-tagebuch" viewBox="0 0 24 24"><path d="M5.2 5.3A2.3 2.3 0 0 1 7.5 3h11.3v14.5H7.5a2.3 2.3 0 0 0-2.3 2.3z"/><path d="M5.2 19.8A2.2 2.2 0 0 0 7.4 22h11.4v-4.5"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9" y="6.6" width="6.4" height="3.4" rx="1.1"/></symbol><symbol id="i-fotos" viewBox="0 0 24 24"><path d="M3 8.6A2.1 2.1 0 0 1 5.1 6.5h2.3l1.4-2h6.4l1.4 2h2.3A2.1 2.1 0 0 1 21 8.6v9.3a2.1 2.1 0 0 1-2.1 2.1H5.1A2.1 2.1 0 0 1 3 17.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="13.1" r="3.5"/></symbol><symbol id="i-plaene" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2"/><path d="M3.2 12.4h7.4V3.2M14.6 12.4h6.2M10.6 16.4v4.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10.6" y="12.4" width="10.2" height="8.4" rx="0"/></symbol><symbol id="i-maengel" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M10.4 4.6a1.85 1.85 0 0 1 3.2 0l7.6 13.2a1.85 1.85 0 0 1-1.6 2.8H4.4a1.85 1.85 0 0 1-1.6-2.8z"/><path d="M12 9.4v4.4M12 16.9v.1"/></symbol><symbol id="i-wartung" viewBox="0 0 24 24"><path d="M14.8 3.6a5 5 0 0 0-5 6.5L3.7 16.2a2.2 2.2 0 0 0 3.1 3.1l6.1-6.1a5 5 0 0 0 6.5-5l-3 3-2.9-.5-.5-2.9z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5.3" cy="17.7" r="1.2"/></symbol><symbol id="i-kontakte" viewBox="0 0 24 24"><rect x="3" y="4.4" width="18" height="15.2" rx="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9.3" cy="10.4" r="2.5"/><path d="M5.8 16.4c.6-1.9 1.9-2.9 3.5-2.9s2.9 1 3.5 2.9M15 9.6h3M15 13h3"/></symbol><symbol id="i-dokumente" viewBox="0 0 24 24"><path d="M3 7.2a2 2 0 0 1 2-2h4l2.2 2.3H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M3 11h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-notizen" viewBox="0 0 24 24"><path d="M5.2 3.6h13.6a1.4 1.4 0 0 1 1.4 1.4v9.7l-5.5 5.7H5.2a1.4 1.4 0 0 1-1.4-1.4V5a1.4 1.4 0 0 1 1.4-1.4z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M14.7 20.4v-4.3a1.4 1.4 0 0 1 1.4-1.4h4.1z"/><path d="M7.6 8.6h8.8M7.6 12h5.6"/></symbol><symbol id="i-aufteilung" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2v17.6a8.8 8.8 0 0 0 0-17.6z"/></symbol><symbol id="i-entwicklung" viewBox="0 0 24 24"><path d="M3.6 3.6v14.6a2.2 2.2 0 0 0 2.2 2.2h14.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M7.2 16.4v-2.8l3.6-3.8 3 2.6 5-5.6v9.6z"/><path d="m7.2 13.6 3.6-3.8 3 2.6 5-5.6"/></symbol><symbol id="i-einstellungen" viewBox="0 0 24 24"><path d="M4 6.6h8.4M17.6 6.6H20M4 17.4h2.4M11.6 17.4H20"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="15" cy="6.6" r="2.6"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="9" cy="17.4" r="2.6"/></symbol><symbol id="i-suche" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="3.6" y="3.6" width="16.8" height="16.8" rx="4.5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-projekt" viewBox="0 0 24 24"><path d="M3.2 20.6h17.6M5.8 20.6V10.2L12 5l6.2 5.2v10.4"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="9.6" y="14.4" width="4.8" height="6.2" rx="1"/></symbol><symbol id="i-kran" viewBox="0 0 24 24"><path d="M15.4 20.8V4.4M18.6 20.8V4.4M13.4 20.8h7.2M5 4.4h16M7.6 4.4v3.2"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="5.8" y="7.6" width="3.6" height="3.4" rx=".8"/></symbol><symbol id="i-hilfe" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="8.8"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.4M12 16.8v.1"/></symbol><symbol id="i-abmelden" viewBox="0 0 24 24"><path d="M14.2 4.2H6.4A1.8 1.8 0 0 0 4.6 6v12a1.8 1.8 0 0 0 1.8 1.8h7.8"/><path d="M10.2 12h10.2M16.8 8.4l3.6 3.6-3.6 3.6"/></symbol><symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.6" rx="2.6"/><path d="M3.2 9.4h17.6M8 2.8v3.6M16 2.8v3.6"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="10" y="12.6" width="4" height="4" rx="1"/></symbol><symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m7 9.8 5 5 5-5"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6.5 3.2h7.6l4.7 4.7v11.6a1.4 1.4 0 0 1-1.4 1.4H6.5a1.4 1.4 0 0 1-1.4-1.4V4.6a1.4 1.4 0 0 1 1.4-1.4z"/><path d="M13.9 3.4v4.7h4.7"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="7.8" y="12.2" width="8.4" height="4.8" rx="1.3"/></symbol><symbol id="i-mappe" viewBox="0 0 24 24"><path d="M3.2 7a2 2 0 0 1 2-2h4.1l2 2.2h7.5a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><rect class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" x="8.4" y="11.2" width="7.2" height="5" rx="1.2"/></symbol><symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 6.4c-1.8-1.5-4.6-2.1-8.4-1.8v13.6c3.8-.3 6.6.3 8.4 1.8 1.8-1.5 4.6-2.1 8.4-1.8V4.6c-3.8-.3-6.6.3-8.4 1.8z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 6.4v13.6c1.8-1.5 4.6-2.1 8.4-1.8V4.6c-3.8-.3-6.6.3-8.4 1.8z"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M4 5.2h16l-6.2 7.4v5.6l-3.6 1.8v-7.4z"/></symbol><symbol id="i-liste" viewBox="0 0 24 24"><path d="M9.2 6.5h11M9.2 12h11M9.2 17.5h11"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5" cy="6.5" r="1.5"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5" cy="12" r="1.5"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="5" cy="17.5" r="1.5"/></symbol><symbol id="i-vergleich" viewBox="0 0 24 24"><path d="M12 4v16M5 20.4h14M6.4 7.6h11.2"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M3.4 14.2 6.4 8l3 6.2a3 3 0 0 1-6 0zM14.6 14.2l3-6.2 3 6.2a3 3 0 0 1-6 0z"/></symbol><symbol id="i-stern" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="m12 3.4 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.8l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol><symbol id="i-glocke" viewBox="0 0 24 24"><path d="M6.2 16.4V11a5.8 5.8 0 0 1 11.6 0v5.4l1.6 2H4.6z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M10 18.4a2 2 0 0 0 4 0z"/></symbol><symbol id="i-sprache" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8S9.6 5.6 12 3.2z"/></symbol><symbol id="i-mond" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M19.8 14.6A8.2 8.2 0 0 1 9.4 4.2a8.2 8.2 0 1 0 10.4 10.4z"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.6 9.4A8 8 0 0 0 5 8M4.4 14.6A8 8 0 0 0 19 16"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M4.6 3.8V8h4.2zM19.4 20.2V16h-4.2z"/></symbol><symbol id="i-loeschen" viewBox="0 0 24 24"><path d="M4 6.6h16M9.4 6.4V4.6a1.2 1.2 0 0 1 1.2-1.2h2.8a1.2 1.2 0 0 1 1.2 1.2v1.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M6 6.6h12l-.9 12.6a1.6 1.6 0 0 1-1.6 1.4H8.5a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M10.2 10.6v6M13.8 10.6v6"/></symbol><symbol id="i-stift" viewBox="0 0 24 24"><path d="M15.6 4.8a2.2 2.2 0 0 1 3.1 3.1L8.4 18.2l-4.2 1.1 1.1-4.2z"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="m13.8 6.6 3.6 3.6 1.3-1.3a2.2 2.2 0 0 0-3.1-3.1z"/></symbol><symbol id="i-auge" viewBox="0 0 24 24"><path d="M2.6 12S6 5.6 12 5.6 21.4 12 21.4 12 18 18.4 12 18.4 2.6 12 2.6 12z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="3.2"/></symbol><symbol id="i-auge_zu" viewBox="0 0 24 24"><path d="M2.6 12S6 5.6 12 5.6c2 0 3.7.7 5.1 1.7M21.4 12s-1.2 2.3-3.5 4.1M12 18.4c-2.1 0-3.9-.8-5.3-1.9"/><path d="m4 20 16-16"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M9.7 14.3a3.2 3.2 0 0 1 4.6-4.6z"/></symbol><symbol id="i-blitz" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M13.4 2.8 5 13.6h6.2l-1 7.6 8.4-10.8h-6.2z"/></symbol><symbol id="i-flagge" viewBox="0 0 24 24"><path d="M5.4 21V3.6"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M5.4 4.2h12.4l-2.6 4.4 2.6 4.4H5.4z"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="8.2" r="3.8"/><path d="M4.6 20.2c.8-4 3.7-6.4 7.4-6.4s6.6 2.4 7.4 6.4"/></symbol><symbol id="i-uhr" viewBox="0 0 24 24"><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12.6" r="8"/><path d="M12 8.4v4.4l2.8 1.8M9.4 2.8h5.2"/></symbol><symbol id="i-wetter" viewBox="0 0 24 24"><path d="M7.4 18.6h9.8a3.8 3.8 0 0 0 .4-7.6 5.6 5.6 0 0 0-10.8 1.4 3.2 3.2 0 0 0 .6 6.2z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="16.8" cy="6.4" r="2.6"/></symbol><symbol id="i-wasser" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.4s6.2 6.6 6.2 11a6.2 6.2 0 0 1-12.4 0c0-4.4 6.2-11 6.2-11z"/></symbol><symbol id="i-feuer" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 21a6.6 6.6 0 0 0 6.6-6.6c0-4-3.4-6.2-4.2-10.6-2.6 1.6-3.6 4.2-3.4 6.6-1.2-.8-2-2-2.2-3.4-2 1.8-3.4 4.2-3.4 7.4A6.6 6.6 0 0 0 12 21z"/></symbol><symbol id="i-statik" viewBox="0 0 24 24"><path d="M3.4 20.6h17.2M5.6 20.6V9.4M18.4 20.6V9.4M3.6 9.4h16.8"/><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M5.6 9.4 12 3.6l6.4 5.8z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="1.6"/></symbol><symbol id="i-blitzklein" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M13.4 2.8 5 13.6h6.2l-1 7.6 8.4-10.8h-6.2z"/></symbol><symbol id="i-idee" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 3.2a6.4 6.4 0 0 0-3.8 11.6V17h7.6v-2.2A6.4 6.4 0 0 0 12 3.2z"/><path d="M9.2 20.6h5.6"/></symbol><symbol id="i-herz" viewBox="0 0 24 24"><path class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></symbol><symbol id="i-geld" viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="18.4" height="11.6" rx="2.2"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="12" r="2.8"/><path d="M6.2 9.4v5.2M17.8 9.4v5.2"/></symbol><symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 6.6h16M4 12h16M4 17.4h16"/></symbol><symbol id="i-mehr" viewBox="0 0 24 24"><circle cx="5.6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.4" cy="12" r="1.3"/></symbol><symbol id="i-haken" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.2"/></symbol><symbol id="i-kreuz" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-klammer" viewBox="0 0 24 24"><path d="M20 11.4 12.2 19.2a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.4-6-6.4-11a6.4 6.4 0 0 1 12.8 0c0 5-6.4 11-6.4 11z"/><circle class="f" fill="rgba(255,159,28,.28)" stroke="#ff9f1c" cx="12" cy="10" r="2.6"/></symbol></svg>
@@ -3504,6 +3546,11 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
       onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text2)'">
       <span>⚙️</span><span>Einstellungen</span>
     </button>
+    <button id="sidebar-feedback-btn" onclick="openFeedback()" style="width:100%;background:none;border:1.5px solid var(--border);border-radius:9px;padding:8px 10px;font-family:'Hanken Grotesk',sans-serif;font-size:0.8rem;font-weight:600;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all 0.15s;margin-top:6px"
+      onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
+      onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text2)'">
+      <span>💬</span><span>Feedback</span>
+    </button>
   </div>
   <div class="sidebar-footer" style="display:flex;align-items:center;justify-content:space-between;gap:4px">
     <span id="auth-user-email" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:0.78rem">v3.0 · Planory</span>
@@ -3995,7 +4042,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
                   ✓ Mit Abo: Teilen → Planory, unbegrenzte Projekte
                 </div>
                 <button id="btn-stripe-upgrade" onclick="startStripeCheckout('yearly')"
-                  style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:9px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:white;cursor:pointer;transition:opacity 0.15s"
+                  style="width:100%;background:var(--accent);border:none;border-radius:9px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:var(--accent-text);cursor:pointer;transition:opacity 0.15s"
                   onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
                   ⭐ Pro: 28,99 € / Jahr · spare 40 %
                 </button>
@@ -4039,6 +4086,15 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
           <div style="padding:20px;display:flex;flex-direction:column;gap:10px">
             <div style="font-size:0.82rem;color:var(--text2);line-height:1.55">Das ganze Projekt als ZIP-Datei: Übersicht und Bautagebuch als PDF, alle Rechnungen, Angebote, Fotos, Pläne und Dokumente im Original sowie alle Listen als Excel-Tabellen. Zum Aufbewahren – auch nach dem Bau und ohne Planory.</div>
             <button class="btn btn-ghost" id="s-export-btn" onclick="openExport()" style="align-self:flex-start">📦 Projekt exportieren</button>
+          </div>
+
+          <div class="table-header" style="border-top:1px solid var(--border)"><div class="table-title">💬 Feedback &amp; Hilfe</div></div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:0.82rem;color:var(--text2);line-height:1.55">Idee, Problem oder Lob? Schreib direkt aus der App – jede Nachricht wird persönlich gelesen.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" id="s-feedback-btn" onclick="openFeedback()">💬 Feedback senden</button>
+              <a class="btn btn-ghost" href="https://planory.at/hilfe/" target="_blank" rel="noopener">❓ Hilfe &amp; Kontakt</a>
+            </div>
           </div>
 
           <div class="table-header" style="border-top:1px solid var(--border)"><div class="table-title">Mein Konto</div></div>
@@ -4302,7 +4358,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     <div class="page-header">
       <div><h2 data-i18n="ph_angebote_t">Angebote</h2><p data-i18n="ph_angebote_s">Angebote erfassen, vergleichen und zu Rechnungen umwandeln</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="openModal('modal-angebot-ki')"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> KI einlesen</button>
+        <button class="btn btn-ghost" onclick="openModal('modal-angebot-ki')"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> KI einlesen</button>
         <button class="btn btn-ghost" id="ang-ki-wahl-btn" onclick="openAngKiWahl()">✨ Angebote vergleichen</button>
         <button class="btn btn-primary" onclick="openNeuesAngebot()">+ Angebot</button>
       </div>
@@ -5023,7 +5079,7 @@ if (window.__lpFrueh) { try { document.getElementById('landing-overlay').style.d
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-angebot-ki');resetAngKI()">Abbrechen</button>
-      <button id="ang-ki-scan-btn" class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="scanAngKI()"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> Auslesen</button>
+      <button id="ang-ki-scan-btn" class="btn btn-ghost" onclick="scanAngKI()"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> Auslesen</button>
       <button id="ang-ki-save-btn" class="btn btn-primary" style="display:none" onclick="confirmAngKI()">✅ Übernehmen</button>
     </div>
   </div>
@@ -6058,7 +6114,7 @@ function showPageHint(pageId) {
 function showPlanTab(tab, btn) {
   const btns = document.getElementById('plan-header-btns');
   if (btns) btns.innerHTML =
-    `<button class="btn btn-ghost" onclick="generateKIMeilensteine()" style="border-color:#7c3aed;color:#7c3aed"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> KI-Zeitplan</button>`
+    `<button class="btn btn-ghost" onclick="generateKIMeilensteine()"><svg viewBox="0 0 24 24" style="width:1em;height:1em;fill:#ff9f1c;vertical-align:-0.14em" aria-hidden="true"><path d="M12 2.5c.6 4.7 2.3 6.4 7 7-4.7.6-6.4 2.3-7 7-.6-4.7-2.3-6.4-7-7 4.7-.6 6.4-2.3 7-7Z"/><path d="M18.7 2c.24 1.8.94 2.5 2.8 2.8-1.86.24-2.56.94-2.8 2.8-.24-1.86-.94-2.56-2.8-2.8 1.86-.3 2.56-1 2.8-2.8Z"/></svg> KI-Zeitplan</button>`
     + `<button class="btn btn-ghost" id="btn-zp-import" onclick="openZeitplanImport()" title="${_lang==='en'?'Import the contractor\'s schedule (PDF, photo, Excel)':'Bauzeitplan der Baufirma einlesen (PDF, Foto, Excel)'}">📄 ${_lang==='en'?'Import':'Einlesen'}</button>`
     + `<button class="btn btn-primary" onclick="planAddSection()">${tt('+ Abschnitt')}</button>`;
   renderZeitplan();
@@ -8189,6 +8245,25 @@ const TEXTE = {
   "🗑 Punkt gelöscht": { en: "🗑 Item deleted" },
   "Alle ›": { en: "All ›" },
   "⭐ Pro: 28,99 € / Jahr · spare 40 %": { en: "⭐ Pro: €28.99 / year · save 40%" },
+  "💬 Feedback &amp; Hilfe": { en: "💬 Feedback &amp; help" },
+  "Feedback": { en: "Feedback" },
+  "💬 Feedback senden": { en: "💬 Send feedback" },
+  "❓ Hilfe &amp; Kontakt": { en: "❓ Help &amp; contact" },
+  "Idee, Problem oder Lob? Schreib direkt aus der App – jede Nachricht wird persönlich gelesen.": { en: "Idea, problem or praise? Write directly from the app – every message is read personally." },
+  "💬 Feedback an Planory": { en: "💬 Feedback to Planory" },
+  "Was gefällt dir, was fehlt, was klappt nicht? Jede Nachricht wird persönlich gelesen.": { en: "What do you like, what is missing, what doesn't work? Every message is read personally." },
+  "💡 Idee": { en: "💡 Idea" },
+  "🐞 Problem": { en: "🐞 Problem" },
+  "👍 Lob": { en: "👍 Praise" },
+  "Deine Nachricht": { en: "Your message" },
+  "Du darfst mir per E-Mail antworten": { en: "You may reply to me by email" },
+  "Senden": { en: "Send" },
+  "Bitte schreib kurz, worum es geht.": { en: "Please write briefly what it is about." },
+  "Im Demo-Modus kann kein Feedback gesendet werden.": { en: "Feedback can't be sent in demo mode." },
+  "Feedback wird gesendet": { en: "Sending feedback" },
+  "Danke! Dein Feedback ist angekommen.": { en: "Thank you! Your feedback has arrived." },
+  "Keine Internetverbindung – dein Text bleibt stehen. Bitte später nochmal senden.": { en: "No internet connection – your text stays. Please send again later." },
+  "Senden hat nicht geklappt – dein Text bleibt stehen. Bitte später nochmal versuchen.": { en: "Sending didn't work – your text stays. Please try again later." },
 };
 // Auswahl-/Dropdown-Werte. WICHTIG: der gespeicherte Wert bleibt IMMER deutsch,
 // nur die Anzeige wird uebersetzt (sonst brechen bereits gespeicherte Daten).
@@ -8413,7 +8488,10 @@ function openModal(id) {
   // (sonst blieb es z. B. bei „Projekt wechseln“ davor stehen) und das Erinnerungs-Kärtchen verschwindet.
   try { if (window.innerWidth <= 1024 && document.querySelector('.sidebar.mobile-open')) closeMobileSidebar(); } catch (e) {}
   try { if (id !== 'modal-app-confirm') document.getElementById('erinnerung-karte')?.remove(); } catch (e) {}
-  document.getElementById(id).classList.add('open');
+  // Flüssig (Simon 26.12.2026): Startzustand setzen, dann per Übergang einblenden (kehrt beim Schließen sofort um)
+  { const _el = document.getElementById(id);
+    if (!_el.classList.contains('open')) { _el.classList.add('fl-start', 'open'); void _el.offsetWidth; _el.classList.remove('fl-start'); }
+    else _el.classList.add('open'); }
   _erstesFeldFokus(_m);
   if (typeof _lang !== 'undefined' && _lang !== 'de') { setTimeout(() => { try { const el = document.getElementById(id); translateOptions(el); _sweepPhrases(el); } catch(e){} }, 0); }
   // Leeres Datum nur bei NEUEN Eintraegen mit "heute" vorbelegen. Beim Bearbeiten nie –
@@ -8513,6 +8591,45 @@ function closeModal(id) {
     // Wird das Fenster vorher wieder geoeffnet (openModal loescht den Timer), bleibt alles.
     try { _resetFormModal(id); } catch(e) {}
   }, 190);
+}
+
+// ── Feedback (Simon 26.12.2026): Nachricht an Planory → Supabase-Tabelle "feedback" (nur einfügen, nicht lesen) ──
+// Geht auch ohne Abo (bewusst kein requireSub). Bei Fehler bleibt der Text stehen.
+let _fbArtWert = 'idee';
+function _fbArt(a) {
+  _fbArtWert = ['idee', 'problem', 'lob'].includes(a) ? a : 'idee';
+  document.querySelectorAll('#modal-feedback .fb-art').forEach(b => {
+    const an = b.dataset.art === _fbArtWert; b.classList.toggle('aktiv', an); b.setAttribute('aria-checked', String(an));
+  });
+}
+function openFeedback() { _fbArt('idee'); openModal('modal-feedback'); }
+async function feedbackSenden() {
+  const feld = document.getElementById('fb-text');
+  const text = (feld?.value || '').trim();
+  if (text.length < 3) { showToast('Bitte schreib kurz, worum es geht.', 'warning'); feld?.focus(); return; }
+  if ((typeof _demoMode !== 'undefined' && _demoMode) || !currentUser || currentUser.id === 'demo' || typeof supa === 'undefined' || !supa) {
+    showToast('Im Demo-Modus kann kein Feedback gesendet werden.', 'warning'); return;
+  }
+  const btn = document.getElementById('fb-senden'); if (btn) btn.disabled = true;
+  const lade = _lade('Feedback wird gesendet', 0, { verzoegert: 300, maxMs: 30000 });
+  try {
+    let version = null;
+    try { if (isNativeApp()) version = (await window.Capacitor?.Plugins?.App?.getInfo?.())?.version || null; } catch (e) {}
+    const plattform = isNativeApp() ? (window.Capacitor?.getPlatform?.() || 'app') : 'web';
+    const seite = ((document.querySelector('.page.active')?.id || '').replace(/^page-/, '') || null);
+    const { error } = await supa.from('feedback').insert({
+      art: _fbArtWert, text: text.slice(0, 4000), seite: seite && seite.slice(0, 60), plattform, version,
+      antwort_ok: !!document.getElementById('fb-antwort')?.checked,
+    });
+    if (error) throw error;
+    feld.value = '';
+    closeModal('modal-feedback');
+    showToast('Danke! Dein Feedback ist angekommen.', 'success');
+  } catch (e) {
+    showToast(navigator.onLine === false
+      ? 'Keine Internetverbindung – dein Text bleibt stehen. Bitte später nochmal senden.'
+      : 'Senden hat nicht geklappt – dein Text bleibt stehen. Bitte später nochmal versuchen.', 'error', 5000);
+  } finally { lade.ende(); if (btn) btn.disabled = false; }
 }
 
 // Gespeicherten Wert in einer Auswahl waehlen. Fehlt die Option (Kategorie umbenannt/
@@ -8634,6 +8751,38 @@ document.addEventListener('click', async e => {
   const o = e.target && e.target.closest && e.target.closest('.modal-overlay.open');
   if (o && o.id !== 'modal-app-confirm') o._dirty = true;
 }, true));
+// Am Handy: Fenster-Blatt oben anfassen und nach unten wischen schließt es (wie Tipp daneben, bei Eingaben
+// erst nachfragen). Schnelles Wischen reicht auch bei kurzem Weg – es zählt der Schwung, nicht nur der Weg.
+(function _blattWischen() {
+  let w = null;
+  const schmal = () => window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+  document.addEventListener('touchstart', e => {
+    if (!schmal() || !e.touches || e.touches.length !== 1 || !e.target.closest) return;
+    const m = e.target.closest('.modal-overlay.open:not(.closing):not(#modal-app-confirm) > .modal');
+    if (!m || m.scrollTop > 0) return;
+    if (e.target.closest('input, textarea, select, button, a, label, [contenteditable]')) return;
+    const y = e.touches[0].clientY;
+    if (y - m.getBoundingClientRect().top > 64) return;   // nur oben (Griff/Titel) – sonst normal scrollen
+    w = { m, y0: y, y, t: performance.now(), v: 0, zieht: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!w || !e.touches || !e.touches[0]) return;
+    const y = e.touches[0].clientY, jetzt = performance.now(), dy = y - w.y0;
+    w.v = (y - w.y) / Math.max(1, jetzt - w.t); w.y = y; w.t = jetzt;
+    if (!w.zieht && dy > 6) { w.zieht = true; w.m.style.transition = 'none'; }
+    if (w.zieht) { e.preventDefault(); w.m.style.transform = 'translateY(' + Math.max(0, dy) + 'px)'; }
+  }, { passive: false });
+  const loslassen = () => {
+    if (!w) return;
+    const { m, zieht, v } = w, dy = w.y - w.y0; w = null;
+    if (!zieht) return;
+    m.style.transition = ''; m.style.transform = '';
+    if (dy > 110 || (v > 0.5 && dy > 24)) m.parentElement.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  };
+  document.addEventListener('touchend', loslassen, { passive: true });
+  document.addEventListener('touchcancel', loslassen, { passive: true });
+})();
+
 // ☰ am Handy liegt ueber offenen Fenstern: vor dem Menue das Fenster verlassen – wie
 // "Abbrechen", bei Eingaben erst nachfragen. Liefert false, wenn das Fenster bleiben soll.
 async function _fensterVerlassen() {
@@ -9071,7 +9220,7 @@ function _applyFreePlan(freeEl) {
              : '✅ Alles eintragen &amp; bearbeiten<br>✅ KI-Bauberater, KI-Zeitplan &amp; Rechnungs-Scan<br>✅ Unbegrenzte Projekte'}
       </div>
       <button id="btn-sub-yearly" onclick="startStripeCheckout('yearly')"
-        style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:9px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:white;cursor:pointer">
+        style="width:100%;background:var(--accent);border:none;border-radius:9px;padding:11px;font-family:'Hanken Grotesk',sans-serif;font-size:0.88rem;font-weight:700;color:var(--accent-text);cursor:pointer">
         ${en ? '€28.99 / year · save 40%' : '28,99 € / Jahr · spare 40 %'}
       </button>
       <button id="btn-sub-monthly" onclick="startStripeCheckout('monthly')" class="btn btn-ghost" style="width:100%;padding:10px;font-size:0.85rem">
@@ -9125,7 +9274,7 @@ function _applyNativePlan(freeEl) {
         ✅ ${en ? 'AI advisor, AI schedule &amp; invoice scan' : 'KI-Bauberater, KI-Zeitplan &amp; Rechnungs-Scan'}<br>
         ✅ ${en ? 'Unlimited projects' : 'Unbegrenzte Projekte'}
       </div>
-      <button onclick="openPaywall()" style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:9px;padding:12px;font-family:'Hanken Grotesk',sans-serif;font-size:0.9rem;font-weight:700;color:white;cursor:pointer">
+      <button onclick="openPaywall()" style="width:100%;background:var(--accent);border:none;border-radius:9px;padding:12px;font-family:'Hanken Grotesk',sans-serif;font-size:0.9rem;font-weight:700;color:var(--accent-text);cursor:pointer">
         ${en ? 'View Planory Pro' : 'Planory Pro ansehen'}
       </button>
     </div>`;
@@ -9143,7 +9292,7 @@ function _probeaboKarte(en) {
       <div style="font-size:0.78rem;color:var(--text3)">${en ? 'Start your free month – cancel anytime' : 'Starte deinen Gratismonat – jederzeit kündbar'}</div>
     </div>
     <div style="padding:14px 18px;background:var(--surface)">
-      <button onclick="openProbeabo()" style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:9px;padding:12px;font-family:'Hanken Grotesk',sans-serif;font-size:0.9rem;font-weight:700;color:white;cursor:pointer">
+      <button onclick="openProbeabo()" style="width:100%;background:var(--accent);border:none;border-radius:9px;padding:12px;font-family:'Hanken Grotesk',sans-serif;font-size:0.9rem;font-weight:700;color:var(--accent-text);cursor:pointer">
         ${en ? 'Start free month' : 'Gratismonat starten'}
       </button>
     </div>`;
@@ -17905,7 +18054,8 @@ function showToast(msg, type='success', duration=3200) {
   t.style.cssText = `position:fixed;bottom:calc(28px + env(safe-area-inset-bottom));right:28px;z-index:10080;background:${bg};color:white;padding:12px 20px;border-radius:12px;font-weight:700;font-size:0.875rem;box-shadow:0 8px 24px rgba(0,0,0,0.15);animation:slideUp 0.34s cubic-bezier(.34,1.5,.64,1);pointer-events:none`;
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), duration);
+  // sanft ausblenden statt plötzlich verschwinden
+  setTimeout(() => { t.style.transition = 'opacity .25s ease, transform .25s ease'; t.style.opacity = '0'; t.style.transform = 'translateY(8px)'; setTimeout(() => t.remove(), 260); }, duration);
 }
 
 // ──────────────── LADEANZEIGE ────────────────
@@ -24438,6 +24588,24 @@ function exportRechnungenPDF() {
   </div>
 </div>
 
+<div class="modal-overlay" id="modal-feedback">
+  <div class="modal" style="width:460px">
+    <h3>💬 Feedback an Planory</h3>
+    <p class="fb-intro">Was gefällt dir, was fehlt, was klappt nicht? Jede Nachricht wird persönlich gelesen.</p>
+    <div class="fb-arten" role="radiogroup">
+      <button type="button" class="fb-art aktiv" data-art="idee" role="radio" aria-checked="true" onclick="_fbArt('idee')">💡 Idee</button>
+      <button type="button" class="fb-art" data-art="problem" role="radio" aria-checked="false" onclick="_fbArt('problem')">🐞 Problem</button>
+      <button type="button" class="fb-art" data-art="lob" role="radio" aria-checked="false" onclick="_fbArt('lob')">👍 Lob</button>
+    </div>
+    <div class="form-row"><label for="fb-text">Deine Nachricht</label><textarea id="fb-text" rows="5" maxlength="4000" placeholder="z. B. Ich würde gern …"></textarea></div>
+    <label class="fb-check"><input type="checkbox" id="fb-antwort" checked> Du darfst mir per E-Mail antworten</label>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-feedback')">Abbrechen</button>
+      <button class="btn btn-primary" id="fb-senden" onclick="feedbackSenden()">Senden</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-paywall" style="z-index:10040">
   <div class="modal" style="max-width:400px;text-align:center">
     <div style="font-size:2.6rem;margin-bottom:10px">🏗️</div>
@@ -24541,7 +24709,7 @@ function exportRechnungenPDF() {
 
     <div id="ki-zeitplan-actions" style="display:none;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
       <button class="btn btn-ghost" onclick="closeModal('modal-ki-zeitplan')">Abbrechen</button>
-      <button class="btn btn-ghost" style="border-color:#7c3aed;color:#7c3aed" onclick="generateKIMeilensteine(true)">🔄 Neu generieren</button>
+      <button class="btn btn-ghost" onclick="generateKIMeilensteine(true)">🔄 Neu generieren</button>
       <button class="btn btn-primary" onclick="importKIZeitplan()">✅ Importieren</button>
     </div>
   </div>
@@ -24594,7 +24762,7 @@ function exportRechnungenPDF() {
 
     <div style="display:flex;flex-direction:column;gap:10px">
       <button id="btn-modal-stripe" onclick="closeModal('modal-upgrade');startStripeCheckout('yearly')"
-        style="width:100%;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;border-radius:10px;padding:13px;font-family:'Hanken Grotesk',sans-serif;font-size:0.92rem;font-weight:700;color:white;cursor:pointer;transition:opacity 0.15s"
+        style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:13px;font-family:'Hanken Grotesk',sans-serif;font-size:0.92rem;font-weight:700;color:var(--accent-text);cursor:pointer;transition:opacity 0.15s"
         onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
         ⭐ Pro: 28,99 € / Jahr · spare 40 %
       </button>

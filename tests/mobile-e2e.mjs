@@ -5229,6 +5229,133 @@ await scenario('Abo im Web: Jahresabo ist überall vorausgewählt (Standard, Ein
   return p.join(' · ');
 });
 
+await scenario('Feedback-Knopf: aus Einstellungen/Seitenleiste, richtige Felder, Fehler behält Text, ohne Abo möglich, Demo-Hinweis', async () => {
+  const d = await boot();
+  try {
+    const p = d.page;
+    await p.waitForFunction(() => typeof openFeedback === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+    const r = await p.evaluate(async () => {
+      const warte = ms => new Promise(res => setTimeout(res, ms));
+      const erg = { toasts: [] };
+      const altToast = showToast; showToast = (m, t) => { erg.toasts.push(t + ':' + m); };
+      const altFrom = supa.from, altUser = currentUser, altDemo = _demoMode, altPlan = window._userPlan;
+      let zeilen = [], fehler = null;
+      supa.from = tab => ({ insert: async row => { zeilen.push({ tab, row }); return { error: fehler }; } });
+      try {
+        // Demo: nur Hinweis
+        showPage('settings'); await warte(50);
+        erg.kartenKnopf = !!document.getElementById('s-feedback-btn') && !!document.getElementById('sidebar-feedback-btn');
+        document.getElementById('s-feedback-btn').click(); await warte(50);
+        erg.offen = document.getElementById('modal-feedback').classList.contains('open');
+        document.getElementById('fb-text').value = 'Demo-Test';
+        await feedbackSenden(); erg.demoKeinSenden = zeilen.length === 0 && erg.toasts.some(t => /Demo-Modus/.test(t));
+        // Angemeldet, Gratismonat abgelaufen → darf trotzdem senden
+        _demoMode = false; currentUser = { id: '33333333-3333-4333-8333-333333333333', email: 't@planory.test' }; window._userPlan = 'expired';
+        document.getElementById('fb-text').value = '  ';
+        await feedbackSenden(); erg.leerKeinSenden = zeilen.length === 0;
+        _fbArt('problem');
+        document.getElementById('fb-text').value = 'Der Zeitplan lädt langsam';
+        document.getElementById('fb-antwort').checked = false;
+        await feedbackSenden(); await warte(30);
+        erg.zeile = zeilen[0] || null;
+        erg.zuNachErfolg = !document.querySelector('#modal-feedback.open:not(.closing)');
+        erg.paywallZu = !document.querySelector('#modal-paywall.open, .probeabo.open');
+        // Fehler: Text bleibt, Fenster bleibt offen
+        await warte(250); openFeedback(); await warte(30);
+        document.getElementById('fb-text').value = 'Zweiter Versuch';
+        fehler = { message: 'netz' };
+        await feedbackSenden(); await warte(30);
+        erg.fehlerText = document.getElementById('fb-text').value;
+        erg.fehlerOffen = document.querySelector('#modal-feedback.open:not(.closing)') !== null;
+        erg.fehlerToast = erg.toasts.some(t => /^error:.*Text bleibt stehen/.test(t));
+        closeModal('modal-feedback');
+      } finally { supa.from = altFrom; currentUser = altUser; _demoMode = altDemo; window._userPlan = altPlan; showToast = altToast; }
+      return erg;
+    });
+    const f = [];
+    if (!r.kartenKnopf) f.push('Knopf in Einstellungen oder Seitenleiste fehlt');
+    if (!r.offen) f.push('Fenster geht nicht auf');
+    if (!r.demoKeinSenden) f.push('Demo: kein Hinweis oder trotzdem gesendet');
+    if (!r.leerKeinSenden) f.push('leerer Text wurde gesendet');
+    const z = r.zeile;
+    if (!z || z.tab !== 'feedback') f.push('nichts an Tabelle feedback gesendet');
+    else {
+      const w = z.row;
+      if (w.art !== 'problem' || w.text !== 'Der Zeitplan lädt langsam' || w.seite !== 'settings' || w.plattform !== 'web' || w.antwort_ok !== false || 'user_id' in w)
+        f.push('falsche Felder: ' + JSON.stringify(w));
+    }
+    if (!r.zuNachErfolg) f.push('Fenster bleibt nach Erfolg offen');
+    if (!r.paywallZu) f.push('abgelaufenes Konto bekommt Abo-Fenster statt Senden');
+    if (r.fehlerText !== 'Zweiter Versuch' || !r.fehlerOffen || !r.fehlerToast) f.push(`Fehlerfall: Text="${r.fehlerText}" offen=${r.fehlerOffen} Meldung=${r.fehlerToast}`);
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
+await scenario('Flüssig: Fenster gleiten ein/aus und drehen beim Schließen um, Handy-Blatt von unten, Wischen schließt, Menü gleitet, kein Lila', async () => {
+  const d = await boot();
+  try {
+    const p = d.page;
+    await p.waitForFunction(() => typeof openModal === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+    const r = await p.evaluate(async () => {
+      const warte = ms => new Promise(res => setTimeout(res, ms));
+      const erg = {};
+      const o = document.getElementById('modal-feedback'), m = o.querySelector('.modal');
+      openModal('modal-feedback');
+      erg.sofortOffen = o.classList.contains('open') && !o.classList.contains('fl-start');
+      erg.gleitet = getComputedStyle(m).transitionDuration.split(',').some(x => parseFloat(x) > 0);
+      await warte(450);
+      const rm = m.getBoundingClientRect();
+      erg.blattUnten = Math.abs(rm.bottom - innerHeight) < 2 && rm.width >= innerWidth - 1;
+      // mitten im Schließen wieder öffnen → bleibt offen, kein Hängen
+      closeModal('modal-feedback'); await warte(60);
+      erg.schliesst = o.classList.contains('closing');
+      openModal('modal-feedback'); await warte(260);
+      erg.umgedreht = o.classList.contains('open') && !o.classList.contains('closing');
+      // nach unten wischen schließt (ohne Eingaben)
+      const h3 = m.querySelector('h3'), y0 = m.getBoundingClientRect().top + 20, x = innerWidth / 2;
+      const tp = y => new Touch({ identifier: 1, target: h3, clientX: x, clientY: y });
+      h3.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [tp(y0)], changedTouches: [tp(y0)] }));
+      for (const dy of [20, 60, 120, 180]) { await warte(16); h3.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, cancelable: true, touches: [tp(y0 + dy)], changedTouches: [tp(y0 + dy)] })); }
+      erg.folgtFinger = /translateY\((1[5-9]\d|[2-9]\d\d)/.test(m.style.transform);
+      h3.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], changedTouches: [tp(y0 + 180)] }));
+      await warte(300);
+      erg.wischZu = !o.classList.contains('open');
+      // mit Eingabe: erst nachfragen, Fenster bleibt
+      openModal('modal-feedback'); await warte(400);
+      const ta = document.getElementById('fb-text'); ta.value = 'x'; o._dirty = true;
+      const y1 = m.getBoundingClientRect().top + 20;
+      h3.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true, touches: [tp(y1)], changedTouches: [tp(y1)] }));
+      for (const dy of [40, 140]) { await warte(16); h3.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, cancelable: true, touches: [tp(y1 + dy)], changedTouches: [tp(y1 + dy)] })); }
+      h3.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], changedTouches: [tp(y1 + 140)] }));
+      await warte(150);
+      erg.nachfrage = document.getElementById('modal-app-confirm').classList.contains('open') && o.classList.contains('open');
+      document.querySelector('#modal-app-confirm .modal-actions button')?.click(); await warte(250);
+      o._dirty = false; ta.value = ''; closeModal('modal-feedback'); await warte(250);
+      // Seitenmenü gleitet (transform), Hintergrund blendet weich
+      const sb = document.querySelector('.sidebar'), bd = document.getElementById('mobile-backdrop');
+      erg.menuZuDraussen = sb.getBoundingClientRect().right <= 1;
+      await toggleMobileSidebar(); await warte(400);
+      erg.menuOffen = Math.abs(sb.getBoundingClientRect().left) < 1 && getComputedStyle(bd).opacity === '1';
+      closeMobileSidebar(); await warte(400);
+      erg.menuWiederZu = sb.getBoundingClientRect().right <= 1 && getComputedStyle(bd).visibility === 'hidden';
+      // kein Lila mehr auf Knöpfen
+      erg.lila = [...document.querySelectorAll('button, .btn')].filter(b => /7c3aed|124, 58, 237/i.test(b.getAttribute('style') || '')).map(b => b.id || b.textContent.trim().slice(0, 20));
+      return erg;
+    });
+    const f = [];
+    if (!r.sofortOffen || !r.gleitet) f.push(`Öffnen: offen=${r.sofortOffen} Übergang=${r.gleitet}`);
+    if (!r.blattUnten) f.push('Handy: Fenster nicht als Blatt unten');
+    if (!r.schliesst || !r.umgedreht) f.push(`Umdrehen: schließt=${r.schliesst} wieder offen=${r.umgedreht}`);
+    if (!r.folgtFinger || !r.wischZu) f.push(`Wischen: folgt=${r.folgtFinger} zu=${r.wischZu}`);
+    if (!r.nachfrage) f.push('Wischen mit Eingabe fragt nicht nach');
+    if (!r.menuZuDraussen || !r.menuOffen || !r.menuWiederZu) f.push(`Menü: zu=${r.menuZuDraussen} offen=${r.menuOffen} wieder zu=${r.menuWiederZu}`);
+    if (r.lila.length) f.push('noch Lila: ' + r.lila.join(', '));
+    if (d.errors.length) f.push('JS-Fehler: ' + d.errors[0]);
+    return f.join(' · ');
+  } finally { await d.ctx.close(); }
+});
+
 await scenario('Fenster schließen das Seitenmenü am Handy (z. B. „Projekt wechseln“)', async () => {
   const r = await page.evaluate(async () => {
     document.querySelectorAll('.modal-overlay.open').forEach(x => closeModal(x.id));
