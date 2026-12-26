@@ -87,11 +87,11 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   **Lila-Verlauf weg** (Pro-/KI-Knöpfe nur Orange bzw. normal), **flüssige Abläufe**. Bewusst NICHT (Simon): Login-/Start-
   Umbau, Demo offen zeigen, Gastmodus, Onboarding länger/Ziel+Warum, Erste-Schritte-Liste, „nach erstem Erfolg fragen“,
   Absprung-Messung, Knopf-Animationen, Store-Bilder, 10-s-Video – nicht erneut vorschlagen.
-- **Feedback (26.12.2026):** Fenster `modal-feedback` (Einstellungen → „💬 Feedback & Hilfe“ und Seitenleiste „💬 Feedback“).
+- **Feedback (26.12.2026; live im Web, iPhone mit 1.5):** Fenster `modal-feedback` (Einstellungen → „💬 Feedback & Hilfe“ und Seitenleiste „💬 Feedback“).
   Landet in Supabase-Tabelle `feedback` (art, text, seite, plattform, version, antwort_ok, user_id = auth.uid(), wird mit
   dem Konto gelöscht). RLS: Nutzer dürfen nur einfügen, nicht lesen. Geht auch ohne Abo. Simon fragt „dashboard“ →
   neues Feedback mit anzeigen. Im Datenschutz unter Abschnitt 2 genannt.
-- **Flüssige Abläufe (26.12.2026):** Fenster per Übergang (`fl-start`/`closing` in `openModal`/`closeModal`, Stil-Block
+- **Flüssige Abläufe (26.12.2026; live im Web, iPhone mit 1.5):** Fenster per Übergang (`fl-start`/`closing` in `openModal`/`closeModal`, Stil-Block
   `#fluessig`) – mitten im Schließen wieder öffnen dreht um. Am Handy (≤600 px) Fenster als **Blatt von unten**, oben
   anfassen + nach unten wischen schließt (Schwung zählt; mit Eingaben erst nachfragen). Rückfrage-Fenster bleibt mittig.
   Seitenmenü gleitet per `transform`, Hintergrund blendet weich; Knöpfe geben beim Drücken nach; Meldungen blenden aus.

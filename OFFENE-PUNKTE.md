@@ -22,7 +22,8 @@ Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweilig
 6. [ ] **Support-Mail** support@planory.at mit Zoho (`SUPPORT-MAIL-ZOHO.md`, 30 Min.) → Claude Bescheid geben
        (stellt Website/Impressum/AGB/App-Store um + Bestätigungs-Mails mit Absender „Planory“).
 7. [ ] **Anmelden mit Apple/Google** einrichten (`ANMELDUNG-APPLE-GOOGLE.md`, 45 Min.) → testen → Claude stellt live.
-8. [ ] **Instagram**: planory.at in die Bio, Konto auf „Business“, Posting-Plan `marketing/INSTAGRAM-PLAN.md` (2× pro Woche).
+8. [ ] **Instagram vom Privatkonto trennen + Meta Ads** (`INSTAGRAM-META.md`, ca. 45 Min.; braucht zuerst Punkt 6 Support-Mail).
+       Danach: planory.at in die Bio, Konto auf „Business“, Posting-Plan `marketing/INSTAGRAM-PLAN.md` (2× pro Woche).
        Instagram-Namen an Claude (kommt auf die Website).
 9. [ ] **App Store Connect → Vereinbarungen**: prüfen, ob du im „App Store Small Business Program“ bist (15 % statt 30 % Provision).
 
