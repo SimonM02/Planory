@@ -3,9 +3,11 @@
 Stand 26.12.2026. Die Hilfe-Seiten von Meta ließen sich nicht direkt öffnen – Menünamen können leicht abweichen.
 Bei Unklarheit Screenshot an Claude.
 
-**Wichtig vorab:** In Meta Ads oben den privaten Namen zu sehen ist normal. Das private Facebook-Profil ist nur der
-„Schlüssel“ zur Verwaltung. In der Werbung selbst steht nur Planory. Kein zweites (falsches) Facebook-Profil anlegen –
-Meta kann das sperren.
+**Warum immer das Privatkonto kommt (Screenshot Simon, 26.12.2026):** Der Browser ist bei Instagram als privates Konto
+(simon__moser) angemeldet, und Meta Ads übernimmt diese Anmeldung. Man kann sich dort aber auch direkt mit dem
+**Planory-Instagram** anmelden – ein privates Facebook-Profil ist dafür nicht zwingend nötig.
+Lösung: eigenes Chrome-Profil „Planory“ (Chrome → Profilbild oben rechts → Profil hinzufügen). Dort nur Planory anmelden,
+dann vermischt sich nichts mehr. Kein zweites (falsches) Facebook-Profil anlegen – Meta kann das sperren.
 
 ## Teil 1 – Support-Mail (zuerst!)
 `SUPPORT-MAIL-ZOHO.md` durchgehen, bis eine Testmail an support@planory.at ankommt.
@@ -24,7 +26,8 @@ Kontenübersicht → **Konten** → Planory → **Entfernen**.
 ⚠️ „Entfernen“ trennt nur. Nicht „Konto löschen“ oder „deaktivieren“ wählen!
 
 ## Teil 4 – Unternehmenskonto für Werbung
-1. Am Computer business.facebook.com öffnen, mit dem privaten Facebook-Profil anmelden.
+1. Im Chrome-Profil „Planory“ business.facebook.com öffnen → **Mit Instagram anmelden** → Planory-Benutzername + Passwort.
+   Oben prüfen, dass Planory steht und nicht simon__moser. Verlangt Meta an einer Stelle doch ein Facebook-Profil: Screenshot an Claude.
 2. **Business-Portfolio** „Planory“ anlegen, E-Mail support@planory.at.
 3. Unter Einstellungen → Konten hinzufügen:
    - **Facebook-Seite** „Planory“ (neu anlegen, falls es keine gibt)
