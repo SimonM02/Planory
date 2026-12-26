@@ -30,4 +30,5 @@ Simon: Design und Animation dieser Fassung behalten, Serien-Infos einbauen. Jetz
 - Schluss: „Dein Budget. Immer im Blick.“, „▶ Als Nächstes: Rechnung scannen“, Knopf „Jetzt Planory testen“, „Im App Store und im Web verfügbar“, planory.at.
 - Ton: `sound.cjs` (Effekte) + Serien-Musik `../serie/musik/close-up.mp3` (Mixkit ID 1167, nicht im Repo). Mischung: Musik −17 LUFS, Effekte −26 LUFS, −0,6 dB, Limiter 0,72, 2 s Ausblenden → ca. −15 LUFS.
 - Rendern: `REEL_PAGE=marketing/motion/budget.html REEL_DUR=19 node marketing/reel/render.cjs full <ordner> 2`, dann ffmpeg `tmix=frames=2`, `-crf 20 -maxrate 9M -bufsize 18M`.
-
+- **Werbe-Fassung** `budget-werbung.mp4` (16 s): `budget.html?werbung=1` ohne Titelbild und ohne „Als Nächstes“; Ton `WERBUNG=1 node sound.cjs`.
+  Rendern aus dem Repo-Ordner: `python3 -m http.server 8765`, dann `REEL_PAGE='marketing/motion/budget.html?werbung=1' REEL_DUR=16 …`.

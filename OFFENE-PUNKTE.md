@@ -24,7 +24,7 @@ Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweilig
 7. [ ] **Anmelden mit Apple/Google** einrichten (`ANMELDUNG-APPLE-GOOGLE.md`, 45 Min.) → testen → Claude stellt live.
 8. [ ] **Instagram vom Privatkonto trennen + Meta Ads** (`INSTAGRAM-META.md`, ca. 45 Min.; braucht zuerst Punkt 6 Support-Mail).
        Danach: planory.at in die Bio, Konto auf „Business“, Posting-Plan `marketing/INSTAGRAM-PLAN.md` (2× pro Woche).
-       Instagram-Namen an Claude (kommt auf die Website).
+       Instagram-Name: **planory_bauassistent** (kommt mit der nächsten Website-Änderung auf die Website).
 9. [ ] **App Store Connect → Vereinbarungen**: prüfen, ob du im „App Store Small Business Program“ bist (15 % statt 30 % Provision).
 
 **Block 3 – Jänner**
@@ -32,7 +32,7 @@ Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweilig
         Stripe-Knopftext, Ratgeber + Excel-Vorlage. Vorher Auftragsverarbeitungsverträge (Anthropic, Supabase, Vercel, Stripe,
         RevenueCat, Apple, GitHub) herunterladen und ablegen.
 11. [ ] **OÖN**: `marketing/oen-2027/TEXTE.md` durchlesen, eigenes Foto (300 dpi). Abgabe online bis **23.02.**, Print bis **01.03., 12 Uhr**.
-12. [ ] **Erste kleine Werbung**: einen guten Instagram-Beitrag mit 5 €/Tag für 1 Woche bewerben (Österreich, 25–45, Interessen Hausbau/Eigenheim).
+12. [ ] **Werbung:** Instagram zuerst (5 €/Tag, 7 Tage, `marketing/werbung/instagram-jaenner-2027.md`), nach 7 Tagen Screenshot an Claude zum Auswerten. Danach **Facebook-Seite „Planory“** anlegen und auf beiden werben (`INSTAGRAM-META.md`).
 
 **Bewusst nicht (Simon 26.12.2026, aus App-Tipp-Videos):** Login-/Start-Umbau, Demo offen, Gastmodus, längeres Onboarding, Erste-Schritte-Liste, Absprung-Messung, Knopf-Animationen, Store-Bilder, 10-s-Video.
 

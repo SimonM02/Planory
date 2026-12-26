@@ -75,6 +75,9 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   bei Bildern ein Lade-Kreis). Nachgerüstet: Bild groß ansehen (Lightbox, allgemein über `_lbLadeKreis`), Plan
   vergrößern, Abo in der App kaufen/wiederherstellen, PDF in der App speichern/teilen (ab 0,4 s), Apple/Google-Anmeldung
   („Weiterleitung…“). Neue Funktionen mit Wartezeit bekommen das von Anfang an.
+- **Werbung (Simon, 26.12.2026):** Zuerst nur Instagram (planory_bauassistent), Facebook später. Bisher: Reel 17.11. € 0,26 je
+  Klick (123 Klicks), Beitrag 26.10. € 0,40 (62). Jede Werbung bekommt einen eigenen Link mit `utm_campaign`, die Kampagne
+  steht dann bei der Anmeldung im Konto (`herkunft.kampagne`). Einstellungen: `marketing/werbung/instagram-jaenner-2027.md`.
 - **Ablauf „Tipps aus Videos“ (Simon, 26.12.2026 – künftig wieder so):** 1) Simon legt Videos am Windows-Laptop in den Ordner
   „Icloud Videos APP“ und lässt sie dort in der Claude-App (Tab Code, Computer statt Cloud) auswerten; YouTube reicht als Link.
   2) Er kopiert die Tipp-Liste in den Planory-Chat. 3) Claude prüft jeden Tipp gegen den echten Code (umgesetzt / teilweise /

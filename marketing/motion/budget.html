@@ -127,7 +127,10 @@ const io3 = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * 
 const back = x => { x = cl(x); const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const eur = v => '€ ' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const set = (id, o, y = 0, x = 0, s = 1, r = 0) => { const e = $(id); e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; };
-const U = 2 * Math.PI * 170, COVER = 2.4;
+// ?werbung=1 → Fassung für bezahlte Werbung: ohne Titelbild (Frage steht sofort da) und ohne „Als Nächstes“ (16 s statt 19 s)
+const WERBUNG = new URLSearchParams(location.search).get('werbung') === '1';
+const U = 2 * Math.PI * 170, COVER = WERBUNG ? -.6 : 2.4;
+if (WERBUNG) $('next').style.display = 'none';
 // Titelbild „PLANORY ERKLÄRT – BUDGET“ (auch Vorschaubild im Profil-Raster)
 function cover(T) {
   const on = T < COVER + .02; $('cv').style.visibility = on ? 'visible' : 'hidden'; if (!on) return;

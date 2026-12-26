@@ -39,3 +39,9 @@ Kontenübersicht → **Konten** → Planory → **Entfernen**.
 ## Einfacher Weg für die erste Werbung
 Nach Teil 3 auf **instagram.com im Browser** als Planory anmelden → Beitrag öffnen → **Beitrag bewerben**.
 Nicht in der iPhone-App bezahlen: Dort kommen laut Instagram bis zu 30 % Apple-Gebühr dazu, im Browser nicht.
+
+## Später: auch auf Facebook werben (Simon will das, nach der ersten Instagram-Werbung)
+1. Facebook-Seite „Planory“ anlegen: Zahnrad → Accounts → Pages → Add → Create a new Facebook Page (evtl. verlangt Meta
+   dafür ein echtes Facebook-Profil). Ohne Seite geht Werbung auf Facebook nach allem, was wir gefunden haben, nicht.
+2. Ads Manager → Create (nicht „Boost“) → Placements: „Advantage+ placements“ → Identity: Seite + Instagram Planory.
+3. URL parameters: `utm_source={{site_source_name}}&utm_medium=anzeige&utm_campaign=…` → Herkunft „fb“ bzw. „ig“.
