@@ -5446,6 +5446,30 @@ await scenario('Angebote-Filter: Status (offen, angenommen, abgelaufen), Kategor
   } finally { await d.ctx.close(); }
 });
 
+if (process.env.SHOT_FB) await scenario('Feedback/Flüssig-Screenshots (nur bei SHOT_FB)', async () => {
+  const dir = process.env.SHOT_FB;
+  const d = await boot();
+  try {
+    const p = d.page;
+    await p.waitForFunction(() => typeof openFeedback === 'function' && Array.isArray(state?.kosten), null, { timeout: 15000 });
+    await p.evaluate(() => { showPage('settings'); document.getElementById('s-feedback-btn').scrollIntoView({ block: 'center' }); });
+    await p.waitForTimeout(500);
+    await p.screenshot({ path: `${dir}/1-einstellungen.png` });
+    await p.evaluate(() => { openFeedback(); _fbArt('problem'); document.getElementById('fb-text').value = 'Beim Zeitplan würde ich gern …'; });
+    await p.waitForTimeout(600);
+    await p.screenshot({ path: `${dir}/2-feedback-blatt.png` });
+    await p.evaluate(() => { closeModal('modal-feedback'); });
+    await p.waitForTimeout(400);
+    await p.evaluate(() => { showPage('settings'); const b = document.getElementById('btn-sub-yearly') || document.getElementById('btn-stripe-upgrade'); if (b) { b.style.display = ''; b.closest('[style*="display:none"]')?.style && (b.closest('[style*="display:none"]').style.display = ''); b.scrollIntoView({ block: 'center' }); } });
+    await p.waitForTimeout(500);
+    await p.screenshot({ path: `${dir}/3-abo-knopf.png` });
+    await p.evaluate(async () => { await toggleMobileSidebar(); });
+    await p.waitForTimeout(500);
+    await p.screenshot({ path: `${dir}/4-menue.png` });
+    return '';
+  } finally { await d.ctx.close(); }
+});
+
 if (process.env.SHOT_UI) await scenario('Startseite/Zeitplan-Screenshots (nur bei SHOT_UI)', async () => {
   const dir = process.env.SHOT_UI;
   for (const [n, geraet] of [['handy', {}], ['computer', { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, isMobile: false, hasTouch: false }]]) {
