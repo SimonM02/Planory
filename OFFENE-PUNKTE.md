@@ -25,6 +25,8 @@ Alles Technische dahinter ist fertig – es fehlt nur dein Klick in den jeweilig
 8. [ ] **Instagram vom Privatkonto trennen + Meta Ads** (`INSTAGRAM-META.md`, ca. 45 Min.; braucht zuerst Punkt 6 Support-Mail).
        Danach: planory.at in die Bio, Konto auf „Business“, Posting-Plan `marketing/INSTAGRAM-PLAN.md` (2× pro Woche).
        Instagram-Name: **planory_bauassistent** (kommt mit der nächsten Website-Änderung auf die Website).
+   - [ ] **TikTok-Konto für Planory** anlegen (Unternehmenskonto, Link planory.at) und die Serie „Bau-Beichte“ posten: 3 Folgen pro Woche, Dateien und
+       Texte in `marketing/tiktok/PLAN.md`. Beim Hochladen „Deine Marke“ und „KI-generierter Inhalt“ einschalten.
 9. [ ] **App Store Connect → Vereinbarungen**: prüfen, ob du im „App Store Small Business Program“ bist (15 % statt 30 % Provision).
 
 **Block 3 – Jänner**
