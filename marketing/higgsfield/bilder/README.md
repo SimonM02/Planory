@@ -8,7 +8,7 @@ Je Motiv `-4x5.jpg` (Feed) und `-9x16.jpg` (Story/Reel), klein unten „KI-gener
 | rechnung-scannen | Rechnung auf Ziegelpalette fotografieren | Rechnung scannen | 3 · Rechnung abfotografieren |
 | paar-rohbau | Paar vor dem Rohbau, Abendsonne | Startseite | 2 · Paar schaut aufs Handy |
 | mittagspause | Mittagspause auf der Baustelle | Aufgaben | 7 bzw. eigener Text zu Aufgaben/Terminen |
-| baustelle-budget (nur 4x5, 30.12.2026) | Handy in der Hand vor dem Rohbau, Bauherr mit Helm von hinten | Budget | Beitragstext siehe Chat 30.12.; ohne Hinweis im Bild, darum bei Instagram das KI-Label einschalten |
+| baustelle-budget, baustelle-budget-hand (nur 4x5, 30.12.2026) | Handy in der Hand vor dem Rohbau, Bauherr mit Helm von hinten | Budget | Beitragstext siehe Chat 30.12.; ohne Hinweis im Bild, darum bei Instagram das KI-Label einschalten |
 | sofa-budget | Paar abends auf dem Sofa | Budget | 2 oder 5 (Vorher/Nachher) |
 
 Werkzeug (Scratchpad, nicht im Repo): OpenCV-Erkennung der hellen Bildschirmfläche, Homographie, Maske gegen Finger.
