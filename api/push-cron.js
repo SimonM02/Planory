@@ -11,7 +11,9 @@ export default async function handler(req, res) {
   const legacyHeader = req.headers['x-cron-secret'] || '';
   const token = authHeader.replace('Bearer ', '').trim();
 
-  if (cronSecret && token !== cronSecret && legacyHeader !== cronSecret) {
+  // Ohne gesetztes Secret nie offen durchlaufen lassen (sonst koennte jeder den Versand ausloesen).
+  if (!cronSecret) { console.error('CRON_SECRET fehlt – Aufruf abgelehnt.'); return res.status(500).json({ error: 'cron not configured' }); }
+  if (token !== cronSecret && legacyHeader !== cronSecret) {
     return res.status(401).json({ error: 'unauthorized' });
   }
 

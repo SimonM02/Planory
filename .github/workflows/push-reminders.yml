@@ -8,8 +8,7 @@ name: Push-Erinnerungen versenden
 #   GitHub -> Repo -> Settings -> Secrets and variables -> Actions -> New secret
 #     Name:  CRON_SECRET
 #     Wert:  derselbe Wert wie die Environment-Variable CRON_SECRET in Vercel
-#   (Wenn in Vercel KEIN CRON_SECRET gesetzt ist, laeuft es auch ohne Secret –
-#    dann ist der Endpunkt aber ungeschuetzt. Empfehlung: Secret setzen.)
+#   (Fehlt CRON_SECRET in Vercel, lehnt push-cron jeden Aufruf ab.)
 
 on:
   # PAUSIERT (03.08.2026): Der 15-Minuten-Zeitplan ist deaktiviert, bis der

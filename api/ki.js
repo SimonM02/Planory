@@ -3,11 +3,11 @@
 //    fremder Modelle ueber unseren Schluessel).
 //  - max_tokens serverseitig gedeckelt (Kostenschutz gegen Missbrauch),
 //    unabhaengig davon, was der Client schickt.
-//  - Login-Pruefung ueber REQUIRE_AUTH: solange false, sind Aufrufe auch ohne
-//    Token erlaubt (damit aeltere App-Versionen weiter funktionieren) – die
-//    Modell-/Token-Deckel schuetzen trotzdem vor teurem Missbrauch. Sobald
-//    v1.2 (schickt den Token) verbreitet ist: REQUIRE_AUTH = true -> harte
-//    Login-Pflicht, der Proxy ist dann komplett dicht.
+//  - Nur fuer angemeldete Planory-Konten: Token wird bei Supabase geprueft (_auth.js).
+//  - Nur von unseren eigenen Seiten und Apps aus dem Browser aufrufbar (CORS).
+//  - Grenze je Konto: 30 Anfragen pro Minute, 500 pro Tag (normale Nutzung liegt weit darunter).
+//  - Nur die Felder, die Planory braucht, gehen weiter (keine kostenpflichtigen Zusatz-Werkzeuge).
+import { nutzerAusToken } from './_auth.js';
 // Laengere Auswertungen (z. B. KI-Vergleich zweier Angebots-Versionen) brauchen mehr als die Standardzeit.
 export const config = { maxDuration: 60 };
 const ALLOWED_MODELS = new Set([
@@ -15,39 +15,46 @@ const ALLOWED_MODELS = new Set([
   'claude-haiku-4-5-20251001',
 ]);
 const MAX_TOKENS_CAP = 4096;
-const REQUIRE_AUTH = false; // -> true, sobald alle aktiven Clients den Token senden
+const ERLAUBT = new Set(['https://planory.at', 'https://www.planory.at', 'https://bauplan-weld.vercel.app',
+  'capacitor://localhost', 'ionic://localhost', 'https://localhost']);   // die letzten drei: iPhone- und Android-App
+const FELDER = ['model', 'max_tokens', 'temperature', 'system', 'messages'];
 const SUPA_URL = 'https://savrxykygruzyngttekl.supabase.co';
-// apikey fuer die Token-Pruefung: Service-Role ist auf Vercel gesetzt (wie in
-// delete-user/stripe). Nur serverseitig, nie im Client.
-const SUPA_APIKEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || '';
+export const PRO_MINUTE = 30, PRO_TAG = 500;
 
-async function verifyToken(token) {
-  if (!token) return null;
-  try {
-    const r = await fetch(`${SUPA_URL}/auth/v1/user`, {
-      headers: { Authorization: `Bearer ${token}`, apikey: SUPA_APIKEY },
-    });
-    if (!r.ok) return null;
-    const u = await r.json();
-    return u?.id ? u : null;
-  } catch (e) { return null; }
+// Zaehlt in der Datenbank (gilt fuer alle Server-Instanzen). Ist sie nicht erreichbar, zaehlt der Speicher
+// dieser Instanz weiter – die KI faellt also nicht aus, bleibt aber gebremst.
+const speicher = new Map();
+export async function imLimit(userId, jetzt = Date.now()) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (key) {
+    try {
+      const r = await fetch(`${SUPA_URL}/rest/v1/rpc/ki_anfrage_zaehlen`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, apikey: key },
+        body: JSON.stringify({ p_user: userId, p_minute: PRO_MINUTE, p_tag: PRO_TAG }) });
+      if (r.ok) { const j = await r.json(); if (typeof j === 'boolean') return j; }
+      else console.error('ki: Zaehler nicht verfuegbar', r.status);
+    } catch (e) { console.error('ki: Zaehler nicht erreichbar', e?.message); }
+  }
+  if (speicher.size > 5000) speicher.clear();
+  const alt = (speicher.get(userId) || []).filter(t => jetzt - t < 60000);
+  if (alt.length >= PRO_MINUTE) return false;
+  alt.push(jetzt); speicher.set(userId, alt); return true;
 }
+// Gleiche Form wie Fehler von Anthropic – die App zeigt error.message an.
+const fehler = (res, code, type, message) => res.status(code).json({ error: { type, message } });
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers.origin || '';
+  if (ERLAUBT.has(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  // Harte Login-Pflicht nur, wenn aktiviert (verhindert, dass alte App-Clients
-  // ohne Token ausgesperrt werden, solange REQUIRE_AUTH = false).
-  if (REQUIRE_AUTH) {
-    const token = (req.headers.authorization || '').replace('Bearer ', '').trim();
-    const user = await verifyToken(token);
-    if (!user) return res.status(401).json({ error: 'login required' });
-  }
+  const user = await nutzerAusToken(req.headers.authorization);
+  if (!user) return fehler(res, 401, 'login_required', 'Bitte neu anmelden, dann klappt die KI wieder.');
+  if (!(await imLimit(user.id))) return fehler(res, 429, 'rate_limit', 'Gerade zu viele KI-Anfragen – bitte in einer Minute nochmal versuchen.');
 
   try {
     const body = (typeof req.body === 'string') ? JSON.parse(req.body) : (req.body || {});
@@ -64,7 +71,7 @@ export default async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01'
       },
-      body: JSON.stringify(body)
+      body: JSON.stringify(Object.fromEntries(FELDER.filter(f => body[f] !== undefined).map(f => [f, body[f]])))
     });
 
     const data = await response.json();
