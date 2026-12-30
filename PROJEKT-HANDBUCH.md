@@ -86,7 +86,12 @@ Browser-Tests nie über `file://` (sonst Demo-Modus ohne Login).
   faster-whisper, vor dem Installieren fragen), Standbilder ansehen. Je Video: Dateiname, Thema, konkrete Tipps in
   Stichpunkten (nichts dazuerfinden), was am Bildschirm zu sehen ist, und ob die Aufnahme abgeschnitten ist. Am Ende alle
   Tipps ohne Doppelungen. Keine Videos ändern oder löschen.“
-- **TikTok-Serie „Bau-Beichte“ (Simon, 29.12.2026):** eigener, lustiger Zeichentrick-Stil nur für TikTok (Instagram bleibt seriöser). 20 Folgen mit
+- **Sicherheit der Server-Funktionen (30.12.2026, fertig am Dev-Branch, live erst nach Simons OK):** `api/ki.js` nur noch mit gültiger Anmeldung
+  (Token wird bei Supabase geprüft), nur von planory.at und den Apps aufrufbar, Grenze je Konto 30/Minute und 500/Tag (Tabelle `ki_nutzung`, Funktion
+  `ki_anfrage_zaehlen`, nur service_role), nur nötige Felder gehen an Anthropic. App-Versionen, die noch kein Token schicken (vor 1.2), können
+  die KI dann nicht mehr nutzen. `api/push-cron.js` lehnt ohne `CRON_SECRET` ab. Test: `node tests/ki-api.mjs`.
+  Schon vorher erledigt: Stripe-Webhook nur mit Signatur, Token-Prüfung in push-subscribe/stripe-checkout, `ki.js.js` gelöscht, nur ein Anon-Key.
+- **TikTok-Serie „Bau-Alltag“ (Simon, 29.12.2026; Ton am 30.12. glaubwürdiger, echtes iPhone-Format, schnellere Sprecherstimme):** eigener, lustiger Zeichentrick-Stil nur für TikTok (Instagram bleibt seriöser). 20 Folgen mit
   Sprecherstimme, Text im Bild und Geräuschen, jede für sich verständlich, Reihenfolge egal. Fix: viel Baustelle, in jeder Folge ein Satz, was Planory
   ist, gleicher Schluss „Dein ganzer Hausbau in einer App“. Figuren erfunden, App-Bilder echt. Alles dazu: `marketing/tiktok/PLAN.md`.
 - **App-Tipps aus TikToks (Simon, 26.12.2026):** 8 Videos „Tim Kater | Apps & KI“ geprüft. Umgesetzt: **Feedback-Knopf**,

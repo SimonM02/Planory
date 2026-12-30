@@ -7,13 +7,22 @@ from folgen import F, ENDE
 WH, AN, AUS = sys.argv[1:4]; wahl = sys.argv[4:] or list(F); H = Path(__file__).parent; SR = 24000
 M = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2, download_root=WH); os.makedirs(AUS, exist_ok=True)
 nur = lambda s: re.sub(r'[^a-zäöüß0-9]', '', s.lower())
-def flott(a, f=float(os.environ.get('TEMPO', 1.06))):  # etwas zügiger, Tonhöhe bleibt
+def flott(a, f=float(os.environ.get('TEMPO', 1.08))):  # etwas zügiger, Tonhöhe bleibt
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={f}', '-f', 'f32le', '-'], input=a.astype(np.float32).tobytes(), capture_output=True).stdout
     return np.frombuffer(r, np.float32).copy()
+def knapp(a, lang=float(os.environ.get('PAUSE', .16))):  # Sprechpausen über .22 s auf ,lang‘ kürzen
+    n = int(.01*SR); e = np.array([np.sqrt(np.mean(a[i:i+n]**2)) for i in range(0, len(a)-n, n)]); s = e < .012*max(1, np.abs(a).max()/.5); o = []; i = 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]: j += 1
+        t = a[i*n:j*n]
+        if s[i] and (j-i)*.01 > .22 and i > 0 and j < len(s): h = int(lang*SR/2); t = np.concatenate([t[:h]*np.linspace(1, .3, h), t[-h:]*np.linspace(.3, 1, h)])
+        o.append(t); i = j
+    return np.concatenate(o+[a[len(s)*n:]]).astype(np.float32)
 def lies(p):
     w = wave.open(p); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)/32768; r = w.getframerate(); w.close()
     if r != SR: a = np.interp(np.arange(0, len(a), r/SR), np.arange(len(a)), a).astype(np.float32)
-    a = flott(a); l = np.where(np.abs(a) > .015)[0]; a = a[max(0, l[0]-int(.05*SR)):l[-1]+int(.08*SR)]
+    a = knapp(flott(a)); l = np.where(np.abs(a) > .015)[0]; a = a[max(0, l[0]-int(.05*SR)):l[-1]+int(.08*SR)]
     return a/np.sqrt(np.mean(a[np.abs(a) > .02]**2))*.1
 def karte(a, soll):  # Zeichen im Text → Sekunde in der Aufnahme
     b = np.interp(np.arange(0, len(a), SR/16000), np.arange(len(a)), a).astype(np.float32); ist = ''; zt = []; roh = []

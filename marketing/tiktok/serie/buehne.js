@@ -65,7 +65,7 @@ const kopfhand=(t,typ='ich')=>arm([300,430,420,330,262,120],TYP[typ].kl,1,TYP[ty
 
 // ───────── Requisiten ─────────
 const rechnung=(b='15.168 €',ti='RECHNUNG',f='#24507A')=>`<path d="M-150-205H112L150-167V205H-150z" fill="#fff" ${ok(11)}/><path d="M-144-199H110L144-165V-128H-144z" fill="${f}"/>`+T(-4,-150,40,ti,'#fff')+L('M-112-86H60M-112-48H86M-112-10H30M-112 28H70','#C2C7CF',11)+L('M-112 70H112','#16191F',5)+T(0,136,58,b);
-const handyL=(i,s=1)=>`<rect x="-250" y="-480" width="500" height="960" rx="74" fill="${I}"/><rect x="-222" y="-448" width="444" height="896" rx="50" fill="#fff"/><rect x="-70" y="-430" width="140" height="34" rx="17" fill="${I}"/>`+i;
+const handyL=(i,s=1)=>`<rect x="-234" y="-484" width="468" height="968" rx="78" fill="${I}"/><rect x="-240" y="-250" width="10" height="70" rx="4" fill="${I}"/><rect x="230" y="-230" width="10" height="110" rx="4" fill="${I}"/><rect x="-216" y="-466" width="432" height="932" rx="60" fill="#fff"/><rect x="-66" y="-450" width="132" height="38" rx="19" fill="${I}"/>`+i;
 const blase=(x,y,t,w,sp=1)=>G(x,y,P(`M${-w/2}-70Q${-w/2}-96 ${-w/2+30}-96H${w/2-30}Q${w/2}-96 ${w/2}-70V40Q${w/2} 70 ${w/2-30} 70H${sp>0?20:-40}L${sp*-40} 130L${sp>0?-40:40} 70H${-w/2+30}Q${-w/2} 70 ${-w/2} 40z`,'#fff',11)+T(0,18,74,t));
 const schild=(t,b,f=OR)=>{let s=`<rect x="${-b/2}" y="-90" width="${b}" height="180" rx="14" fill="${f}" ${ok(11)}/>`;return s+t};
 const staub=(t,t0,x,y,n=9,c='#D8D4C8')=>{const u=t-t0;if(u<0||u>.8)return'';let s='';for(let i=0;i<n;i++){const a=i/n*2*PI+z(i)*.6,d=aus(u/.8)*(130+z(i+3)*110);s+=`<circle cx="${x+C(a)*d}" cy="${y+S(a)*d*.6}" r="${(26+z(i+7)*26)*(1-u/.9)}" fill="${c}" opacity="${(1-u/.8)*.9}"/>`}return s};
