@@ -165,9 +165,11 @@ Der Grundriss war auf der Pizzaschachtel 🍕 Wo steht euer Hausbau überall?
 ## Technik (`serie/`)
 - `folgen.py` Drehbücher · `sprechen.py` Stimmen + Zeitplan (`daten/`) · `buehne.js` Figuren und Baustelle · `requisiten.js` · `szenen.js` Bilder je Satz ·
   `film.js` Ablauf, App-Szene, Schluss · `screens.mjs` + `screens-folgen.mjs` echte App-Bilder · `geraeusche.py` + `ton.py` Ton · `rendern.cjs`.
-- Stimmen: Piper „Thorsten“ (high und emotional) und „Kerstin“, alle CC0, also für Werbung frei. Modelle von Hugging Face (`rhasspy/piper-voices`), nicht im
-  Repo. Schreibweisen für die Aussprache: „Planori“, „Äpp“, „Büdschee“.
-- Ablauf: `python3 sprechen.py <stimmen> <whisper> <wav>` → `python3 pause.py <wav>` → `node screens.mjs` → Server im Projektordner (`python3 -m http.server 8765`) →
-  `node rendern.cjs film <folge> <datei>` → `python3 ton.py <wav> <ton>` → `bash fertig.sh <film> <ton>`.
+- Stimmen: **Qwen3-TTS 1.7B** (Apache 2.0, für Werbung frei), Erzähler = „Stimme C“ (Wahl von Simon, 30.12.2026; Vorlage `stimme/ich-b.wav`). Figuren nach
+  Beschreibung in `stimmen.py`. Die Sätze werden am Stück erzählt, nicht einzeln vorgelesen. **„Planory“ englisch** (plænəri, wie „memory“): im Skript „Plannory“.
+- Ablauf: `stimmen.py` (Aufnahmen, eigene Python-Umgebung mit `qwen-tts`) → `python3 schnitt.py <whisper> <aufnahmen> <wav>` (schneidet, legt Texte, Bilder und
+  Geräusche auf die Wörter, zeigt je Satz die Erkennungsquote) → `node screens.mjs` nur bei neuen App-Bildern → Server im Projektordner
+  (`python3 -m http.server 8765`) → `node rendern.cjs film <folge> <datei>` → `python3 ton.py <wav> <ton>` → `bash fertig.sh <film> <ton>`.
+- `takt/` = Zeiten, für die `szenen.js` und `geraeusche.py` geschrieben sind. Neue Stimmen werden automatisch darauf umgerechnet.
 - Neue Folge: Eintrag in `folgen.py`, `szenen.js`, `geraeusche.py`, bei Bedarf ein App-Bild in `screens-folgen.mjs`.
 - `waschmaschine/` ist das erste Probevideo (alter Aufbau, `probevideo.mp4`), Folge 01 der Serie ersetzt es.

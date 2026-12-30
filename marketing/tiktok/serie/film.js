@@ -22,10 +22,11 @@ function schluss(t,u){let s=kamera(bau(t,{h:'nacht',kx:210,hx:660,st:1}),1.02+.0
 let seite='';function texte(t){let f=null;for(const z of D.zeilen)z.cap.forEach((s,i)=>{const a=s[0][0]-.03,b=i+1<z.cap.length?z.cap[i+1][0][0]-.03:(ORD[ORD.indexOf(z)+1]?.start??D.ende)-.06;if(t>=a&&t<b)f=[z.id+i,s,ORD.indexOf(z)*3+i]});
   if(t<D.zeilen[0].start+.02&&!f)f=['a0',D.zeilen[0].cap[0],0];const k=f?f[0]:'';if(k!==seite){seite=k;$('cap').innerHTML=f?f[1].map(z=>`<div class="kw"><div class="kl">${z[1]}</div></div>`).join(''):''}if(!f)return;
   [...$('cap').children].forEach((e,i)=>{const p=k==='a0'?1:pop(sg(t,f[1][i][0],f[1][i][0]+.18)),b=e.firstChild.offsetWidth,r=(i?1.4:-1.7)*(f[2]%2?1:-1);e.style.transform=`rotate(${r}deg) scale(${p*Math.min(1,1000/b)})`;e.style.opacity=p>0?1:0})}
+function takt(z,u){const a=z.anker;if(!a||u<.1)return u;const v=u-.1;for(let i=1;i<a.length;i++)if(v<=a[i][0]||i===a.length-1){const [x,y]=a[i-1],[p,q]=a[i];return .1+y+(v-x)*(q-y)/(p-x)}return u}
 function zeichne(t){const zs=D.zeilen;let i=0;zs.forEach((z,n)=>{if(t>=z.start-.1)i=n});const z=zs[i],u=t-(z.start-.1),d=(zs[i+1]?.start??D.ende)-z.start,e=D.env[Math.floor(t*30)]||0;$('ri').innerHTML='';$('bl').style.opacity=0;
   if(z.id!=='x'&&z.id!=='g')$('ph').style.display='none';$('ma').style.display=z.id==='x'||z.id==='z'?'none':'';let s='';const A=SZ[FO];
   const wer=n=>({ich:/^ich/,frau:/frau/,opa:/opa/,max:/max/,smutter:/smutter/}[n]||/chef/).test(z.stimme)?e:0;
-  if(z.id==='x')s=kran_szene(t,u,d);else if(z.id==='g')s=app_szene(t,u,A.g,d);else if(z.id==='z')s=schluss(t,u);else s=A[z.id](t,u,wer,d,k=>zs.find(q=>q.id===k).start-.1);
+  if(z.id==='x')s=kran_szene(t,u,d);else if(z.id==='g')s=app_szene(t,takt(z,u),A.g,d);else if(z.id==='z')s=schluss(t,u);else s=A[z.id](t,takt(z,u),wer,d,k=>zs.find(q=>q.id===k).start-.1);
   $('v').innerHTML=s;texte(t)}
 window.render=t=>zeichne(Math.min(t,D.ende-.001));
 Promise.all([fetch('daten/'+FO+'.json').then(r=>r.json()),fetch('../../Marketing_Assets/1_Branding/Planory_Logo.svg').then(r=>r.text()),document.fonts.load('800 80px A'),document.fonts.load('900 80px A')]).then(async([d,l])=>{D=d;ORD=d.zeilen;window.DAUER=d.ende;logo=`<svg x="-100" y="-100" width="200" height="200" style="position:static" ${l.slice(l.indexOf('<svg')+4)}`;

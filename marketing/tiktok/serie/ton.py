@@ -45,7 +45,9 @@ def folge(fo,von,zu):
     def put(b,t,x,g=1):
         i=max(0,int(t*SR)); x=x[:max(0,N-i)]; b[i:i+len(x)]+=x*g
     ids=list(P)
-    for k,o,name,dau,g in G[fo]: put(fx,P[k]-.1+o,K[name](dau or max(.3,P[ids[ids.index(k)+1]]-P[k]-o)),g)
+    an={z['id']:z.get('anker') or [[0,0],[9,9]] for z in d['zeilen']}; neu=lambda k,o:o if o<.1 else .1+float(np.interp(o-.1,[q[1] for q in an[k]],[q[0] for q in an[k]]))
+    for k,o,name,dau,g in G[fo]:
+        o=neu(k,o); put(fx,P[k]-.1+o,K[name](dau or max(.3,P[ids[ids.index(k)+1]]-P[k]-o)),g)
     for i in ids[1:]:
         if i not in 'xgz': put(fx,P[i]-.14,wusch(.2),.13)
     x=P['x']-.1; put(fx,x,K['motor'](.9),.16); put(fx,x+.62,bums(.4),.5); put(fx,x+.72,glocke(1047,.9),.16)
