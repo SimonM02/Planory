@@ -8,7 +8,7 @@ function kran_szene(t,u,d){ // Planory schwebt am Kranhaken ein
   const im=$('si').firstChild,da=sg(u,1,1.25);im.style.display='';im.style.opacity=da;im.style.transform='none';
   let r=da<1?G(540,y+470,`<g transform="rotate(${w})" opacity="${1-da}">`+G(0,-20,logo,1.5*pop(sg(u,.35,.7)))+T(0,240,124,'Planory',I,`opacity="${sg(u,.5,.7)}"`)+'</g>'):'';
   KA.forEach((k,i)=>r+=tile([215,850,225,840][i],[900,1030,1290,1420][i],k[0],k[1],pop(sg(u,1.1+i*.17,1.36+i*.17)),[-5,4,5,-4][i]+S(t*2+i)*1.2));$('ri').innerHTML=r;return s}
-let letzt='';function bildschirm(l,t,zoom){const k=l.map(x=>x[0]).join();if(k!==letzt){letzt=k;$('si').innerHTML=l.map((x,i)=>`<img src="${x[0].includes('/')?x[0]:'screens/'+x[0]+'.png'}" style="display:none">`).join('')}}
+let letzt='';function bildschirm(l,t,zoom){const k=l.map(x=>x[0]).join();if(k!==letzt){letzt=k;$('si').innerHTML=l.map((x,i)=>`<img src="${x[0].includes('/')?x[0]:'screens/'+x[0]+'.png'}" decoding="sync" style="display:none">`).join('')}}
 // Funktion: bild=[Name, ab (s), Bild-Ausschnitt oben 0..1, Zoom], ring=[ab, x, y, rx, ry (0..1 vom Bild), bis]
 function app_szene(t,u,a,d){const l=a.bild;bildschirm(l,t);$('ph').style.display='';const p=aus(u/.4);$('ph').style.transform=`translateY(${(1-p)*300}px) rotate(${(1-p)*4+S(t*1.3)*.5}deg) scale(${.94+.06*p})`;
   let n=0;l.forEach((b,i)=>{if(u>=b[1])n=i});const im=$('si').children;const H=692*1688/780;let yy=0,zz=1,ox=.5;for(let i=0;i<im.length;i++){const b=l[i],an=i===n||(i===n-1&&u<l[n][1]+.28);im[i].style.display=an?'':'none';if(!an)continue;const e=i===n?io(sg(u,b[1],b[1]+.28)):1;const v=b[4]!=null?io(sg(u,b[4],b[4]+.5)):0,oy=mix(b[2]||0,b[5]??(b[2]||0),v),zo=b[3]||1;im[i].style.zIndex=i;im[i].style.transformOrigin=(b[7]??.5)*100+'% 0';im[i].style.transform=`translateY(${-oy*H*zo+(i===n&&n>0&&!b[6]?(1-e)*1300:0)}px) scale(${zo})`;im[i].style.opacity=b[6]?e:1;if(i===n){yy=oy;zz=zo;ox=b[7]??.5}}
@@ -22,11 +22,11 @@ function schluss(t,u){let s=kamera(bau(t,{h:'nacht',kx:210,hx:660,st:1}),1.02+.0
 let seite='';function texte(t){let f=null;for(const z of D.zeilen)z.cap.forEach((s,i)=>{const a=s[0][0]-.03,b=i+1<z.cap.length?z.cap[i+1][0][0]-.03:(ORD[ORD.indexOf(z)+1]?.start??D.ende)-.06;if(t>=a&&t<b)f=[z.id+i,s,ORD.indexOf(z)*3+i]});
   if(t<D.zeilen[0].start+.02&&!f)f=['a0',D.zeilen[0].cap[0],0];const k=f?f[0]:'';if(k!==seite){seite=k;$('cap').innerHTML=f?f[1].map(z=>`<div class="kw"><div class="kl">${z[1]}</div></div>`).join(''):''}if(!f)return;
   [...$('cap').children].forEach((e,i)=>{const p=k==='a0'?1:pop(sg(t,f[1][i][0],f[1][i][0]+.18)),b=e.firstChild.offsetWidth,r=(i?1.4:-1.7)*(f[2]%2?1:-1);e.style.transform=`rotate(${r}deg) scale(${p*Math.min(1,1000/b)})`;e.style.opacity=p>0?1:0})}
-function takt(z,u){const a=z.anker;if(!a||u<.1)return u;const v=u-.1;for(let i=1;i<a.length;i++)if(v<=a[i][0]||i===a.length-1){const [x,y]=a[i-1],[p,q]=a[i];return .1+y+(v-x)*(q-y)/(p-x)}return u}
 function zeichne(t){const zs=D.zeilen;let i=0;zs.forEach((z,n)=>{if(t>=z.start-.1)i=n});const z=zs[i],u=t-(z.start-.1),d=(zs[i+1]?.start??D.ende)-z.start,e=D.env[Math.floor(t*30)]||0;$('ri').innerHTML='';$('bl').style.opacity=0;
   if(z.id!=='x'&&z.id!=='g')$('ph').style.display='none';$('ma').style.display=z.id==='x'||z.id==='z'?'none':'';let s='';const A=SZ[FO];
+  const k=(n,p=0)=>(z.cap.flat()[n]?.[0]??z.start)-z.start+.1+p; // Beginn der n-ten Einblendung in Szenenzeit
   const wer=n=>({ich:/^ich/,frau:/frau/,opa:/opa/,max:/max/,smutter:/smutter/}[n]||/chef/).test(z.stimme)?e:0;
-  if(z.id==='x')s=kran_szene(t,u,d);else if(z.id==='g')s=app_szene(t,takt(z,u),A.g,d);else if(z.id==='z')s=schluss(t,u);else s=A[z.id](t,takt(z,u),wer,d,k=>zs.find(q=>q.id===k).start-.1);
+  if(z.id==='x')s=kran_szene(t,u,d);else if(z.id==='g')s=app_szene(t,u,typeof A.g==='function'?A.g(k,d):A.g,d);else if(z.id==='z')s=schluss(t,u);else s=A[z.id](t,u,wer,d,k);
   $('v').innerHTML=s;texte(t)}
 window.render=t=>zeichne(Math.min(t,D.ende-.001));
 Promise.all([fetch('daten/'+FO+'.json').then(r=>r.json()),fetch('../../Marketing_Assets/1_Branding/Planory_Logo.svg').then(r=>r.text()),document.fonts.load('800 80px A'),document.fonts.load('900 80px A')]).then(async([d,l])=>{D=d;ORD=d.zeilen;window.DAUER=d.ende;logo=`<svg x="-100" y="-100" width="200" height="200" style="position:static" ${l.slice(l.indexOf('<svg')+4)}`;

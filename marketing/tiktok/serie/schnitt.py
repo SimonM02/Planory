@@ -51,12 +51,6 @@ for fo in wahl:
             plan.append(dict(id=i, start=round(t+g[n]+(.03 if n else 0), 3), dauer=round(g[n+1]-g[n], 3), stimme=z[1], cap=cap)); c += len(texte[n])
         letzt = ids[-1]; pause = (.62 if fo.startswith('18') else .45) if letzt == 'p' else .3 if letzt == 'g' else .22 if zeilen[letzt][1].startswith('ich') else .3
         ton += [a, np.zeros(int(pause*SR), np.float32)]; t += len(a)/SR+pause
-    alt = json.load(open(H/'takt'/f'{fo}.json')); ge = t+.6
-    for n, z in enumerate(plan):  # Anker neu ↔ alt: Bilder und Geräusche bleiben auf den Wörtern
-        o = next(q for q in alt['zeilen'] if q['id'] == z['id']); m = alt['zeilen'].index(o); oe = alt['zeilen'][m+1]['start'] if m+1 < len(alt['zeilen']) else alt['ende']; ne = plan[n+1]['start'] if n+1 < len(plan) else ge
-        an = [[0, 0]]; rn = [r[0]-z['start'] for s in z['cap'] for r in s][1:]; ro = [r-o['start'] for s in o['cap'] for r in s][1:]
-        if len(rn) == len(ro): an += [[round(a, 3), round(b, 3)] for a, b in zip(rn, ro) if a > .1 and b > .1]
-        an.append([round(ne-z['start'], 3), round(oe-o['start'], 3)]); z['anker'] = [q for i, q in enumerate(an) if i == 0 or (q[0] > an[i-1][0]+.02 and q[1] > an[i-1][1]+.02)]
     x = np.concatenate(ton+[np.zeros(int(.9*SR), np.float32)]); ende = len(x)/SR
     env = [round(float(np.sqrt(np.mean(x[int(i/30*SR):int((i+1)/30*SR)]**2)))*9, 2) for i in range(int(ende*30))]
     json.dump(dict(folge=fo, ende=round(ende, 3), zeilen=plan, env=env, pause=1), open(H/'daten'/f'{fo}.json', 'w'), ensure_ascii=False)

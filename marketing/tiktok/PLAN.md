@@ -1,17 +1,31 @@
-# TikTok-Serie „Bau-Beichte“
+# TikTok-Serie „Bau-Alltag“ (vorher „Bau-Beichte“)
 
-**Idee (Simon, 29.12.2026):** Jede Funktion wird mit einer kleinen Geschichte gezeigt. Lauter und lustiger als Instagram, Hauptsache
-Aufmerksamkeit. 20 Folgen, jede für sich verständlich, **Reihenfolge egal** (darum keine Nummer im Bild). Alles spielt auf der Baustelle.
+**Idee (Simon, 29.12.2026):** Jede Funktion wird mit einer kleinen Geschichte gezeigt, 20 Folgen, Reihenfolge egal, viel Baustelle.
+**Ton (Simon, 30.12.2026):** nicht zu weit weg vom echten Sinn und nicht unseriös. Also: echtes Problem am Bau, das jede:r kennt → was es kostet →
+Planory → Funktion → was man davon hat. Schmunzeln ja, Klamauk nein (kein Eislaufplatz, kein Faxgerät im Fundament).
+**Stand:** Muster 02, 03 und 14 in `muster/`. Die 20 Videos in `serie/*.mp4` und die Beitragstexte unten sind noch die alte Fassung und werden ersetzt.
 
-## Bauplan je Folge (16–27 s, 1080 × 1920)
-1. **Panne im ersten Satz**, sofort im Bild. Kein Titelbild, kein Logo, nur das kleine Schild „BAU-BEICHTE“.
-2. Es wird schlimmer oder peinlich.
-3. **Erklärsatz, in jeder Folge:** „Seitdem haben wir / Dafür gibt es Planory, die App für den Hausbau.“ Planory schwebt am Kranhaken ein.
-4. Die Funktion mit echten App-Bildern (erfundenes Projekt „Einfamilienhaus Wieser“).
-5. Letzter Satz greift den Anfang auf. Dann immer der gleiche Schluss: „Dein ganzer Hausbau in einer App.“ + „Jetzt testen“.
-
-**Regeln:** erfundene Figuren und Firmen, nie „wahre Geschichte“ behaupten · App nur so zeigen, wie sie ist (Folge 17 geht nur am iPhone) ·
-oben Text, rechts und unten bleibt frei für die TikTok-Knöpfe.
+## Neue Geschichten
+- **01** Unsere Rechnung vom Elektriker war in der Waschmaschine. Fünfzehntausend Euro. Und die Bank braucht sie noch. Rechnung gleich fotografieren. Betrag, Firma und Datum trägt die App ein, und das Original bleibt gespeichert. So geht keine Rechnung mehr verloren.
+- **02** Wir haben beim Bohren die Wasserleitung erwischt. Zwei Zentimeter weiter links, und nichts wäre passiert. So war der halbe Rohbau nass. Im Plan markierst du Wasser, Strom und Heizung, bevor die Wand zu ist. Vor dem nächsten Loch schauen wir zuerst nach.
+- **03** Das Angebot für die Fenster war achttausend Euro billiger. Wir haben sofort unterschrieben. Einbauen? Das steht da nicht drin. Zwei Angebote auswählen, und du siehst, was im einen fehlt. Mit Einbau war das günstige Angebot am Ende das teurere.
+- **04** Sechs Helfer haben für Samstag zugesagt. Gekommen ist nur der Opa. Und um acht kommt der Beton. Du siehst schon vorher, wer kommt und wie viele Helfer noch fehlen. Jetzt wissen wir am Donnerstag, ob der Samstag klappt.
+- **05** Der Installateur hat auf mein Handy geschaut. Und gesehen, wie viel Geld wir noch haben. Da geht sich ja noch das teurere Modell aus. Ein Tipp, und alle Beträge sind ausgeblendet. So kannst du die App herzeigen, ohne dein Budget zu verraten.
+- **06** Dieser eine Tag hat uns dreihundert Euro gekostet. Zwei Prozent Skonto, zahlbar bis gestern. Die Rechnung ist im Auto gelegen. Die App erinnert dich, bevor die Skonto-Frist abläuft. Bei einem ganzen Haus kommt da ganz schön was zusammen.
+- **07** Wir hätten die Fenster fast zweimal bezahlt. Ich hab die Rechnung eingetragen. Meine Frau auch. Die fragt sofort nach: Gibt es diese Rechnung schon? So fällt es auf, bevor zweimal überwiesen wird.
+- **08** War das Salbeigrün fürs Schlafzimmer oder fürs Bad? Der Maler steht schon da, und keiner weiß es mehr. Ausgemacht war es irgendwo im Chat. Jede Entscheidung als Notiz, für beide am Handy. Einmal nachschauen, und der Maler kann anfangen.
+- **09** Ich hab meiner Frau gesagt: Bei den Kosten liegen wir gut. Nachgeschaut hab ich zuletzt im März. Geplant, ausgegeben, noch übrig. Alles auf einen Blick. Jetzt weiß ich es, bevor sie fragt.
+- **10** Nächsten Montag kommt der Estrich. Und am selben Montag die Küche. Nur muss der Estrich vorher wochenlang trocknen. Alle Bauphasen auf einen Blick, mit Erinnerung vor jedem Termin. Die Küche kommt jetzt sechs Wochen später.
+- **11** Wer hat eigentlich den Kran abbestellt? Ich dachte, du machst das! Und ich dachte, du! Der Kran steht noch da. Vierhundert Euro pro Tag. Bei jeder Aufgabe steht, wer sie macht und bis wann. Jetzt muss keiner mehr raten.
+- **12** Die Baufirma sagt, es hat zwei Wochen nur geregnet. In unserem Bautagebuch steht: Sonne, achtundzwanzig Grad. Mit Foto von jedem Tag. Fotos, Wetter und Arbeitsstunden, jeden Tag festgehalten. Damit redet es sich gleich viel leichter.
+- **13** Bei der Übergabe haben wir gesagt: Alles perfekt. Beim Einziehen haben wir genauer hingeschaut. Kratzer im Fenster, Fleck an der Wand, Steckdose ohne Strom. Jeder Mangel mit Foto und Raum, bis er behoben ist. So geht bei der Übergabe nichts unter.
+- **14** Die Bank will alle Rechnungen vom Dach. Bis morgen. Unsere liegen in drei Ordnern, im Auto und im Baucontainer. Ein Tipp, und alle Belege vom Dach sind ein PDF. Noch am selben Abend war es bei der Bank.
+- **15** In der Nacht kam der erste Frost. Und in der Leitung am Bau war noch Wasser. In der Früh war das Rohr geplatzt. Aufgabe eintragen, Datum wählen, und du wirst rechtzeitig erinnert. Zehn Minuten Arbeit statt einem Wasserschaden.
+- **16** Am Bau rinnt das Wasser, und ich finde die Nummer vom Installateur nicht. Im Handy stehen Max, Max neu und Max Bau. Der Richtige war der dritte. Alle Firmen mit Gewerk und Nummer an einem Ort. Einmal tippen, und der Installateur ist dran.
+- **17** Das Angebot vom Baumeister kam per E-Mail. Drei Wochen später haben wir es gesucht. Eine Stunde lang. Am iPhone in der E-Mail auf Teilen tippen, Planory auswählen, fertig. Jetzt liegt es dort, wo auch die anderen Angebote sind.
+- **18** Wer hat eigentlich den Bagger bezahlt? Wir oder die Schwiegereltern? Nach einem Jahr Bauen weiß das keiner mehr genau. Bei jeder Rechnung steht dabei, wer sie bezahlt hat. Das erspart so manche Diskussion am Sonntag.
+- **19** Der Baumeister schickt den Bauzeitplan. Vierzehn Seiten. Ich hab alles in den Kalender getippt. Einen ganzen Abend lang. Dann kam die neue Version. Das Dokument hochladen, kurz prüfen, übernehmen. Die nächste Version ist in ein paar Minuten drin.
+- **20** Unser Hausbau steht in sieben Apps, drei Ordnern und auf vielen Zetteln. Und wenn die Bank anruft, geht das Suchen los. Kosten, Rechnungen, Termine und Bautagebuch. Alles zusammen. Und jeder in der Familie findet es sofort.
 
 ## Posten
 - **3 Folgen pro Woche**, z. B. Dienstag, Donnerstag, Sonntag, jeweils 18–20 Uhr. Reicht für knapp 7 Wochen.
